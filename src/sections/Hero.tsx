@@ -26,26 +26,27 @@ const TITLE: TitleWord[] = [
 
 function AnimatedTitle() {
   return (
-    <h1 className="text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-      <span className="sr-only">Find leads with AI. Close deals in one sales & marketing workspace.</span>
-      <span aria-hidden="true">
-        {TITLE.map((word, wordIdx) => (
+    <h1
+      aria-label="Find leads with AI. Close deals in one sales & marketing workspace."
+      className="text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+    >
+      {TITLE.map((word, wordIdx) => (
+        <span
+          key={word.text + wordIdx}
+          className="hero-word mr-2.5 inline-block overflow-hidden align-bottom last:mr-0 sm:mr-4"
+        >
           <span
-            key={word.text + wordIdx}
-            className="hero-word mr-2.5 inline-block overflow-hidden align-bottom last:mr-0 sm:mr-4"
+            className={`hero-word-inner inline-block ${
+              word.accent
+                ? "font-serif font-normal italic text-brand-500 [text-shadow:0_0_28px_rgba(139,92,246,0.65)] dark:text-brand-400"
+                : ""
+            }`}
           >
-            <span
-              className={`hero-word-inner inline-block ${
-                word.accent
-                  ? "font-serif font-normal italic text-brand-500 [text-shadow:0_0_28px_rgba(139,92,246,0.65)] dark:text-brand-400"
-                  : ""
-              }`}
-            >
-              {word.text}
-            </span>
+            {word.text}
           </span>
-        ))}
-      </span>
+          {" "}
+        </span>
+      ))}
     </h1>
   );
 }
@@ -66,35 +67,35 @@ export function Hero() {
       const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
       const introDelay = isMobile ? 0 : 0.15;
 
-      // Intro: immediate on mobile for instant LCP < 1.5s, smooth reveal on desktop
+      // Intro: immediate rendering for instant LCP < 1.0s, subtle elevate on desktop
       gsap.fromTo(
         ".hero-word-inner",
         {
-          yPercent: isMobile ? 0 : 70,
-          opacity: isMobile ? 1 : 0,
+          yPercent: isMobile ? 0 : 25,
+          opacity: isMobile ? 1 : 0.7,
         },
         {
           yPercent: 0,
           opacity: 1,
-          duration: isMobile ? 0.3 : 0.65,
+          duration: isMobile ? 0.2 : 0.4,
           ease: EASE.out,
-          stagger: isMobile ? 0 : 0.04,
-          delay: introDelay,
+          stagger: isMobile ? 0 : 0.03,
+          delay: 0,
         },
       );
       gsap.fromTo(
         ".hero-stagger",
         {
-          y: isMobile ? 0 : 18,
-          opacity: isMobile ? 1 : 0,
+          y: isMobile ? 0 : 12,
+          opacity: isMobile ? 1 : 0.8,
         },
         {
           y: 0,
           opacity: 1,
-          duration: isMobile ? 0.3 : 0.6,
+          duration: isMobile ? 0.2 : 0.45,
           ease: EASE.out,
-          stagger: isMobile ? 0 : 0.05,
-          delay: introDelay + (isMobile ? 0 : 0.08),
+          stagger: isMobile ? 0 : 0.03,
+          delay: 0,
         },
       );
 
@@ -178,7 +179,7 @@ export function Hero() {
                   srcSet={resolved === "dark" ? "/images/symbol-dark-2x.webp" : "/images/symbol-light-2x.webp"}
                 />
                 <img
-                  src={resolved === "dark" ? "/images/symbol-dark-2x.png" : "/images/symbol-light-2x.png"}
+                  src={resolved === "dark" ? "/images/symbol-dark-2x.webp" : "/images/symbol-light-2x.webp"}
                   alt="GTMSip — AI Sales Automation & Meta Business Platform"
                   width={72}
                   height={72}

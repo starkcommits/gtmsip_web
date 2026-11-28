@@ -39,9 +39,8 @@ export function Logo({ className = "" }: { className?: string }) {
             srcSet={resolved === "dark" ? "/images/symbol-dark.webp" : "/images/symbol-light.webp"}
           />
           <img
-            src={resolved === "dark" ? "/images/symbol-dark.png" : "/images/symbol-light.png"}
-            alt=""
-            aria-hidden="true"
+            src={resolved === "dark" ? "/images/symbol-dark.webp" : "/images/symbol-light.webp"}
+            alt="GTMSip Logo Symbol"
             width={32}
             height={32}
             decoding="async"

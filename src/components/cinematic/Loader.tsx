@@ -42,8 +42,8 @@ export function Loader() {
       <div className="flex flex-col items-center gap-5">
         <div className="relative flex h-[76px] w-[76px] items-center justify-center rounded-[20px] border border-white/20 bg-[#121024] p-3 shadow-[0_0_40px_rgba(139,92,246,0.35)] ring-1 ring-white/10">
           <img
-            src="/images/symbol-dark-2x.png"
-            alt=""
+            src="/images/symbol-dark-2x.webp"
+            alt="GTMSip Platform Loading Indicator"
             width={52}
             height={52}
             className="h-full w-full object-contain"
