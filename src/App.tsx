@@ -49,7 +49,7 @@ function PageFallback() {
 function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route element={<SiteLayout />}>

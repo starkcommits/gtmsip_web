@@ -179,7 +179,7 @@ function Telemetry({ pillarId }: { pillarId: string }) {
           <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-500 dark:bg-emerald-400" />
           Endpoint healthy
         </span>
-        <span className="text-stone-500 dark:text-stone-400 font-mono text-[9px] sm:text-[9.5px]">latency 12ms · webhook</span>
+        <span className="text-stone-600 dark:text-stone-300 font-mono text-[9px] sm:text-[9.5px]">latency 12ms · webhook</span>
       </div>
       <ul className="space-y-0.5">
         {data.rows.slice(0, visible).map((row, i) => (
@@ -350,7 +350,9 @@ export function FeaturePillars() {
               return (
                 <article
                   key={pillar.id}
-                  id={`pillar-card-${pillar.id}`}
+                  id={`panel-${pillar.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`tab-${pillar.id}`}
                   ref={(el) => {
                     cardsRef.current[idx] = el;
                   }}

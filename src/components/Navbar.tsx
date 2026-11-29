@@ -311,7 +311,7 @@ export function Navbar() {
             type="button"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 transition hover:border-brand-400 lg:hidden dark:border-white/10 dark:bg-white/5 dark:text-stone-200"
             aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
+            aria-controls={mobileOpen ? "mobile-menu" : undefined}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileOpen((v) => !v)}
           >
