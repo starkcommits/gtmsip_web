@@ -6,7 +6,7 @@ import ParticleSphereAnimation from "@/components/ui/orbiting-circles-02-utils/p
 const orbits = [
   {
     // Inner Ring: Facebook, Gemini, Google Sheets (18s duration)
-    size: "w-110 h-110 md:w-180 md:h-180",
+    size: "w-[440px] h-[440px] md:w-[720px] md:h-[720px]",
     duration: 18,
     icons: [
       { src: "/icons/facebook.svg", alt: "Facebook", angle: -60 },
@@ -16,7 +16,7 @@ const orbits = [
   },
   {
     // Middle Ring: WhatsApp, ChatGPT (24s duration)
-    size: "w-150 h-150 md:w-220 md:h-220",
+    size: "w-[600px] h-[600px] md:w-[880px] md:h-[880px]",
     duration: 24,
     icons: [
       { src: "/icons/whatsapp.svg", alt: "WhatsApp", angle: 0 },
@@ -25,7 +25,7 @@ const orbits = [
   },
   {
     // Outer Ring: Claude, Firecrawl, Instagram (30s duration)
-    size: "w-180 h-180 md:w-265 md:h-265",
+    size: "w-[720px] h-[720px] md:w-[1060px] md:h-[1060px]",
     duration: 30,
     icons: [
       { src: "/icons/claude.svg", alt: "Claude", angle: -60 },
@@ -37,7 +37,7 @@ const orbits = [
 
 export default function OrbitingCirclesGlobe() {
   return (
-    <div className="relative w-full h-110 md:h-160 overflow-hidden flex justify-center">
+    <div className="relative w-full h-full min-h-[500px] overflow-hidden flex justify-center items-center pointer-events-none select-none">
       <style>{`
         @keyframes orbit-cw {
           from { transform: rotate(var(--start-angle)) }
@@ -58,7 +58,7 @@ export default function OrbitingCirclesGlobe() {
       `}</style>
 
       {/* Center particle globe */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 aspect-square pointer-events-none w-75 md:w-145 z-10">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-square pointer-events-none w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] md:w-[460px] md:h-[460px] z-10">
         <ParticleSphereAnimation />
       </div>
 
@@ -80,12 +80,12 @@ export default function OrbitingCirclesGlobe() {
         return (
           <div
             key={index}
-            className={`absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full border border-stone-200/40 dark:border-white/10 ${orbit.size}`}
+            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-stone-200/50 dark:border-white/15 ${orbit.size}`}
           >
             {allIcons.map((iconData, iconIndex) => (
               <div
                 key={iconIndex}
-                className="absolute top-0 left-1/2 h-1/2 -ml-8 origin-bottom flex flex-col justify-start items-center"
+                className="absolute top-0 left-1/2 h-1/2 w-12 md:w-14 -ml-6 md:-ml-7 origin-bottom flex flex-col justify-start items-center"
                 style={
                   {
                     "--start-angle": `${iconData.angle}deg`,
@@ -94,7 +94,7 @@ export default function OrbitingCirclesGlobe() {
                 }
               >
                 <div
-                  className="p-3 sm:p-4 border border-stone-200/80 dark:border-white/15 rounded-full bg-white dark:bg-[#0c0a1a] shadow-[0_4px_25px_rgba(0,0,0,0.35)] -mt-8 relative z-10"
+                  className="flex h-12 w-12 md:h-14 md:w-14 items-center justify-center shrink-0 border border-stone-200/80 dark:border-white/20 rounded-full bg-white dark:bg-[#0c0a1a] shadow-[0_4px_25px_rgba(0,0,0,0.4)] -mt-6 md:-mt-7 relative z-10"
                   style={
                     {
                       "--counter-offset": `${-iconData.angle}deg`,
@@ -107,7 +107,7 @@ export default function OrbitingCirclesGlobe() {
                     alt={iconData.alt}
                     width={32}
                     height={32}
-                    className="w-6 h-6 md:w-8 md:h-8 object-contain"
+                    className="w-6 h-6 md:w-7 md:h-7 shrink-0 object-contain"
                   />
                 </div>
               </div>

@@ -148,7 +148,7 @@ export function Hero() {
       {/* Background Orbiting Circles Globe */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-center overflow-hidden"
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
       >
         <OrbitingCirclesGlobe />
       </div>
@@ -191,7 +191,7 @@ export function Hero() {
                   alt="GTMSip — AI Sales Automation & Meta Business Platform"
                   width={72}
                   height={72}
-                  fetchPriority="high"
+                  {...{ fetchpriority: "high" }}
                   decoding="async"
                   className="h-full w-full object-contain"
                 />
