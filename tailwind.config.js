@@ -26,6 +26,8 @@ export default {
         '265': '66.25rem',
       },
       colors: {
+        border: "var(--border-color, rgba(255, 255, 255, 0.12))",
+        background: "var(--bg-color, #0c0a1a)",
         brand: {
           50: "#f5f3ff",
           100: "#ede9fe",

@@ -1,168 +1,134 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 
-interface Particle {
+const PARTICLE_COUNT = 9000;
+const RADIUS = 275;
+const COLORS = [
+  "#ea580c",
+  "#d97706",
+  "#84cc16",
+  "#f1f5f9",
+  "#94a3b8",
+  "#2563eb",
+  "#3b82f6",
+  "#60a5fa",
+  "#f97316",
+];
+
+interface Point3D {
   x: number;
   y: number;
   z: number;
-  baseColor: string;
-  size: number;
+  color: string;
 }
 
-export default function ParticleSphereAnimation() {
+function generateSpherePoints(count: number): Point3D[] {
+  const points: Point3D[] = [];
+  for (let i = 0; i < count; i++) {
+    const o = Math.random() * 2 - 1;
+    const D = Math.random() * 2 * Math.PI;
+    const H = Math.sqrt(1 - o * o);
+    const x = RADIUS * (0.97 + Math.random() * 0.06);
+    const Z = x * H * Math.cos(D);
+    const R = x * H * Math.sin(D);
+    const p = x * o;
+    let colorIndex: number;
+    const J = (R + RADIUS) / (2 * RADIUS);
+    if (Math.random() > 0.9) {
+      colorIndex = 7;
+    } else if (J > 0.6) {
+      colorIndex = Math.floor(Math.random() * 3);
+    } else if (J < 0.4) {
+      colorIndex = 3 + Math.floor(Math.random() * 3);
+    } else {
+      colorIndex = Math.floor(Math.random() * COLORS.length);
+    }
+    points.push({ x: Z, y: R, z: p, color: COLORS[colorIndex] });
+  }
+  return points;
+}
+
+export default function ParticleSphereAnimation({
+  className,
+}: {
+  className?: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const points = useMemo(() => generateSpherePoints(PARTICLE_COUNT), []);
+  const angleRef = useRef<number>(0);
+  const animFrameRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true, willReadFrequently: false });
     if (!ctx) return;
 
-    let animationFrameId: number;
-    let width = 0;
-    let height = 0;
+    const CANVAS_SIZE = 575;
+    canvas.width = CANVAS_SIZE;
+    canvas.height = CANVAS_SIZE;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
 
-    const updateSize = () => {
-      if (!canvas || !canvas.parentElement) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width || 580;
-      height = rect.height || 580;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
+    const animate = () => {
+      ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+      angleRef.current += 0.003;
+      ctx.save();
+      ctx.translate(CANVAS_SIZE / 2, CANVAS_SIZE / 2);
 
-    updateSize();
-    window.addEventListener("resize", updateSize);
+      const projected = points.map((p) => {
+        const cos = Math.cos(angleRef.current);
+        const sin = Math.sin(angleRef.current);
+        const rotX = p.x * cos - p.z * sin;
+        const rotZ = p.x * sin + p.z * cos;
+        const normZ = (rotZ + RADIUS) / (2 * RADIUS);
+        const distFromCenter = Math.sqrt(rotX * rotX + p.y * p.y);
+        const normDist = Math.min(distFromCenter / RADIUS, 1);
+        const opacity =
+          Math.max(0.1, Math.pow(normDist, 3) * 0.8) * (0.4 + 0.6 * normZ);
+        const size = (0.4 + 0.8 * normZ) * 1.5;
 
-    // 2,600 particles for high density matching the 21st.dev reference
-    const PARTICLE_COUNT = 2600;
-    const particles: Particle[] = [];
-
-    const colorPalette = [
-      "rgba(96, 165, 250, ",  // Sky Blue
-      "rgba(56, 189, 248, ",  // Light Cyan
-      "rgba(37, 99, 235, ",   // Royal Blue
-      "rgba(147, 197, 253, ", // Pale Blue
-      "rgba(255, 255, 255, ", // Pure White highlight
-      "rgba(34, 211, 238, ",  // Vivid Cyan
-    ];
-
-    const phi = Math.PI * (3 - Math.sqrt(5)); // Golden angle
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const y = 1 - (i / (PARTICLE_COUNT - 1)) * 2; // -1 to 1
-      const radiusAtY = Math.sqrt(1 - y * y);
-      const theta = phi * i;
-
-      const x = Math.cos(theta) * radiusAtY;
-      const z = Math.sin(theta) * radiusAtY;
-
-      // Slight random variation in size
-      const isWhite = i % 18 === 0;
-      const color = isWhite
-        ? "rgba(255, 255, 255, "
-        : colorPalette[i % (colorPalette.length - 1)];
-
-      particles.push({
-        x,
-        y,
-        z,
-        baseColor: color,
-        size: isWhite ? 1.6 : 1.1 + Math.random() * 0.5,
+        return {
+          x: rotX,
+          y: p.y,
+          z: rotZ,
+          color: p.color,
+          opacity,
+          size,
+        };
       });
-    }
 
-    let rotY = 0;
-    const rotX = 0.28; // Tilted toward the viewer for 3D globe angle
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      rotY += 0.003;
-
-      const sphereRadius = Math.min(width, height) * 0.46;
-      const cx = width / 2;
-      const cy = height / 2;
-      const fov = 500;
-
-      const cosX = Math.cos(rotX);
-      const sinX = Math.sin(rotX);
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-
-      // Project particles to 2D
-      const projected = [];
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Rotate Y
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.x * sinY + p.z * cosY;
-
-        // Rotate X
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = p.y * sinX + z1 * cosX;
-
-        const distance = fov + z2 * sphereRadius;
-        const scale = fov / Math.max(distance, 1);
-
-        const projX = cx + x1 * sphereRadius * scale;
-        const projY = cy + y2 * sphereRadius * scale;
-
-        projected.push({
-          x: projX,
-          y: projY,
-          z: z2,
-          color: p.baseColor,
-          size: p.size,
-          scale,
-        });
-      }
-
-      // Sort by depth (back to front)
       projected.sort((a, b) => a.z - b.z);
 
-      for (let i = 0; i < projected.length; i++) {
-        const p = projected[i];
-
-        // Depth from 0 (back) to 1 (front)
-        const depthNorm = (p.z + 1) / 2;
-        const alpha = Math.max(0.12, Math.min(1, 0.16 + depthNorm * 0.84));
-        const radius = Math.max(0.7, p.size * (0.8 + depthNorm * 1.5) * p.scale);
-
-        ctx.fillStyle = `${p.color}${alpha})`;
+      projected.forEach((p) => {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.opacity;
         ctx.fill();
+      });
 
-        // Subtle glow for closest foreground particles
-        if (depthNorm > 0.82) {
-          ctx.fillStyle = `${p.color}${alpha * 0.28})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, radius * 2.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(render);
+      ctx.globalAlpha = 1;
+      ctx.restore();
+      animFrameRef.current = requestAnimationFrame(animate);
     };
 
-    animationFrameId = requestAnimationFrame(render);
+    animate();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", updateSize);
+      if (animFrameRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+      }
     };
-  }, []);
+  }, [points]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="w-full h-full block"
-      style={{ pointerEvents: "none" }}
-    />
+    <div className={`mx-auto w-full ${className || ""}`}>
+      <canvas
+        ref={canvasRef}
+        className="rounded-full select-none pointer-events-none w-full h-auto mx-auto max-w-[575px]"
+        width={575}
+        height={575}
+      />
+    </div>
   );
 }
