@@ -41,7 +41,7 @@ export function Breadcrumbs({ items, className = "" }: BreadcrumbsProps) {
 
           return (
             <li
-              key={crumb.path}
+              key={`${crumb.path}-${idx}-${crumb.name}`}
               className="inline-flex items-center gap-1.5"
               itemProp="itemListElement"
               itemScope

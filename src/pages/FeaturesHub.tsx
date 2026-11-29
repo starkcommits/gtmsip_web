@@ -77,9 +77,14 @@ export default function FeaturesHub() {
       <section className="section border-t border-stone-200 dark:border-white/10" aria-labelledby="comparison-title">
         <div className="container-x">
           <div className="max-w-3xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-              Architecture Comparison
-            </span>
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                Architecture Comparison
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-stone-500 sm:hidden dark:text-stone-400">
+                Scroll horizontally →
+              </span>
+            </div>
             <h2 id="comparison-title" className="mt-2 text-2xl font-extrabold text-stone-900 dark:text-white sm:text-3xl">
               Why fast-growing sales teams switch to GTMSip
             </h2>

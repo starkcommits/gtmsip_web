@@ -58,6 +58,8 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
         </span>
         <p
           role="status"
+          aria-live="polite"
+          aria-atomic="true"
           className="flex items-center gap-2.5 rounded-xl border border-brand-300 bg-brand-50 px-4 py-3 text-sm font-bold text-brand-800 animate-fadeUp dark:border-brand-400/30 dark:bg-brand-400/10 dark:text-brand-200"
         >
           <CheckCircleIcon size={18} className="shrink-0" />
