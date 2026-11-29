@@ -287,11 +287,24 @@ export function Navbar() {
           <button
             type="button"
             onClick={openWaitlistModal}
-            className="hidden items-center gap-2 rounded-full bg-brand-600 px-4 py-2.5 text-sm font-bold text-white shadow-[0_10px_26px_-12px_rgba(124,58,237,0.9)] transition hover:bg-brand-500 active:translate-y-px sm:inline-flex"
+            className="group relative hidden sm:inline-flex items-center justify-center p-[2px] rounded-full overflow-hidden shadow-[0_10px_26px_-12px_rgba(124,58,237,0.8)] transition active:translate-y-px focus:outline-none"
           >
-            <span>Join the waitlist</span>
-            <span className="rounded-full bg-white/20 px-2 py-0.5 font-mono text-[11px] font-extrabold text-white">
-              {count}/{total}
+            {/* Rotating multi-brand border (Google, FireCrawl, Claude, WhatsApp, Instagram) */}
+            <span
+              aria-hidden="true"
+              className="absolute -inset-[180%] animate-spin"
+              style={{
+                animation: "spin 3.5s linear infinite",
+                background:
+                  "conic-gradient(from 0deg, #4285F4 0deg, #EA4335 45deg, #FF5722 90deg, #D97757 135deg, #FBBC05 180deg, #25D366 225deg, #E1306C 270deg, #833AB4 315deg, #4285F4 360deg)",
+              }}
+            />
+            {/* Button body with CTA white background */}
+            <span className="relative z-10 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-brand-800 shadow-sm transition group-hover:bg-violet-50">
+              <span>Join the waitlist</span>
+              <span className="rounded-full bg-brand-100/80 px-2 py-0.5 font-mono text-[11px] font-extrabold text-brand-800">
+                {count}/{total}
+              </span>
             </span>
           </button>
           <button
@@ -371,12 +384,23 @@ export function Navbar() {
                   setMobileOpen(false);
                   openWaitlistModal();
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 py-3 text-sm font-bold text-white shadow-md transition hover:bg-brand-500"
+                className="group relative flex w-full items-center justify-center p-[2px] rounded-full overflow-hidden shadow-md transition"
               >
-                <span>Join the waitlist</span>
-                  <span className="rounded-full bg-white/20 px-2 py-0.5 font-mono text-[11px] font-extrabold text-white">
+                <span
+                  aria-hidden="true"
+                  className="absolute -inset-[180%] animate-spin"
+                  style={{
+                    animation: "spin 3.5s linear infinite",
+                    background:
+                      "conic-gradient(from 0deg, #4285F4 0deg, #EA4335 45deg, #FF5722 90deg, #D97757 135deg, #FBBC05 180deg, #25D366 225deg, #E1306C 270deg, #833AB4 315deg, #4285F4 360deg)",
+                  }}
+                />
+                <span className="relative z-10 flex w-full items-center justify-center gap-2 rounded-full bg-white py-2.5 text-sm font-extrabold text-brand-800 transition group-hover:bg-violet-50">
+                  <span>Join the waitlist</span>
+                  <span className="rounded-full bg-brand-100/80 px-2 py-0.5 font-mono text-[11px] font-extrabold text-brand-800">
                     {count}/{total}
                   </span>
+                </span>
               </button>
             </div>
           </div>

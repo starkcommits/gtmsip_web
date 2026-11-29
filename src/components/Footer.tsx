@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { FEATURES } from "../data/features";
+import { SOCIAL_CHANNELS } from "../data/social";
 import { ComingSoon, Logo } from "./ui";
 import { openWaitlistModal } from "../lib/waitlist";
 import { gsap, prefersReducedMotion } from "../lib/motion";
@@ -185,23 +186,44 @@ export function Footer() {
         </p>
       </div>
 
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-2 px-6 pt-6 pb-6 text-[13px] text-stone-600 dark:text-stone-400 sm:flex-row sm:items-center sm:gap-6 md:px-10">
-        <p className="font-mono tabular-nums">
-          © {year} GTMSip. All rights reserved.
-        </p>
-        <button
-          type="button"
-          onClick={openWaitlistModal}
-          className={`transition-colors hover:text-stone-900 dark:hover:text-white ${tap}`}
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 pt-6 pb-6 text-[13px] text-stone-600 dark:text-stone-400 sm:flex-row sm:items-center sm:justify-between md:px-10">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <p className="font-mono tabular-nums">
+            © {year} GTMSip. All rights reserved.
+          </p>
+          <button
+            type="button"
+            onClick={openWaitlistModal}
+            className={`transition-colors hover:text-stone-900 dark:hover:text-white ${tap}`}
+          >
+            Join the waitlist
+          </button>
+          <Link
+            to="/legal/privacy"
+            className={`transition-colors hover:text-stone-900 dark:hover:text-white ${tap}`}
+          >
+            Privacy &amp; terms
+          </Link>
+        </div>
+
+        {/* Social channels matching TestMu AI circular icon badge design */}
+        <div
+          className="flex items-center gap-2.5 max-sm:pt-2"
+          aria-label="Social media channels"
         >
-          Join the waitlist
-        </button>
-        <Link
-          to="/legal/privacy"
-          className={`transition-colors hover:text-stone-900 dark:hover:text-white sm:ml-auto ${tap}`}
-        >
-          Privacy &amp; terms
-        </Link>
+          {SOCIAL_CHANNELS.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={item.label}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-200/80 bg-stone-200/70 text-stone-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500/40 hover:bg-white hover:text-brand-600 dark:border-white/10 dark:bg-[#1a1829] dark:text-stone-400 dark:hover:border-brand-500/50 dark:hover:bg-[#25223a] dark:hover:text-white shadow-sm"
+            >
+              <item.icon size={item.id === "x" ? 13 : 15} />
+            </a>
+          ))}
+        </div>
       </div>
 
       {/* the name, set large and fading into the background */}

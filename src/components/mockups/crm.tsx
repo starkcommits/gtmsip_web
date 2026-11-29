@@ -69,8 +69,8 @@ export function InboxMockup({ className = "" }: { className?: string }) {
               <li
                 key={c.name}
                 className={`flex cursor-default items-start gap-2 px-3 py-2 transition ${c.active
-                    ? "bg-brand-50 dark:bg-brand-400/10"
-                    : "hover:bg-stone-50 dark:hover:bg-white/[0.04]"
+                  ? "bg-brand-50 dark:bg-brand-400/10"
+                  : "hover:bg-stone-50 dark:hover:bg-white/[0.04]"
                   }`}
               >
                 <Avatar initials={c.initials} tone={c.tone} size="sm" />
@@ -109,7 +109,7 @@ export function InboxMockup({ className = "" }: { className?: string }) {
               <Avatar initials="AS" size="sm" />
               <span>
                 <span className="block text-[12px] font-extrabold text-stone-800 dark:text-white">
-                  Aarav Sharma
+                  Tinkal Kumar
                 </span>
                 <span className="block text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                   24h window · 19h left
@@ -173,7 +173,7 @@ export function InboxMockup({ className = "" }: { className?: string }) {
             Contact CRM
           </p>
           <p className="mt-2 text-[12.5px] font-extrabold text-stone-800 dark:text-white">
-            Aarav Sharma
+            Tinkal Kumar
           </p>
           <p className="text-[10.5px] text-stone-500 dark:text-stone-400">
             +91 98••• ••210
@@ -270,7 +270,7 @@ export function PipelineMockup({ className = "" }: { className?: string }) {
       count: 3,
       cards: [
         {
-          name: "Aarav Sharma",
+          name: "Tinkal Kumar",
           value: "₹42,000",
           source: "Renewal",
           tone: "brand" as const,

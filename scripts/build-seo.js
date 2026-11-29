@@ -10,9 +10,10 @@ const ROUTES = [
     path: '/',
     priority: '1.0',
     changefreq: 'weekly',
-    title: 'AI Sales & Marketing Automation Platform | GTMSip',
+    title: 'AI Sales & WhatsApp Marketing Automation Platform | GTMSip',
+    h1: 'Find leads with AI. Close deals in one sales & marketing workspace.',
     description:
-      'Automate sales, marketing, lead generation and customer engagement with GTMSip. AI workflows, Firecrawl lead scraping, Claude MCP, and shared WhatsApp & Instagram inbox.',
+      'Automate sales, marketing, and lead generation with GTMSip. AI workflows, Claude MCP, Firecrawl scraping, and shared WhatsApp & Instagram CRM inbox.',
     ogType: 'website',
   },
 
@@ -508,6 +509,17 @@ function run() {
         fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf-8');
       }
       console.log(`✓ Prerendered static HTML with custom metadata and H1 for ${ROUTES.length - 1} subroutes in dist/`);
+    }
+
+    // Ensure Cloudflare configuration files and 404 page exist in dist
+    const staticConfigs = ['_headers', '_redirects', '404.html'];
+    for (const file of staticConfigs) {
+      const srcFile = path.join(publicDir, file);
+      const destFile = path.join(distDir, file);
+      if (fs.existsSync(srcFile)) {
+        fs.copyFileSync(srcFile, destFile);
+        console.log(`✓ Copied ${file} to dist/`);
+      }
     }
   }
 }

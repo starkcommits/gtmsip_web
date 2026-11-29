@@ -1,10 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRightIcon, CheckIcon, ZapIcon } from "../components/icons";
+import { CheckIcon, ZapIcon } from "../components/icons";
 import { ScrambleLabel } from "../components/cinematic/ScrambleLabel";
+import OrbitingCirclesGlobe from "../components/ui/orbiting-circles-02";
 import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from "../lib/motion";
-import { openWaitlistModal, useWaitlistCount } from "../lib/waitlist";
-import { useTheme } from "../lib/theme";
 
 /* ------------------------------------------------------------------ */
 /* Headline: word-by-word blur-to-sharp reveal + mask wipe             */
@@ -26,26 +24,27 @@ const TITLE: TitleWord[] = [
 
 function AnimatedTitle() {
   return (
-    <h1 className="text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-      <span className="sr-only">Find leads with AI. Close deals in one sales & marketing workspace.</span>
-      <span aria-hidden="true">
-        {TITLE.map((word, wordIdx) => (
+    <h1
+      aria-label="Find leads with AI. Close deals in one sales & marketing workspace."
+      className="text-2xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl md:text-5xl lg:text-[3.5rem]"
+    >
+      {TITLE.map((word, wordIdx) => (
+        <span
+          key={word.text + wordIdx}
+          className="hero-word mr-2.5 inline-block overflow-hidden align-bottom last:mr-0 sm:mr-4"
+        >
           <span
-            key={word.text + wordIdx}
-            className="hero-word mr-2.5 inline-block overflow-hidden align-bottom last:mr-0 sm:mr-4"
+            className={`hero-word-inner inline-block ${
+              word.accent
+                ? "font-serif font-normal italic text-brand-600 dark:text-brand-400"
+                : ""
+            }`}
           >
-            <span
-              className={`hero-word-inner inline-block ${
-                word.accent
-                  ? "font-serif font-normal italic text-brand-500 [text-shadow:0_0_28px_rgba(139,92,246,0.65)] dark:text-brand-400"
-                  : ""
-              }`}
-            >
-              {word.text}
-            </span>
+            {word.text}
           </span>
-        ))}
-      </span>
+          {" "}
+        </span>
+      ))}
     </h1>
   );
 }
@@ -55,8 +54,6 @@ function AnimatedTitle() {
 /* ------------------------------------------------------------------ */
 
 export function Hero() {
-  const { count, total, remaining } = useWaitlistCount();
-  const { resolved } = useTheme();
   const rootRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -66,63 +63,58 @@ export function Hero() {
       const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
       const introDelay = isMobile ? 0 : 0.15;
 
-      // Intro: immediate on mobile for instant LCP < 1.5s, smooth reveal on desktop
+      // Intro: immediate rendering for instant LCP < 1.0s, subtle elevate on desktop
       gsap.fromTo(
         ".hero-word-inner",
         {
-          yPercent: isMobile ? 0 : 70,
-          opacity: isMobile ? 1 : 0,
+          yPercent: isMobile ? 0 : 25,
+          opacity: isMobile ? 1 : 0.7,
         },
         {
           yPercent: 0,
           opacity: 1,
-          duration: isMobile ? 0.3 : 0.65,
+          duration: isMobile ? 0.2 : 0.4,
           ease: EASE.out,
-          stagger: isMobile ? 0 : 0.04,
-          delay: introDelay,
+          stagger: isMobile ? 0 : 0.03,
+          delay: 0,
         },
       );
       gsap.fromTo(
         ".hero-stagger",
         {
-          y: isMobile ? 0 : 18,
-          opacity: isMobile ? 1 : 0,
+          y: isMobile ? 0 : 12,
+          opacity: isMobile ? 1 : 0.8,
         },
         {
           y: 0,
           opacity: 1,
-          duration: isMobile ? 0.3 : 0.6,
+          duration: isMobile ? 0.2 : 0.45,
           ease: EASE.out,
-          stagger: isMobile ? 0 : 0.05,
-          delay: introDelay + (isMobile ? 0 : 0.08),
+          stagger: isMobile ? 0 : 0.03,
+          delay: 0,
         },
       );
 
-      // Scroll: headline scales/fades back → warp into scene 2
+      // Scroll: subtle fade and parallax on scroll without pinning
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: rootRef.current,
           start: "top top",
-          end: "+=90%",
-          pin: true,
-          pinSpacing: true,
+          end: "bottom top",
           scrub: 0.6,
-          anticipatePin: 1,
         },
       });
       tl.to(
         contentRef.current,
         {
-          scale: 1.18,
-          opacity: 0,
-          y: -60,
-          ease: "power2.in",
-          duration: 1,
+          opacity: 0.15,
+          y: -40,
+          ease: "none",
         },
         0,
       );
-      tl.to(".hero-glow-left", { x: -160, opacity: 0, duration: 1 }, 0);
-      tl.to(".hero-glow-right", { x: 160, opacity: 0, duration: 1 }, 0);
+      tl.to(".hero-glow-left", { x: -100, opacity: 0 }, 0);
+      tl.to(".hero-glow-right", { x: 100, opacity: 0 }, 0);
     }, rootRef);
     return () => ctx.revert();
   }, []);
@@ -131,7 +123,7 @@ export function Hero() {
     <section
       id="hero"
       ref={rootRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden border-b border-white/10 bg-transparent"
+      className="relative flex flex-col justify-start items-center min-h-[calc(100svh-4rem)] overflow-hidden border-b border-white/10 bg-transparent pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-0"
     >
       {/* Atmosphere */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-pattern opacity-50" />
@@ -143,6 +135,7 @@ export function Hero() {
         aria-hidden="true"
         className="hero-glow-right pointer-events-none absolute -right-32 top-20 h-[380px] w-[380px] rounded-full bg-cyan-400/15 blur-3xl"
       />
+
       {/* corner brackets */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-6 hidden lg:block">
         <span className="absolute left-0 top-0 h-8 w-8 border-l border-t border-brand-400/40" />
@@ -153,43 +146,18 @@ export function Hero() {
 
       {/* HUD micro labels */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden font-mono text-[10px] font-bold tracking-[0.18em] text-stone-700 dark:text-stone-300 lg:block">
-        <span className="absolute left-10 top-24 flex items-center gap-1.5">
+        <span className="absolute left-10 top-16 flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-400" />
           SYS.ONLINE
         </span>
-        <span className="absolute right-10 top-24">LATENCY 12ms</span>
-        <span className="absolute left-10 bottom-24">WEBHOOK 200</span>
-        <span className="absolute right-10 bottom-24 text-brand-700 dark:text-brand-300">SCROLL TO SCRUB ▾</span>
+        <span className="absolute right-10 top-16">LATENCY 12ms</span>
+        <span className="absolute left-10 bottom-16">WEBHOOK 200</span>
+        <span className="absolute right-10 bottom-16 text-brand-700 dark:text-brand-300">SCROLL TO SCRUB ▾</span>
       </div>
 
-      {/* Content */}
-      <div className="container-x relative z-10 py-24 text-center">
-        <div ref={contentRef} className="mx-auto max-w-4xl" style={{ willChange: "transform, opacity" }}>
-          {/* Logo */}
-          <div className="hero-stagger relative mx-auto mb-8 flex justify-center">
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 mx-auto h-24 w-24 rounded-full bg-brand-500/30 blur-2xl"
-            />
-            <div className="relative flex h-[88px] w-[88px] items-center justify-center rounded-[22px] border border-stone-200/80 bg-white/95 p-3.5 shadow-[0_18px_45px_-18px_rgba(124,58,237,0.25)] ring-1 ring-stone-900/5 backdrop-blur-sm dark:border-white/15 dark:bg-[#121024]/90 dark:shadow-[0_18px_45px_-18px_rgba(46,16,101,0.65)] dark:ring-white/15">
-              <picture>
-                <source
-                  type="image/webp"
-                  srcSet={resolved === "dark" ? "/images/symbol-dark-2x.webp" : "/images/symbol-light-2x.webp"}
-                />
-                <img
-                  src={resolved === "dark" ? "/images/symbol-dark-2x.png" : "/images/symbol-light-2x.png"}
-                  alt="GTMSip — AI Sales Automation & Meta Business Platform"
-                  width={72}
-                  height={72}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="h-full w-full object-contain"
-                />
-              </picture>
-            </div>
-          </div>
-
+      {/* Top Content: Eyebrow, Headline, Subcopy */}
+      <div className="container-x relative z-10 w-full max-w-4xl text-center px-4">
+        <div ref={contentRef} className="mx-auto" style={{ willChange: "transform, opacity" }}>
           {/* Eyebrow */}
           <div className="hero-stagger flex justify-center">
             <ScrambleLabel text="AI for sales & social · Firecrawl · Claude MCP">
@@ -198,81 +166,28 @@ export function Hero() {
           </div>
 
           {/* Title */}
-          <div className="mt-7">
+          <div className="mt-3 sm:mt-4 md:mt-5">
             <AnimatedTitle />
           </div>
 
           {/* Subcopy */}
-          <p className="hero-stagger mx-auto mt-6 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-300">
+          <p className="hero-stagger mx-auto mt-2.5 sm:mt-3 md:mt-3.5 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-stone-600 dark:text-stone-300">
             GTMSip is the AI-driven sales and social platform. Firecrawl scrapes
             lead lists, Google plugins pull and store data in your sheets, and
             Claude MCP wires it all into AI workflows — with a shared WhatsApp
             &amp; Instagram inbox to close every conversation.
           </p>
+        </div>
+      </div>
 
-          {/* Special Offer & Spots Tracker Badge */}
-          <div className="hero-stagger mt-6 flex justify-center px-2">
-            <button
-              type="button"
-              onClick={openWaitlistModal}
-              className="group inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-brand-500/30 bg-brand-50/90 px-3.5 py-1.5 text-center text-[11px] font-bold text-brand-800 shadow-sm transition hover:border-brand-500 hover:bg-brand-100/90 sm:rounded-full sm:px-4 sm:text-xs dark:border-brand-400/30 dark:bg-brand-500/10 dark:text-brand-300 dark:hover:bg-brand-500/20"
-            >
-              <span className="flex h-2 w-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Special Offer: First 100 users get 50% lifetime discount</span>
-              <span className="shrink-0 rounded-full bg-brand-600 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white sm:text-[11px]">
-                {count}/{total} spots
-              </span>
-            </button>
-          </div>
-
-          {/* CTAs */}
-          <div className="hero-stagger mt-6 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={openWaitlistModal}
-              data-magnetic
-              className="group btn-primary relative w-full overflow-hidden px-8 py-3.5 text-base sm:w-auto"
-            >
-              <span className="btn-shimmer" aria-hidden="true" />
-              Join the waitlist
-              <ArrowRightIcon
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </button>
-            <Link to="/how-it-works" data-magnetic className="btn-secondary w-full px-7 py-3.5 text-center sm:w-auto">
-              See how it works
-            </Link>
-          </div>
-
-          {/* Trust line */}
-          <p className="hero-stagger mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold text-stone-600 dark:text-stone-300">
-            <span className="inline-flex items-center gap-1.5">
-              <CheckIcon size={13} className="text-brand-600 dark:text-brand-400" />
-              Firecrawl-powered lead scraping
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckIcon size={13} className="text-brand-600 dark:text-brand-400" />
-              Claude MCP &amp; AI workflows
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckIcon size={13} className="text-brand-600 dark:text-brand-400" />
-              Google Sheets &amp; Drive plugins
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckIcon size={13} className="text-brand-600 dark:text-brand-400" />
-              Official WhatsApp Business &amp; Instagram APIs
-            </span>
-          </p>
+      {/* Bottom Stage: Half Globe */}
+      <div className="relative w-full overflow-hidden flex flex-col justify-end items-center flex-1 min-h-[380px] md:min-h-[460px]">
+        {/* Background Orbiting Circles Globe — Half-dome horizon & concentric arches */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-center overflow-hidden"
+        >
+          <OrbitingCirclesGlobe />
         </div>
       </div>
     </section>

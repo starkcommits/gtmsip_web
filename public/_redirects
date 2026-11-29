@@ -1,0 +1,4 @@
+# Cloudflare Pages URL Canonicalization & 301 Redirects
+https://www.gtmsip.com/* https://gtmsip.com/:splat 301!
+http://www.gtmsip.com/* https://gtmsip.com/:splat 301!
+http://gtmsip.com/* https://gtmsip.com/:splat 301!
