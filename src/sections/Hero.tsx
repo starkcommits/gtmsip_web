@@ -1,10 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRightIcon, CheckIcon, ZapIcon } from "../components/icons";
+import { CheckIcon, ZapIcon } from "../components/icons";
 import { ScrambleLabel } from "../components/cinematic/ScrambleLabel";
 import OrbitingCirclesGlobe from "../components/ui/orbiting-circles-02";
 import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from "../lib/motion";
-import { openWaitlistModal, useWaitlistCount } from "../lib/waitlist";
 
 /* ------------------------------------------------------------------ */
 /* Headline: word-by-word blur-to-sharp reveal + mask wipe             */
@@ -56,7 +54,6 @@ function AnimatedTitle() {
 /* ------------------------------------------------------------------ */
 
 export function Hero() {
-  const { count, total, remaining } = useWaitlistCount();
   const rootRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -183,7 +180,7 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Bottom Stage: Half Globe with CTAs, Offer & Trust Line directly on it */}
+      {/* Bottom Stage: Half Globe */}
       <div className="relative w-full overflow-hidden flex flex-col justify-end items-center flex-1 min-h-[380px] md:min-h-[460px]">
         {/* Background Orbiting Circles Globe — Half-dome horizon & concentric arches */}
         <div
@@ -191,75 +188,6 @@ export function Hero() {
           className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-center overflow-hidden"
         >
           <OrbitingCirclesGlobe />
-        </div>
-
-        {/* Elements on bottom half globe */}
-        <div className="relative z-20 flex flex-col items-center justify-center text-center px-4 pb-6 sm:pb-8 w-full max-w-2xl">
-          {/* CTAs */}
-          <div className="hero-stagger flex w-full max-w-sm flex-col items-stretch justify-center gap-2.5 sm:max-w-none sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={openWaitlistModal}
-              data-magnetic
-              className="group btn-primary relative w-full overflow-hidden px-7 py-2.5 sm:px-8 sm:py-3 text-sm sm:text-base sm:w-auto shadow-[0_8px_30px_rgb(124,58,237,0.4)]"
-            >
-              <span className="btn-shimmer" aria-hidden="true" />
-              Join the waitlist
-              <ArrowRightIcon
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </button>
-            <Link to="/how-it-works" data-magnetic className="btn-secondary w-full px-6 py-2.5 sm:px-7 sm:py-3 text-center text-sm sm:text-base sm:w-auto backdrop-blur-md bg-stone-900/70 border border-white/20">
-              See how it works
-            </Link>
-          </div>
-
-          {/* Special Offer & Spots Tracker Badge */}
-          <div className="hero-stagger mt-3 flex justify-center px-2">
-            <button
-              type="button"
-              onClick={openWaitlistModal}
-              className="group inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-brand-500/40 bg-stone-950/80 backdrop-blur-md px-3.5 py-1 text-center text-[10.5px] font-bold text-brand-300 shadow-md transition hover:border-brand-400 hover:bg-stone-900/90 sm:rounded-full sm:px-4 sm:py-1.5 sm:text-xs"
-            >
-              <span className="flex h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Special Offer: First 100 users get 50% lifetime discount</span>
-              <span className="shrink-0 rounded-full bg-brand-600 px-2 py-0.5 font-mono text-[9.5px] font-extrabold text-white sm:text-[10.5px]">
-                {count}/{total} spots
-              </span>
-            </button>
-          </div>
-
-          {/* Trust line in glass pill for readability on particle dome */}
-          <div className="hero-stagger mt-3 flex justify-center px-2">
-            <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full border border-white/10 bg-stone-950/80 px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-stone-300 backdrop-blur-md shadow-sm">
-              <span className="inline-flex items-center gap-1.5 text-stone-200">
-                <CheckIcon size={13} className="text-brand-400" />
-                Firecrawl lead scraping
-              </span>
-              <span aria-hidden="true" className="hidden sm:inline text-stone-500">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-stone-200">
-                <CheckIcon size={13} className="text-brand-400" />
-                Claude MCP workflows
-              </span>
-              <span aria-hidden="true" className="hidden sm:inline text-stone-500">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-stone-200">
-                <CheckIcon size={13} className="text-brand-400" />
-                Sheets &amp; Drive sync
-              </span>
-              <span aria-hidden="true" className="hidden sm:inline text-stone-500">
-                ·
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-stone-200">
-                <CheckIcon size={13} className="text-brand-400" />
-                WhatsApp &amp; Instagram APIs
-              </span>
-            </p>
-          </div>
         </div>
       </div>
     </section>
