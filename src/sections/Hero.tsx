@@ -133,7 +133,7 @@ export function Hero() {
     <section
       id="hero"
       ref={rootRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden border-b border-white/10 bg-transparent"
+      className="relative flex min-h-[calc(100svh-4rem)] lg:min-h-[calc(100vh-4rem)] -mt-4 sm:-mt-6 lg:-mt-8 items-center overflow-hidden border-b border-white/10 bg-transparent"
     >
       {/* Atmosphere */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-pattern opacity-50" />
@@ -172,15 +172,15 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="container-x relative z-10 pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 text-center">
+      <div className="container-x relative z-10 pt-4 pb-8 sm:pt-6 sm:pb-12 lg:pt-8 lg:pb-16 text-center">
         <div ref={contentRef} className="mx-auto max-w-4xl" style={{ willChange: "transform, opacity" }}>
           {/* Logo */}
-          <div className="hero-stagger relative mx-auto mb-8 flex justify-center">
+          <div className="hero-stagger relative mx-auto mb-4 sm:mb-5 flex justify-center">
             <span
               aria-hidden="true"
-              className="absolute inset-0 mx-auto h-24 w-24 rounded-full bg-brand-500/30 blur-2xl"
+              className="absolute inset-0 mx-auto h-20 w-20 rounded-full bg-brand-500/30 blur-2xl"
             />
-            <div className="relative flex h-[88px] w-[88px] items-center justify-center rounded-[22px] border border-stone-200/80 bg-white/95 p-3.5 shadow-[0_18px_45px_-18px_rgba(124,58,237,0.25)] ring-1 ring-stone-900/5 backdrop-blur-sm dark:border-white/15 dark:bg-[#121024]/90 dark:shadow-[0_18px_45px_-18px_rgba(46,16,101,0.65)] dark:ring-white/15">
+            <div className="relative flex h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] items-center justify-center rounded-[20px] border border-stone-200/80 bg-white/95 p-3 shadow-[0_18px_45px_-18px_rgba(124,58,237,0.25)] ring-1 ring-stone-900/5 backdrop-blur-sm dark:border-white/15 dark:bg-[#121024]/90 dark:shadow-[0_18px_45px_-18px_rgba(46,16,101,0.65)] dark:ring-white/15">
               <picture>
                 <source
                   type="image/webp"
@@ -189,8 +189,8 @@ export function Hero() {
                 <img
                   src={resolved === "dark" ? "/images/symbol-dark-2x.webp" : "/images/symbol-light-2x.webp"}
                   alt="GTMSip — AI Sales Automation & Meta Business Platform"
-                  width={72}
-                  height={72}
+                  width={68}
+                  height={68}
                   {...{ fetchpriority: "high" }}
                   decoding="async"
                   className="h-full w-full object-contain"
@@ -207,12 +207,12 @@ export function Hero() {
           </div>
 
           {/* Title */}
-          <div className="mt-7">
+          <div className="mt-4 sm:mt-5">
             <AnimatedTitle />
           </div>
 
           {/* Subcopy */}
-          <p className="hero-stagger mx-auto mt-6 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-300">
+          <p className="hero-stagger mx-auto mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-stone-600 dark:text-stone-300">
             GTMSip is the AI-driven sales and social platform. Firecrawl scrapes
             lead lists, Google plugins pull and store data in your sheets, and
             Claude MCP wires it all into AI workflows — with a shared WhatsApp
@@ -220,7 +220,7 @@ export function Hero() {
           </p>
 
           {/* Special Offer & Spots Tracker Badge */}
-          <div className="hero-stagger mt-6 flex justify-center px-2">
+          <div className="hero-stagger mt-4 sm:mt-5 flex justify-center px-2">
             <button
               type="button"
               onClick={openWaitlistModal}
@@ -235,7 +235,7 @@ export function Hero() {
           </div>
 
           {/* CTAs */}
-          <div className="hero-stagger mt-6 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
+          <div className="hero-stagger mt-4 sm:mt-5 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
             <button
               type="button"
               onClick={openWaitlistModal}
@@ -255,7 +255,7 @@ export function Hero() {
           </div>
 
           {/* Trust line */}
-          <p className="hero-stagger mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold text-stone-600 dark:text-stone-300">
+          <p className="hero-stagger mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold text-stone-600 dark:text-stone-300">
             <span className="inline-flex items-center gap-1.5">
               <CheckIcon size={13} className="text-brand-600 dark:text-brand-400" />
               Firecrawl-powered lead scraping
