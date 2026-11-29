@@ -12,7 +12,7 @@ export function TeamMockup({ className = "" }: { className?: string }) {
   ];
 
   return (
-    <MockFrame title="app.gtsip.com / team" className={className}>
+    <MockFrame title="app.gtmsip.com/team" className={className}>
       <div className="grid gap-3 lg:grid-cols-[1fr_210px]">
         <div className="rounded-xl border border-stone-200 dark:border-white/10">
           <p className="flex items-center justify-between border-b border-stone-200 px-3 py-2.5 dark:border-white/10">
@@ -120,7 +120,7 @@ export function IntegrationsMockup({ className = "" }: { className?: string }) {
   ];
 
   return (
-    <MockFrame title="app.gtsip.com / developers" className={className}>
+    <MockFrame title="app.gtmsip.com/developers" className={className}>
       <div className="grid gap-3 lg:grid-cols-2">
         <div className="rounded-xl border border-stone-200 p-2.5 dark:border-white/10">
           <p className="flex items-center justify-between text-[10.5px] font-extrabold uppercase tracking-wide text-stone-500 dark:text-stone-400">
@@ -177,7 +177,7 @@ X-GTMSip-Signature: sha256=8f2a…
 }`}</code>
           </pre>
           <div className="flex flex-wrap items-center gap-2">
-            <Pill>API key · gtsip_live_••••8f2a</Pill>
+            <Pill>API key · gtmsip_live_••••8f2a</Pill>
             <Pill tone="blue">MCP connected · assistant</Pill>
             <Pill tone="green">HMAC verified</Pill>
           </div>

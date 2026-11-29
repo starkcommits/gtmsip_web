@@ -51,7 +51,7 @@ export function InboxMockup({ className = "" }: { className?: string }) {
   ];
 
   return (
-    <MockFrame title="app.gtsip.com / inbox" className={className} bare>
+    <MockFrame title="app.gtmsip.com/inbox" className={className} bare>
       <div className="grid grid-cols-1 sm:grid-cols-[210px_1fr] lg:grid-cols-[210px_1fr_200px]">
         {/* Conversation list */}
         <aside
@@ -296,7 +296,7 @@ export function PipelineMockup({ className = "" }: { className?: string }) {
   ];
 
   return (
-    <MockFrame title="app.gtsip.com / pipeline" className={className}>
+    <MockFrame title="app.gtmsip.com/pipeline" className={className}>
       <div className="grid grid-cols-1 gap-2.5 overflow-x-auto sm:grid-cols-2 lg:grid-cols-4">
         {columns.map((col) => (
           <div
@@ -375,7 +375,7 @@ export function AnalyticsMockup({ className = "" }: { className?: string }) {
   ];
 
   return (
-    <MockFrame title="app.gtsip.com / analytics" className={className}>
+    <MockFrame title="app.gtmsip.com/analytics" className={className}>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
         {[
           { label: "Avg. first response", value: "1m 12s" },

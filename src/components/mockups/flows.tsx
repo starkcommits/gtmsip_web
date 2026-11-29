@@ -19,7 +19,7 @@ export function BroadcastMockup({ className = "" }: { className?: string }) {
   ];
 
   return (
-    <MockFrame title="app.gtsip.com / broadcasts" className={className}>
+    <MockFrame title="app.gtmsip.com/broadcasts" className={className}>
       <div className="grid gap-3 sm:grid-cols-[190px_1fr]">
         <div className="rounded-xl bg-stone-50 p-2.5 dark:bg-white/[0.04]">
           <p className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
@@ -140,7 +140,7 @@ export function CommentDmMockup({ className = "" }: { className?: string }) {
             Hi! Here's the lookbook + pricing you asked for 👇
           </p>
           <p className="mt-1.5 inline-block rounded-lg rounded-br-sm bg-brand-600 px-2 py-1.5 text-[10.5px] font-semibold text-white">
-            gtsip.com/bloom-lookbook
+            gtmsip.com/bloom-lookbook
           </p>
           <p className="mt-1.5 text-[9px] font-bold text-emerald-400">
             ✓ Delivered · 24h window open
@@ -175,7 +175,7 @@ export function CommentDmMockup({ className = "" }: { className?: string }) {
   ];
 
   return (
-    <MockFrame title="app.gtsip.com / automations" className={className}>
+    <MockFrame title="app.gtmsip.com/automations" className={className}>
       <ol className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step) => (
           <li
@@ -231,7 +231,7 @@ export function CalendarMockup({ className = "" }: { className?: string }) {
   ];
 
   return (
-    <MockFrame title="app.gtsip.com / plan-publish" className={className}>
+    <MockFrame title="app.gtmsip.com/plan-publish" className={className}>
       <div className="relative">
         <div
           aria-hidden="true"

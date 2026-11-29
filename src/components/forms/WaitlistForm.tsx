@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { Field, Honeypot } from "../Field";
-import { CheckCircleIcon } from "../icons";
+import { Honeypot } from "../Field";
+import { AlertIcon, CheckCircleIcon } from "../icons";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -74,11 +74,13 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
       className={compact ? "" : "max-w-xl"}
       aria-label="Plan and Publish waitlist"
     >
-      <div className="flex flex-col gap-2.5 sm:flex-row">
-        <div className="flex-1">
-          <Field
-            as="input"
-            label="Email address"
+      <div>
+        <label htmlFor="waitlist-email-input" className="field-label mb-2 block">
+          Email address <span className="text-red-500" aria-hidden="true">*</span>
+        </label>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+          <input
+            id="waitlist-email-input"
             name="waitlistEmail"
             type="email"
             required
@@ -89,16 +91,26 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
               setEmail(event.target.value);
               setError(null);
             }}
-            error={error ?? undefined}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "waitlist-email-error" : undefined}
+            className={`field-input h-[46px] flex-1 ${
+              error ? "border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-400/60" : ""
+            }`}
           />
+          <button
+            type="submit"
+            disabled={status === "submitting"}
+            className="btn-primary h-[46px] shrink-0"
+          >
+            {status === "submitting" ? "Joining…" : "Join the waitlist"}
+          </button>
         </div>
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="btn-primary h-[46px] shrink-0 self-start sm:self-auto"
-        >
-          {status === "submitting" ? "Joining…" : "Join the waitlist"}
-        </button>
+        {error && (
+          <p id="waitlist-email-error" role="alert" className="field-error mt-2">
+            <AlertIcon size={14} className="mt-0.5 shrink-0" />
+            <span>{error}</span>
+          </p>
+        )}
       </div>
       <Honeypot name="bot_field" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
       <p className="mt-2.5 text-xs text-stone-500 dark:text-stone-400">

@@ -32,6 +32,12 @@ export interface BlogPost {
   relatedSolutionSlug: string;
 }
 
+export const FOUNDER_AUTHOR: BlogAuthor = {
+  name: "Tinkal Kumar",
+  role: "Founder, GTMSip",
+  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+};
+
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "how-to-automate-whatsapp-marketing",
@@ -44,11 +50,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: "2025-01-10T08:00:00Z",
     dateModified: "2025-02-18T10:00:00Z",
     readTime: "7 min read",
-    author: {
-      name: "Siddharth Rao",
-      role: "Head of Product & Growth, GTMSip",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    },
+    author: FOUNDER_AUTHOR,
     excerpt:
       "WhatsApp marketing produces unprecedented engagement, but using unofficial automation can get your business phone number permanently blocked. Here is how modern sales teams build compliant, high-converting WhatsApp workflows.",
     takeaways: [
@@ -121,11 +123,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: "2025-01-18T09:00:00Z",
     dateModified: "2025-02-12T11:00:00Z",
     readTime: "8 min read",
-    author: {
-      name: "Aarav Sharma",
-      role: "Lead Systems Architect, GTMSip",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-    },
+    author: FOUNDER_AUTHOR,
     excerpt:
       "AI is no longer just for generating email copy. Discover how high-performing revenue teams connect Claude MCP endpoints to live deal pipelines, automated scraping, and multi-channel inboxes.",
     takeaways: [
@@ -194,11 +192,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: "2025-01-25T10:00:00Z",
     dateModified: "2025-02-14T09:00:00Z",
     readTime: "6 min read",
-    author: {
-      name: "Siddharth Rao",
-      role: "Head of Product & Growth, GTMSip",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    },
+    author: FOUNDER_AUTHOR,
     excerpt:
       "Tired of manual copy-pasting from Google Maps and LinkedIn? Learn how to build an automated web scraping pipeline that extracts verified company records and updates Google Sheets in real time.",
     takeaways: [
@@ -256,11 +250,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: "2025-02-02T11:00:00Z",
     dateModified: "2025-02-20T12:00:00Z",
     readTime: "7 min read",
-    author: {
-      name: "Pooja Mehta",
-      role: "Social Commerce Lead, GTMSip",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
-    },
+    author: FOUNDER_AUTHOR,
     excerpt:
       "Telling followers to 'click the link in my bio' results in severe conversion drop-off. Here is how modern creators, agencies, and D2C brands use Comment-to-DM automation to capture leads in seconds.",
     takeaways: [
@@ -322,11 +312,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: "2025-02-05T09:00:00Z",
     dateModified: "2025-02-19T10:00:00Z",
     readTime: "6 min read",
-    author: {
-      name: "Siddharth Rao",
-      role: "Head of Product & Growth, GTMSip",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    },
+    author: FOUNDER_AUTHOR,
     excerpt:
       "Email marketing averages a 21% open rate, while WhatsApp consistently delivers 98%. But does that mean email is dead? Here is how leading brands orchestrate both channels for maximum revenue.",
     takeaways: [
@@ -383,11 +369,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: "2025-02-12T08:00:00Z",
     dateModified: "2025-02-21T09:00:00Z",
     readTime: "7 min read",
-    author: {
-      name: "Aarav Sharma",
-      role: "Lead Systems Architect, GTMSip",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-    },
+    author: FOUNDER_AUTHOR,
     excerpt:
       "Over 60% of closed deals require at least 5 follow-up attempts, yet 44% of sales reps stop after just one. Learn how to construct thoughtful, automated drip cadences that feel genuine and convert.",
     takeaways: [

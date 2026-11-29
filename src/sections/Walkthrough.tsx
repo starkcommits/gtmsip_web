@@ -64,7 +64,7 @@ const STEPS = [
           Hey! Here's the lookbook and pricing you asked for 👇
         </p>
         <p className="slide-left mt-2 inline-block rounded-lg rounded-br-sm bg-brand-600 px-3 py-2 text-sm font-semibold text-white" style={{ animationDelay: "0.15s" }}>
-          gtsip.com/bloom-lookbook
+          gtmsip.com/bloom-lookbook
         </p>
         <p className="mt-2.5 flex flex-wrap gap-2">
           <Pill tone="green">✓ Delivered</Pill>

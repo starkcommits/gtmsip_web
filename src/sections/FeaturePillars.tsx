@@ -238,26 +238,14 @@ function PillarContent({ pillar }: { pillar: Pillar }): ReactNode {
       {/* morphing browser mockup with live inner UI */}
       <div className="mock-stage" aria-hidden="false">
         <div className="mock-tilt">
-          <div className="mock-frame relative overflow-hidden rounded-2xl border border-white/15 bg-[#151228] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
-            {/* browser chrome */}
-            <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.04] px-3.5 py-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-              <span className="ml-2 truncate font-mono text-[10px] text-stone-500">
-                app.gtmsip.com/{pillar.id}
-              </span>
-              <span className="ml-auto font-mono text-[9px] font-bold uppercase tracking-widest text-emerald-400">
-                ● live
-              </span>
-            </div>
+          <div className="mock-frame relative overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
             <div className="relative">
               <div key={pillar.id} className="mock-body animate-mockIn">
                 <Mockup name={pillar.preview} />
               </div>
               <Telemetry pillarId={pillar.id} />
               {/* scanline shimmer */}
-              <span className="mock-scan" aria-hidden="true" />
+              <span className="mock-scan rounded-2xl" aria-hidden="true" />
             </div>
           </div>
         </div>
@@ -367,10 +355,15 @@ export function FeaturePillars() {
                   style={{ transform: "scaleY(0)" }}
                 />
               </div>
-              <span className="font-mono text-[10px] font-bold tabular-nums text-brand-400">
-                {String(active + 1).padStart(2, "0")}
-              </span>
-              <span className="font-mono text-[9px] text-stone-500">06</span>
+              <div className="flex flex-col items-center gap-0.5 font-mono tabular-nums">
+                <span className="text-[10px] font-bold text-brand-600 dark:text-brand-400">
+                  {String(active + 1).padStart(2, "0")}
+                </span>
+                <span className="h-px w-3 bg-stone-300 dark:bg-white/20" />
+                <span className="text-[9px] font-medium text-stone-400 dark:text-stone-500">
+                  {String(PILLARS.length).padStart(2, "0")}
+                </span>
+              </div>
             </div>
 
             <div>
