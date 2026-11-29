@@ -19,7 +19,7 @@ export default function BlogHub() {
 
   const filteredPosts =
     selectedCategory === "All"
-      ? BLOG_POSTS
+      ? BLOG_POSTS.slice(1)
       : BLOG_POSTS.filter((post) => post.category === selectedCategory);
 
   const breadcrumbs = [{ name: "Blog", path: "/blog" }];
@@ -119,12 +119,24 @@ export default function BlogHub() {
 
                   <div className="mt-6 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={featured.author.avatar}
-                        alt={`${featured.author.name}, ${featured.author.role}`}
-                        className="h-10 w-10 rounded-full object-cover"
-                        loading="lazy"
-                      />
+                      {featured.author.avatar ? (
+                        <img
+                          src={featured.author.avatar}
+                          alt={`${featured.author.name}, ${featured.author.role}`}
+                          className="h-10 w-10 rounded-full object-cover"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div
+                          className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-stone-300 bg-stone-200 text-stone-500 shadow-inner dark:border-white/10 dark:bg-white/10 dark:text-stone-400"
+                          aria-label={`${featured.author.name} avatar placeholder`}
+                        >
+                          <div className="absolute inset-0 -translate-x-full animate-[shimmerSlide_2s_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent dark:via-white/10" />
+                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                          </svg>
+                        </div>
+                      )}
                       <div>
                         <p className="text-xs font-bold text-stone-900 dark:text-white">
                           {featured.author.name}
@@ -184,12 +196,24 @@ export default function BlogHub() {
                   <div className="mt-6 border-t border-stone-100 pt-4 dark:border-white/5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <img
-                          src={post.author.avatar}
-                          alt={`${post.author.name}, ${post.author.role}`}
-                          className="h-8 w-8 rounded-full object-cover"
-                          loading="lazy"
-                        />
+                        {post.author.avatar ? (
+                          <img
+                            src={post.author.avatar}
+                            alt={`${post.author.name}, ${post.author.role}`}
+                            className="h-8 w-8 rounded-full object-cover"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-stone-300 bg-stone-200 text-stone-500 dark:border-white/10 dark:bg-white/10 dark:text-stone-400"
+                            aria-label={`${post.author.name} avatar placeholder`}
+                          >
+                            <div className="absolute inset-0 -translate-x-full animate-[shimmerSlide_2s_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent dark:via-white/10" />
+                            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                            </svg>
+                          </div>
+                        )}
                         <span className="text-xs font-bold text-stone-800 dark:text-stone-200">
                           {post.author.name}
                         </span>
