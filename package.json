@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@headlessui/react": "^1.7.18",
+    "@thesvg/react": "^4.0.20",
     "clsx": "^2.1.0",
     "framer-motion": "^11.0.8",
     "gsap": "^3.13.0",
