@@ -145,10 +145,10 @@ export function Hero() {
         aria-hidden="true"
         className="hero-glow-right pointer-events-none absolute -right-32 top-20 h-[380px] w-[380px] rounded-full bg-cyan-400/15 blur-3xl"
       />
-      {/* Background Orbiting Circles Globe replacing rotating dotted lines */}
+      {/* Background Orbiting Circles Globe */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden opacity-60 dark:opacity-80"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-center overflow-hidden"
       >
         <OrbitingCirclesGlobe />
       </div>

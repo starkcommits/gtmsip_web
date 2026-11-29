@@ -123,10 +123,11 @@ export function NetworkCanvas() {
       pmy = lerp(pmy, my, 0.05);
 
       const p = progress;
+      const heroFade = clamp((p - 0.06) / 0.1, 0, 1);
       const warp = clamp((p - 0.1) / 0.16, 0, 1); // dolly amount
       const dim = clamp((p - 0.5) / 0.15, 0, 1) * (1 - clamp((p - 0.85) / 0.1, 0, 1));
       const converge = clamp((p - 0.85) / 0.15, 0, 1);
-      const baseAlpha = (1 - dim * 0.78) * (1 - warp * 0.25);
+      const baseAlpha = heroFade * (1 - dim * 0.78) * (1 - warp * 0.25);
 
       const cx = width / 2;
       const cy = height / 2;

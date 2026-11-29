@@ -4,7 +4,8 @@ interface Particle {
   x: number;
   y: number;
   z: number;
-  color: string;
+  baseColor: string;
+  size: number;
 }
 
 export default function ParticleSphereAnimation() {
@@ -18,25 +19,34 @@ export default function ParticleSphereAnimation() {
     if (!ctx) return;
 
     let animationFrameId: number;
-    let width = (canvas.width = canvas.parentElement?.clientWidth || 300);
-    let height = (canvas.height = canvas.parentElement?.clientHeight || 300);
+    let width = 0;
+    let height = 0;
 
-    const handleResize = () => {
+    const updateSize = () => {
       if (!canvas || !canvas.parentElement) return;
-      width = canvas.width = canvas.parentElement.clientWidth;
-      height = canvas.height = canvas.parentElement.clientHeight;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width || 580;
+      height = rect.height || 580;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    window.addEventListener("resize", handleResize);
+    updateSize();
+    window.addEventListener("resize", updateSize);
 
-    // Generate points on sphere using Fibonacci spiral
-    const PARTICLE_COUNT = 380;
+    // 2,600 particles for high density matching the 21st.dev reference
+    const PARTICLE_COUNT = 2600;
     const particles: Particle[] = [];
-    const colors = [
-      "rgba(139, 92, 246, ",  // Brand violet
-      "rgba(167, 139, 250, ", // Brand light violet
-      "rgba(34, 211, 238, ",  // Cyan
-      "rgba(255, 255, 255, ", // Bright white accent
+
+    const colorPalette = [
+      "rgba(96, 165, 250, ",  // Sky Blue
+      "rgba(56, 189, 248, ",  // Light Cyan
+      "rgba(37, 99, 235, ",   // Royal Blue
+      "rgba(147, 197, 253, ", // Pale Blue
+      "rgba(255, 255, 255, ", // Pure White highlight
+      "rgba(34, 211, 238, ",  // Vivid Cyan
     ];
 
     const phi = Math.PI * (3 - Math.sqrt(5)); // Golden angle
@@ -49,39 +59,50 @@ export default function ParticleSphereAnimation() {
       const x = Math.cos(theta) * radiusAtY;
       const z = Math.sin(theta) * radiusAtY;
 
+      // Slight random variation in size
+      const isWhite = i % 18 === 0;
+      const color = isWhite
+        ? "rgba(255, 255, 255, "
+        : colorPalette[i % (colorPalette.length - 1)];
+
       particles.push({
         x,
         y,
         z,
-        color: colors[i % colors.length],
+        baseColor: color,
+        size: isWhite ? 1.6 : 1.1 + Math.random() * 0.5,
       });
     }
 
-    let rotX = 0.2;
     let rotY = 0;
+    const rotX = 0.28; // Tilted toward the viewer for 3D globe angle
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      rotY += 0.0035;
-      rotX = 0.25 + Math.sin(rotY * 0.5) * 0.08;
+      rotY += 0.003;
 
-      const sphereRadius = Math.min(width, height) * 0.44;
+      const sphereRadius = Math.min(width, height) * 0.46;
       const cx = width / 2;
       const cy = height / 2;
-      const fov = 420;
+      const fov = 500;
 
-      // Project and sort particles by depth (Z-index painter's algorithm)
-      const projected = particles.map((p) => {
-        // Rotate around Y
-        const cosY = Math.cos(rotY);
-        const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+
+      // Project particles to 2D
+      const projected = [];
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        // Rotate Y
         const x1 = p.x * cosY - p.z * sinY;
         const z1 = p.x * sinY + p.z * cosY;
 
-        // Rotate around X
-        const cosX = Math.cos(rotX);
-        const sinX = Math.sin(rotX);
+        // Rotate X
         const y2 = p.y * cosX - z1 * sinX;
         const z2 = p.y * sinX + z1 * cosX;
 
@@ -91,34 +112,37 @@ export default function ParticleSphereAnimation() {
         const projX = cx + x1 * sphereRadius * scale;
         const projY = cy + y2 * sphereRadius * scale;
 
-        return {
+        projected.push({
           x: projX,
           y: projY,
           z: z2,
-          color: p.color,
+          color: p.baseColor,
+          size: p.size,
           scale,
-        };
-      });
+        });
+      }
 
-      // Draw furthest particles first
+      // Sort by depth (back to front)
       projected.sort((a, b) => a.z - b.z);
 
-      for (const p of projected) {
-        // Normalize depth from -1 (back) to 1 (front)
+      for (let i = 0; i < projected.length; i++) {
+        const p = projected[i];
+
+        // Depth from 0 (back) to 1 (front)
         const depthNorm = (p.z + 1) / 2;
-        const alpha = Math.max(0.12, Math.min(1, 0.15 + depthNorm * 0.85));
-        const radius = Math.max(0.8, (0.8 + depthNorm * 2.2) * p.scale);
+        const alpha = Math.max(0.12, Math.min(1, 0.16 + depthNorm * 0.84));
+        const radius = Math.max(0.7, p.size * (0.8 + depthNorm * 1.5) * p.scale);
 
         ctx.fillStyle = `${p.color}${alpha})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
         ctx.fill();
 
-        // Extra glow for foreground particles
-        if (depthNorm > 0.75) {
-          ctx.fillStyle = `${p.color}${alpha * 0.35})`;
+        // Subtle glow for closest foreground particles
+        if (depthNorm > 0.82) {
+          ctx.fillStyle = `${p.color}${alpha * 0.28})`;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, radius * 2.5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, radius * 2.2, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -130,7 +154,7 @@ export default function ParticleSphereAnimation() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("resize", updateSize);
     };
   }, []);
 

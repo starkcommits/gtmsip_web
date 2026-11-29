@@ -1,26 +1,16 @@
+"use client";
+
 import React from "react";
 import ParticleSphereAnimation from "@/components/ui/orbiting-circles-02-utils/particalsphear";
 
-interface OrbitIcon {
-  src: string;
-  alt: string;
-  angle: number;
-}
-
-interface OrbitRing {
-  size: string;
-  duration: number;
-  icons: OrbitIcon[];
-}
-
-const orbits: OrbitRing[] = [
+const orbits = [
   {
     // Inner Ring: Facebook, Gemini, Google Sheets (18s duration)
     size: "w-110 h-110 md:w-180 md:h-180",
     duration: 18,
     icons: [
       { src: "/icons/facebook.svg", alt: "Facebook", angle: -60 },
-      { src: "/icons/gemini.svg", alt: "Gemini", angle: 0 },
+      { src: "/icons/gemini.svg", alt: "gemini", angle: 0 },
       { src: "/icons/sheets.svg", alt: "Google Sheets", angle: 60 },
     ],
   },
@@ -47,28 +37,28 @@ const orbits: OrbitRing[] = [
 
 export default function OrbitingCirclesGlobe() {
   return (
-    <div className="relative w-full h-[32rem] md:h-[42rem] lg:h-[46rem] overflow-hidden flex justify-center items-center pointer-events-none select-none">
+    <div className="relative w-full h-110 md:h-160 overflow-hidden flex justify-center">
       <style>{`
         @keyframes orbit-cw {
-          from { transform: rotate(var(--start-angle)); }
-          to   { transform: rotate(calc(var(--start-angle) + 360deg)); }
+          from { transform: rotate(var(--start-angle)) }
+          to   { transform: rotate(calc(var(--start-angle) + 360deg)) }
         }
         @keyframes orbit-ccw {
-          from { transform: rotate(var(--start-angle)); }
-          to   { transform: rotate(calc(var(--start-angle) - 360deg)); }
+          from { transform: rotate(var(--start-angle)) }
+          to   { transform: rotate(calc(var(--start-angle) - 360deg)) }
         }
         @keyframes counter-cw {
-          from { transform: rotate(var(--counter-offset, 0deg)); }
-          to   { transform: rotate(calc(var(--counter-offset, 0deg) - 360deg)); }
+          from { transform: rotate(var(--counter-offset, 0deg)) }
+          to   { transform: rotate(calc(var(--counter-offset, 0deg) - 360deg)) }
         }
         @keyframes counter-ccw {
-          from { transform: rotate(var(--counter-offset, 0deg)); }
-          to   { transform: rotate(calc(var(--counter-offset, 0deg) + 360deg)); }
+          from { transform: rotate(var(--counter-offset, 0deg)) }
+          to   { transform: rotate(calc(var(--counter-offset, 0deg) + 360deg)) }
         }
       `}</style>
 
       {/* Center particle globe */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-square pointer-events-none w-75 md:w-145 z-10 opacity-80 dark:opacity-90">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 aspect-square pointer-events-none w-75 md:w-145 z-10">
         <ParticleSphereAnimation />
       </div>
 
@@ -90,12 +80,12 @@ export default function OrbitingCirclesGlobe() {
         return (
           <div
             key={index}
-            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-stone-200/50 dark:border-white/10 ${orbit.size}`}
+            className={`absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full border border-stone-200/40 dark:border-white/10 ${orbit.size}`}
           >
             {allIcons.map((iconData, iconIndex) => (
               <div
                 key={iconIndex}
-                className="absolute top-0 left-1/2 h-1/2 -ml-6 md:-ml-8 origin-bottom flex flex-col justify-start items-center"
+                className="absolute top-0 left-1/2 h-1/2 -ml-8 origin-bottom flex flex-col justify-start items-center"
                 style={
                   {
                     "--start-angle": `${iconData.angle}deg`,
@@ -104,7 +94,7 @@ export default function OrbitingCirclesGlobe() {
                 }
               >
                 <div
-                  className="p-2 sm:p-3 md:p-3.5 border border-stone-200/80 dark:border-white/15 rounded-full bg-white/90 dark:bg-[#121024]/90 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_25px_rgba(139,92,246,0.25)] -mt-6 md:-mt-8 relative z-10 transition-transform duration-300"
+                  className="p-3 sm:p-4 border border-stone-200/80 dark:border-white/15 rounded-full bg-white dark:bg-[#0c0a1a] shadow-[0_4px_25px_rgba(0,0,0,0.35)] -mt-8 relative z-10"
                   style={
                     {
                       "--counter-offset": `${-iconData.angle}deg`,
@@ -117,8 +107,7 @@ export default function OrbitingCirclesGlobe() {
                     alt={iconData.alt}
                     width={32}
                     height={32}
-                    className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 object-contain"
-                    loading="lazy"
+                    className="w-6 h-6 md:w-8 md:h-8 object-contain"
                   />
                 </div>
               </div>
