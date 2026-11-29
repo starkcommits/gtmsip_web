@@ -173,7 +173,7 @@ function Telemetry({ pillarId }: { pillarId: string }) {
   }, [pillarId, data]);
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 rounded-b-2xl border-t border-stone-200/80 bg-white/95 text-stone-700 dark:border-white/10 dark:bg-[#0B0A1A]/92 dark:text-cyan-300/90 p-2 sm:p-3 font-mono text-[9.5px] sm:text-[10.5px] leading-relaxed backdrop-blur-sm transition-colors">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 rounded-b-2xl border-t border-stone-200/80 bg-white/95 text-stone-700 dark:border-white/10 dark:bg-[#0B0A1A]/95 dark:text-cyan-300 p-2 sm:p-3 font-mono text-[9.5px] sm:text-[10.5px] leading-relaxed backdrop-blur-sm transition-colors">
       <div className="mb-1 flex items-center justify-between">
         <span className="flex items-center gap-1.5 font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
           <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-500 dark:bg-emerald-400" />
