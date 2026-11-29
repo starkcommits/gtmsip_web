@@ -56,11 +56,11 @@ const STEPS = [
     title: "Automated private message",
     body: "The conversation continues with the single private reply Instagram allows per comment — carrying your link or message, inside the 24-hour window.",
     visual: (
-      <div className="rounded-xl border border-stone-200 bg-[#16132e] p-4 dark:border-white/10 dark:bg-black/40">
+      <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 dark:border-white/10 dark:bg-black/40">
         <p className="text-[11px] font-extrabold uppercase tracking-wide text-stone-500">
           Direct message · private
         </p>
-        <p className="slide-left mt-3 rounded-lg rounded-bl-sm bg-white/10 px-3 py-2 text-sm text-stone-200">
+        <p className="slide-left mt-3 rounded-lg rounded-bl-sm bg-white dark:bg-white/10 text-stone-800 dark:text-stone-200 px-3 py-2 text-sm shadow-sm border border-stone-200/60 dark:border-transparent">
           Hey! Here's the lookbook and pricing you asked for 👇
         </p>
         <p className="slide-left mt-2 inline-block rounded-lg rounded-br-sm bg-brand-600 px-3 py-2 text-sm font-semibold text-white" style={{ animationDelay: "0.15s" }}>

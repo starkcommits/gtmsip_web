@@ -123,9 +123,11 @@ export function IntegrationsMockup({ className = "" }: { className?: string }) {
     <MockFrame title="app.gtmsip.com/developers" className={className}>
       <div className="grid gap-3 lg:grid-cols-2">
         <div className="rounded-xl border border-stone-200 p-2.5 dark:border-white/10">
-          <p className="flex items-center justify-between text-[10.5px] font-extrabold uppercase tracking-wide text-stone-500 dark:text-stone-400">
-            Webhook deliveries
-            <Pill tone="green">Endpoint healthy</Pill>
+          <p className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+            <span>Webhook deliveries</span>
+            <Pill tone="green">
+              <span className="hidden sm:inline">Endpoint </span>Healthy
+            </Pill>
           </p>
           <ul className="mt-2 space-y-1.5">
             {events.map((event) => (
