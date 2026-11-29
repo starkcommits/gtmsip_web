@@ -3,6 +3,14 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.addEventListener('beforeunload', function() {
+      window.scrollTo(0, 0);
+    });
+  </script>
   <!-- Google tag (gtag.js / GTM) - Non-blocking idle initialization -->
   <script>
     window.dataLayer = window.dataLayer || [];

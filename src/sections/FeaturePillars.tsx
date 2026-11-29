@@ -209,16 +209,27 @@ export function FeaturePillars() {
   const [active, setActive] = useState(0);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabListRef = useRef<HTMLDivElement | null>(null);
+  const isFirstMount = useRef(true);
   const isClickingRef = useRef(false);
 
   const activePillar = PILLARS[active] ?? PILLARS[0];
 
   useEffect(() => {
-    tabRefs.current[active]?.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest",
-      inline: "center",
-    });
+    // Avoid triggering on initial mount so page refresh never scrolls down to pillars
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+    const container = tabListRef.current;
+    const tab = tabRefs.current[active];
+    if (container && tab) {
+      const scrollLeft = tab.offsetLeft - container.clientWidth / 2 + tab.clientWidth / 2;
+      container.scrollTo({
+        left: Math.max(0, scrollLeft),
+        behavior: "smooth",
+      });
+    }
   }, [active]);
 
   useEffect(() => {
@@ -286,6 +297,7 @@ export function FeaturePillars() {
         {/* Sticky tabs header for quick jumping across pillars */}
         <div className="sticky top-16 z-30 -mx-4 mt-10 px-4 py-3 bg-white/80 backdrop-blur-xl dark:bg-[#0b0a14]/80 border-y border-stone-200/60 dark:border-white/10 transition-colors">
           <div
+            ref={tabListRef}
             role="tablist"
             aria-label="Feature pillars"
             className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"
