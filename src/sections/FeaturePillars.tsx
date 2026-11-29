@@ -208,39 +208,47 @@ function Telemetry({ pillarId }: { pillarId: string }) {
 
 function PillarContent({ pillar }: { pillar: Pillar }): ReactNode {
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.3fr]">
-      <div className="copy-swap">
-        <h3 className="text-2xl font-extrabold sm:text-3xl">{pillar.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-          {pillar.description}
-        </p>
-        <ul className="mt-5 space-y-2.5">
-          {pillar.bullets.map((bullet, i) => (
-            <li
-              key={bullet}
-              className="copy-bullet flex items-start gap-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200"
-              style={{ animationDelay: `${0.08 + i * 0.07}s` }}
-            >
-              <CheckIcon size={16} className="mt-0.5 shrink-0 text-brand-500" />
-              {bullet}
-            </li>
-          ))}
-        </ul>
-        <Link
-          to={pillar.href}
-          className="mt-6 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-600 transition hover:gap-2.5 dark:text-brand-400"
-        >
-          Explore this feature
-          <ArrowRightIcon size={15} />
-        </Link>
+    <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.3fr]">
+      {/* Left copy column with locked baseline and bottom-anchored CTA */}
+      <div className="copy-swap flex flex-col justify-between self-stretch min-h-[420px] sm:min-h-[460px]">
+        <div>
+          <h3 className="flex items-start text-2xl font-extrabold sm:text-3xl leading-tight min-h-[4rem] sm:min-h-[4.5rem]">
+            {pillar.title}
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400 min-h-[3.75rem]">
+            {pillar.description}
+          </p>
+          <ul className="mt-5 space-y-2.5">
+            {pillar.bullets.map((bullet, i) => (
+              <li
+                key={bullet}
+                className="copy-bullet flex items-start gap-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200"
+                style={{ animationDelay: `${0.08 + i * 0.07}s` }}
+              >
+                <CheckIcon size={16} className="mt-0.5 shrink-0 text-brand-500" />
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="pt-6">
+          <Link
+            to={pillar.href}
+            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-600 transition hover:gap-2.5 dark:text-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-md"
+          >
+            Explore this feature
+            <ArrowRightIcon size={15} />
+          </Link>
+        </div>
       </div>
 
-      {/* morphing browser mockup with live inner UI */}
-      <div className="mock-stage" aria-hidden="false">
-        <div className="mock-tilt">
-          <div className="mock-frame relative overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
-            <div className="relative">
-              <div key={pillar.id} className="mock-body animate-mockIn">
+      {/* Morphing browser mockup with standardized locked-height frame */}
+      <div className="mock-stage w-full self-start" aria-hidden="false">
+        <div className="mock-tilt w-full">
+          <div className="mock-frame relative w-full h-[460px] sm:h-[480px] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
+            <div className="relative h-full">
+              <div key={pillar.id} className="mock-body animate-mockIn h-full">
                 <Mockup name={pillar.preview} />
               </div>
               <Telemetry pillarId={pillar.id} />
