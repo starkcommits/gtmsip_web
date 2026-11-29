@@ -70,8 +70,40 @@
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
   }
 
-  /* pointer-tracking spotlight glow */
+  /* pointer-tracking border beam (Linear/Raycast style) */
   .card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(124, 58, 237, 0.5),
+      rgba(34, 211, 238, 0.3) 40%,
+      transparent 75%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+  }
+  .dark .card::before {
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(139, 92, 246, 0.65),
+      rgba(34, 211, 238, 0.35) 40%,
+      transparent 75%
+    );
+  }
+  .card.card-spot::before {
+    opacity: 1;
+  }
+  /* pointer-tracking inner spotlight glow */
+  .card::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -81,37 +113,20 @@
     transition: opacity 0.35s;
     background: radial-gradient(
       420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(139, 92, 246, 0.08),
+      transparent 45%
+    );
+    z-index: 0;
+  }
+  .dark .card::after {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
       rgba(139, 92, 246, 0.14),
       transparent 42%
     );
-    z-index: 0;
   }
-  .card.card-spot::before {
+  .card.card-spot::after {
     opacity: 1;
-  }
-  /* thin corner brackets + scanline shimmer on hover */
-  .card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s;
-    background: linear-gradient(
-      115deg,
-      transparent 30%,
-      rgba(34, 211, 238, 0.08) 45%,
-      rgba(139, 92, 246, 0.12) 50%,
-      transparent 65%
-    );
-    background-size: 260% 100%;
-    background-position: 120% 0;
-    z-index: 0;
-  }
-  .card:hover::after {
-    opacity: 1;
-    animation: scanSweep 1.4s ease-out;
   }
 
   .card-hover {

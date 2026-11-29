@@ -171,8 +171,10 @@ export function TeamsBento() {
   }, []);
 
   return (
-    <section id="teams" ref={rootRef} className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="teams-title">
-      <div className="container-x">
+    <section id="teams" ref={rootRef} className="section relative overflow-hidden border-b border-stone-200 dark:border-white/10" aria-labelledby="teams-title">
+      {/* Calm ambient depth glow */}
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-brand-500/10 blur-[130px]" />
+      <div className="container-x relative z-10">
         <div className="max-w-2xl">
           <ScrambleLabel text="Built for teams & agencies">
             <UsersIcon size={13} />

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Mockup } from "../components/mockups";
 import type { PreviewKey } from "../data/features";
 import { ArrowRightIcon, CheckIcon } from "../components/icons";
@@ -179,7 +180,7 @@ function Telemetry({ pillarId }: { pillarId: string }) {
           <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-400" />
           Endpoint healthy
         </span>
-        <span className="text-stone-500">webhook · demo</span>
+        <span className="text-stone-400 font-mono text-[9.5px]">latency 12ms · webhook</span>
       </div>
       <ul className="space-y-0.5">
         {data.rows.slice(0, visible).map((row, i) => (
@@ -335,7 +336,9 @@ export function FeaturePillars() {
   return (
     <section id="pillars" ref={rootRef} aria-labelledby="pillars-title" className="relative">
       <div className="pillars-stage relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-16 sm:py-20">
-        <div className="container-x">
+        {/* Ambient atmosphere depth (static, calm enterprise lighting) */}
+        <div aria-hidden="true" className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-brand-600/10 dark:bg-brand-500/10 blur-[140px]" />
+        <div className="container-x relative z-10">
           <div className="max-w-2xl">
             <ScrambleLabel text="Product tour" />
             <h2 id="pillars-title" className="mt-5 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
@@ -389,13 +392,20 @@ export function FeaturePillars() {
                       aria-controls={`panel-${pillar.id}`}
                       tabIndex={selected ? 0 : -1}
                       onClick={() => goToPillar(idx)}
-                      className={`relative whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold transition duration-200 ${
+                      className={`relative whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold transition-colors duration-200 ${
                         selected
-                          ? "bg-brand-600 text-white shadow-[0_10px_24px_-12px_rgba(124,58,237,0.9)]"
-                          : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white"
+                          ? "text-white"
+                          : "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white"
                       }`}
                     >
-                      {pillar.label}
+                      {selected && (
+                        <motion.span
+                          layoutId="active-pillar-pill"
+                          className="absolute inset-0 rounded-full bg-brand-600 shadow-[0_10px_24px_-12px_rgba(124,58,237,0.9)]"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        />
+                      )}
+                      <span className="relative z-10">{pillar.label}</span>
                     </button>
                   );
                 })}

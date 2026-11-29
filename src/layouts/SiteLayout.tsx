@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import { NetworkCanvas } from "../components/cinematic/NetworkCanvas";
 import { Loader } from "../components/cinematic/Loader";
 import { Cursor } from "../components/cinematic/Cursor";
 import { ScrollChrome } from "../components/cinematic/ScrollChrome";
@@ -59,7 +58,6 @@ export function SiteLayout() {
       </a>
       <ScrollManager />
       <Loader />
-      <NetworkCanvas />
       <Cursor />
       <MicroInteractions />
       <Navbar />
