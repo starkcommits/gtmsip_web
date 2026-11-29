@@ -133,7 +133,7 @@ export function Hero() {
     <section
       id="hero"
       ref={rootRef}
-      className="relative flex min-h-[calc(100svh-4rem)] lg:min-h-[calc(100vh-4rem)] -mt-4 sm:-mt-6 lg:-mt-8 items-center overflow-hidden border-b border-white/10 bg-transparent"
+      className="relative flex flex-col justify-start items-center min-h-[calc(100svh-4rem)] lg:min-h-[calc(100vh-4rem)] overflow-hidden border-b border-white/10 bg-transparent pt-2 sm:pt-3 lg:pt-4"
     >
       {/* Atmosphere */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-pattern opacity-50" />
@@ -162,25 +162,25 @@ export function Hero() {
 
       {/* HUD micro labels */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden font-mono text-[10px] font-bold tracking-[0.18em] text-stone-700 dark:text-stone-300 lg:block">
-        <span className="absolute left-10 top-24 flex items-center gap-1.5">
+        <span className="absolute left-10 top-12 flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-400" />
           SYS.ONLINE
         </span>
-        <span className="absolute right-10 top-24">LATENCY 12ms</span>
+        <span className="absolute right-10 top-12">LATENCY 12ms</span>
         <span className="absolute left-10 bottom-24">WEBHOOK 200</span>
         <span className="absolute right-10 bottom-24 text-brand-700 dark:text-brand-300">SCROLL TO SCRUB ▾</span>
       </div>
 
       {/* Content */}
-      <div className="container-x relative z-10 pt-4 pb-8 sm:pt-6 sm:pb-12 lg:pt-8 lg:pb-16 text-center">
+      <div className="container-x relative z-10 pt-1 pb-4 sm:pt-2 sm:pb-6 lg:pt-2 lg:pb-8 text-center">
         <div ref={contentRef} className="mx-auto max-w-4xl" style={{ willChange: "transform, opacity" }}>
           {/* Logo */}
-          <div className="hero-stagger relative mx-auto mb-4 sm:mb-5 flex justify-center">
+          <div className="hero-stagger relative mx-auto mb-3 sm:mb-4 flex justify-center">
             <span
               aria-hidden="true"
-              className="absolute inset-0 mx-auto h-20 w-20 rounded-full bg-brand-500/30 blur-2xl"
+              className="absolute inset-0 mx-auto h-18 w-18 rounded-full bg-brand-500/30 blur-2xl"
             />
-            <div className="relative flex h-[76px] w-[76px] sm:h-[84px] sm:w-[84px] items-center justify-center rounded-[20px] border border-stone-200/80 bg-white/95 p-3 shadow-[0_18px_45px_-18px_rgba(124,58,237,0.25)] ring-1 ring-stone-900/5 backdrop-blur-sm dark:border-white/15 dark:bg-[#121024]/90 dark:shadow-[0_18px_45px_-18px_rgba(46,16,101,0.65)] dark:ring-white/15">
+            <div className="relative flex h-[68px] w-[68px] sm:h-[76px] sm:w-[76px] items-center justify-center rounded-[18px] border border-stone-200/80 bg-white/95 p-2.5 shadow-[0_18px_45px_-18px_rgba(124,58,237,0.25)] ring-1 ring-stone-900/5 backdrop-blur-sm dark:border-white/15 dark:bg-[#121024]/90 dark:shadow-[0_18px_45px_-18px_rgba(46,16,101,0.65)] dark:ring-white/15">
               <picture>
                 <source
                   type="image/webp"
@@ -189,8 +189,8 @@ export function Hero() {
                 <img
                   src={resolved === "dark" ? "/images/symbol-dark-2x.webp" : "/images/symbol-light-2x.webp"}
                   alt="GTMSip — AI Sales Automation & Meta Business Platform"
-                  width={68}
-                  height={68}
+                  width={56}
+                  height={56}
                   {...{ fetchpriority: "high" }}
                   decoding="async"
                   className="h-full w-full object-contain"
@@ -207,12 +207,12 @@ export function Hero() {
           </div>
 
           {/* Title */}
-          <div className="mt-4 sm:mt-5">
+          <div className="mt-3 sm:mt-4">
             <AnimatedTitle />
           </div>
 
           {/* Subcopy */}
-          <p className="hero-stagger mx-auto mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-stone-600 dark:text-stone-300">
+          <p className="hero-stagger mx-auto mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-stone-600 dark:text-stone-300">
             GTMSip is the AI-driven sales and social platform. Firecrawl scrapes
             lead lists, Google plugins pull and store data in your sheets, and
             Claude MCP wires it all into AI workflows — with a shared WhatsApp
@@ -220,7 +220,7 @@ export function Hero() {
           </p>
 
           {/* Special Offer & Spots Tracker Badge */}
-          <div className="hero-stagger mt-4 sm:mt-5 flex justify-center px-2">
+          <div className="hero-stagger mt-3 sm:mt-3.5 flex justify-center px-2">
             <button
               type="button"
               onClick={openWaitlistModal}
@@ -235,12 +235,12 @@ export function Hero() {
           </div>
 
           {/* CTAs */}
-          <div className="hero-stagger mt-4 sm:mt-5 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
+          <div className="hero-stagger mt-3 sm:mt-3.5 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
             <button
               type="button"
               onClick={openWaitlistModal}
               data-magnetic
-              className="group btn-primary relative w-full overflow-hidden px-8 py-3.5 text-base sm:w-auto"
+              className="group btn-primary relative w-full overflow-hidden px-8 py-3 text-base sm:w-auto"
             >
               <span className="btn-shimmer" aria-hidden="true" />
               Join the waitlist
@@ -249,13 +249,13 @@ export function Hero() {
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
             </button>
-            <Link to="/how-it-works" data-magnetic className="btn-secondary w-full px-7 py-3.5 text-center sm:w-auto">
+            <Link to="/how-it-works" data-magnetic className="btn-secondary w-full px-7 py-3 text-center sm:w-auto">
               See how it works
             </Link>
           </div>
 
           {/* Trust line */}
-          <p className="hero-stagger mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold text-stone-600 dark:text-stone-300">
+          <p className="hero-stagger mt-3 sm:mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-semibold text-stone-600 dark:text-stone-300">
             <span className="inline-flex items-center gap-1.5">
               <CheckIcon size={13} className="text-brand-600 dark:text-brand-400" />
               Firecrawl-powered lead scraping
