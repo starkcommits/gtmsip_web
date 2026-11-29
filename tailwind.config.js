@@ -14,6 +14,7 @@ export default {
           "sans-serif",
         ],
         serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
+        mono: ['"Geist Mono"', '"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       spacing: {
         '75': '18.75rem',
