@@ -76,6 +76,11 @@ function waitlistApiPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [youwareVitePlugin(), react(), waitlistApiPlugin()],
+  resolve: {
+    alias: {
+      '@': path.resolve(process.cwd(), './src'),
+    },
+  },
   build: {
     rollupOptions: {
       output: {

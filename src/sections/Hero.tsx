@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRightIcon, CheckIcon, ZapIcon } from "../components/icons";
 import { ScrambleLabel } from "../components/cinematic/ScrambleLabel";
+import OrbitingCirclesGlobe from "../components/ui/orbiting-circles-02";
 import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from "../lib/motion";
 import { openWaitlistModal, useWaitlistCount } from "../lib/waitlist";
 import { useTheme } from "../lib/theme";
@@ -144,6 +145,13 @@ export function Hero() {
         aria-hidden="true"
         className="hero-glow-right pointer-events-none absolute -right-32 top-20 h-[380px] w-[380px] rounded-full bg-cyan-400/15 blur-3xl"
       />
+      {/* Background Orbiting Circles Globe replacing rotating dotted lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden opacity-60 dark:opacity-80"
+      >
+        <OrbitingCirclesGlobe />
+      </div>
       {/* corner brackets */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-6 hidden lg:block">
         <span className="absolute left-0 top-0 h-8 w-8 border-l border-t border-brand-400/40" />

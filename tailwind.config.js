@@ -15,6 +15,16 @@ export default {
         ],
         serif: ['"Instrument Serif"', "ui-serif", "Georgia", "serif"],
       },
+      spacing: {
+        '75': '18.75rem',
+        '110': '27.5rem',
+        '145': '36.25rem',
+        '150': '37.5rem',
+        '160': '40rem',
+        '180': '45rem',
+        '220': '55rem',
+        '265': '66.25rem',
+      },
       colors: {
         brand: {
           50: "#f5f3ff",

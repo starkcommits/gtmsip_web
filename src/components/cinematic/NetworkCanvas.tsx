@@ -23,22 +23,6 @@ type Node = {
   r: number;
 };
 
-type OrbitNode = {
-  label: string;
-  angle: number;
-  radius: number;
-  speed: number;
-  color: string;
-};
-
-const ORBIT_NODES: OrbitNode[] = [
-  { label: "Firecrawl", angle: 0, radius: 1, speed: 0.14, color: "#22D3EE" },
-  { label: "Claude MCP", angle: 1.25, radius: 1, speed: 0.11, color: "#8B5CF6" },
-  { label: "Sheets", angle: 2.5, radius: 1, speed: 0.16, color: "#34D399" },
-  { label: "WhatsApp", angle: 3.75, radius: 1, speed: 0.12, color: "#A78BFA" },
-  { label: "Instagram", angle: 5.1, radius: 1, speed: 0.15, color: "#F472B6" },
-];
-
 const VIOLET = "139, 92, 246";
 const CYAN = "34, 211, 238";
 
@@ -263,55 +247,7 @@ export function NetworkCanvas() {
         ctx.fill();
       }
 
-      // hero orbiting product nodes with labels (fade out after warp)
-      const orbitAlpha = (1 - clamp((p - 0.08) / 0.1, 0, 1)) * (1 - converge * 0.6);
-      if (orbitAlpha > 0.02) {
-        const orbitR = scale * (mobile ? 0.72 : 0.95) * (1 - warp * 0.7);
-        const font = mobile ? 10 : 11;
-        ctx.font = `600 ${font}px "JetBrains Mono", ui-monospace, monospace`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        // links from centre to each orbit node
-        for (const node of ORBIT_NODES) {
-          const a = node.angle + time * node.speed;
-          const ox = cx + Math.cos(a) * orbitR + pmx * 14;
-          const oy = cy + Math.sin(a) * orbitR * 0.62 + pmy * 10;
-          ctx.strokeStyle = `rgba(${CYAN},${0.28 * orbitAlpha})`;
-          ctx.setLineDash([4, 6]);
-          ctx.lineDashOffset = -time * 20;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(ox, oy);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          const g = ctx.createRadialGradient(ox, oy, 0, ox, oy, 14);
-          g.addColorStop(0, `${node.color}${Math.round(orbitAlpha * 200).toString(16).padStart(2, "0")}`);
-          g.addColorStop(1, `${node.color}00`);
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(ox, oy, 14, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = node.color;
-          ctx.beginPath();
-          ctx.arc(ox, oy, 3.2, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = `rgba(226,232,240,${0.92 * orbitAlpha})`;
-          ctx.fillText(node.label, ox, oy - 16);
-        }
-
-        // centre halo (logo node)
-        const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, mobile ? 54 : 72);
-        halo.addColorStop(0, `rgba(${VIOLET},${0.34 * orbitAlpha})`);
-        halo.addColorStop(1, `rgba(${VIOLET},0)`);
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(cx, cy, mobile ? 54 : 72, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      // hero orbiting product nodes replaced by dedicated OrbitingCirclesGlobe in Hero section
     };
 
     raf = requestAnimationFrame(frame);
