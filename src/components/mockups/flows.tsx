@@ -132,11 +132,11 @@ export function CommentDmMockup({ className = "" }: { className?: string }) {
       title: "Automated private DM",
       body: "The single allowed private reply continues the chat with your link.",
       visual: (
-        <div className="rounded-lg bg-[#16132e] p-2.5 dark:bg-black/40">
+        <div className="rounded-lg bg-stone-50 border border-stone-200/80 p-2.5 dark:border-white/10 dark:bg-black/40">
           <p className="text-[9.5px] font-extrabold uppercase tracking-wide text-stone-500">
             Direct message · 1 of 1 per comment
           </p>
-          <p className="mt-1.5 rounded-lg rounded-bl-sm bg-white/10 px-2 py-1.5 text-[10.5px] text-stone-200">
+          <p className="mt-1.5 rounded-lg rounded-bl-sm bg-white dark:bg-white/10 px-2 py-1.5 text-[10.5px] text-stone-800 dark:text-stone-200 shadow-sm border border-stone-200/60 dark:border-transparent">
             Hi! Here's the lookbook + pricing you asked for 👇
           </p>
           <p className="mt-1.5 inline-block rounded-lg rounded-br-sm bg-brand-600 px-2 py-1.5 text-[10.5px] font-semibold text-white">

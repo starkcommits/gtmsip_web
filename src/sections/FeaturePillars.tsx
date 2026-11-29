@@ -173,27 +173,27 @@ function Telemetry({ pillarId }: { pillarId: string }) {
   }, [pillarId, data]);
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 rounded-b-2xl border-t border-white/10 bg-[#0B0A1A]/92 p-3 font-mono text-[10.5px] leading-relaxed backdrop-blur-sm">
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 rounded-b-2xl border-t border-stone-200/80 bg-white/95 text-stone-700 dark:border-white/10 dark:bg-[#0B0A1A]/92 dark:text-cyan-300/90 p-3 font-mono text-[10.5px] leading-relaxed backdrop-blur-sm transition-colors">
       <div className="mb-1.5 flex items-center justify-between">
-        <span className="flex items-center gap-1.5 font-bold uppercase tracking-[0.14em] text-emerald-400">
-          <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-400" />
+        <span className="flex items-center gap-1.5 font-bold uppercase tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
+          <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-500 dark:bg-emerald-400" />
           Endpoint healthy
         </span>
-        <span className="text-stone-400 font-mono text-[9.5px]">latency 12ms · webhook</span>
+        <span className="text-stone-500 dark:text-stone-400 font-mono text-[9.5px]">latency 12ms · webhook</span>
       </div>
       <ul className="space-y-0.5">
         {data.rows.slice(0, visible).map((row, i) => (
           <li
             key={row}
             className={`telemetry-row ${
-              data.amber === i ? "text-amber-400" : "text-cyan-300/90"
+              data.amber === i ? "text-amber-600 dark:text-amber-400" : "text-brand-700 dark:text-cyan-300/90"
             }`}
           >
             {data.amber === i ? `↻ ${row}  · retry` : row}
           </li>
         ))}
       </ul>
-      <pre className="mt-1.5 overflow-hidden whitespace-pre-wrap border-l-2 border-brand-500/60 pl-2 text-brand-300/90">
+      <pre className="mt-1.5 overflow-hidden whitespace-pre-wrap border-l-2 border-brand-500/60 pl-2 text-stone-800 dark:text-brand-300/90">
         {typed}
         <span className="telemetry-caret">▌</span>
       </pre>
@@ -374,7 +374,7 @@ export function FeaturePillars() {
 
                   {/* Mobile & Tablet (< lg): render the mockup inline below each card */}
                   <div className="mt-8 lg:hidden">
-                    <div className="mock-frame relative w-full h-[440px] overflow-hidden rounded-2xl shadow-xl border border-stone-200/80 dark:border-white/10 bg-[#16132e]">
+                    <div className="mock-frame relative w-full h-[440px] overflow-hidden rounded-2xl shadow-xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#16132e] transition-colors">
                       <div className="relative h-full">
                         <Mockup name={pillar.preview} />
                         <Telemetry pillarId={pillar.id} />
@@ -391,16 +391,16 @@ export function FeaturePillars() {
           <div className="hidden lg:block self-stretch relative">
             <div className="sticky top-28 xl:top-32 w-full">
               <div className="mock-tilt w-full">
-                <div className="mock-frame relative w-full h-[520px] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] border border-stone-200/80 dark:border-white/10 bg-[#16132e]">
+                <div className="mock-frame relative w-full h-[520px] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.12)] dark:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#16132e] transition-colors">
                   <div className="relative h-full">
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={activePillar.id}
-                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        initial={{ opacity: 0, y: 8, scale: 0.99 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                        transition={{ duration: 0.25, ease: "easeOut" }}
-                        className="h-full"
+                        exit={{ opacity: 0, y: -8, scale: 0.99 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="h-full bg-white dark:bg-[#16132e]"
                       >
                         <Mockup name={activePillar.preview} />
                       </motion.div>
