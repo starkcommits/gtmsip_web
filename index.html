@@ -3,6 +3,14 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.addEventListener('beforeunload', function() {
+      window.scrollTo(0, 0);
+    });
+  </script>
   <!-- Google tag (gtag.js / GTM) - Non-blocking idle initialization -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -60,9 +68,6 @@
   <meta name="twitter:image" content="https://gtmsip.com/images/og-image.png" />
   <meta name="twitter:image:alt" content="AI Sales &amp; WhatsApp Marketing Automation Platform | GTMSip" />
 
-    <!-- Google Search Console Verification Placeholder -->
-    <meta name="google-site-verification" content="%VITE_GSC_VERIFICATION_TOKEN%" />
-
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0a14" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -72,14 +77,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -118,9 +123,9 @@
             "offers": {
               "@type": "AggregateOffer",
               "priceCurrency": "USD",
-              "lowPrice": "49",
-              "highPrice": "299",
-              "offerCount": "3"
+              "availability": "https://schema.org/PreOrder",
+              "price": "0",
+              "description": "Early-bird waitlist preview. Transparent tier pricing confirmed at launch."
             },
             "publisher": {
               "@id": "https://gtmsip.com/#organization"

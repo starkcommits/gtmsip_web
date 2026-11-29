@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /** App-window frame used by all product mockups */
 export function MockFrame({
-  title = "app.gtsip.com",
+  title = "app.gtmsip.com",
   children,
   className = "",
   bare = false,
@@ -14,20 +14,21 @@ export function MockFrame({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-[#16132e] dark:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] ${className}`}
+      className={`h-full flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-[#16132e] dark:shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] ${className}`}
     >
-      <div className="flex items-center gap-2 border-b border-stone-200 bg-stone-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
+      <div className="flex shrink-0 items-center gap-2 border-b border-stone-200 bg-stone-50 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" aria-hidden="true" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" aria-hidden="true" />
         <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" aria-hidden="true" />
-        <span className="ml-2 truncate rounded-md bg-white px-2.5 py-0.5 text-[10px] font-semibold text-stone-500 dark:bg-white/10 dark:text-stone-400">
+        <span className="ml-2 truncate rounded-md bg-stone-200/60 dark:bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-stone-600 dark:text-stone-300">
           {title}
         </span>
-        <span className="ml-auto text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-          Demo data
+        <span className="ml-auto flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+          <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-500 dark:bg-emerald-400" />
+          live demo
         </span>
       </div>
-      <div className={bare ? "" : "p-3.5 sm:p-4"}>{children}</div>
+      <div className={`flex-1 overflow-hidden ${bare ? "" : "p-3.5 sm:p-4"}`}>{children}</div>
     </div>
   );
 }

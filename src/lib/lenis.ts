@@ -21,6 +21,7 @@ export function useSmoothScroll() {
       syncTouch: false,
     });
     lenisInstance = lenis;
+    (window as any).__lenis = lenis;
 
     const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);

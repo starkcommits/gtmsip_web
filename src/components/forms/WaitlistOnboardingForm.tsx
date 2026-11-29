@@ -92,6 +92,8 @@ export function WaitlistOnboardingForm({
     return (
       <div
         role="status"
+        aria-live="polite"
+        aria-atomic="true"
         className="card animate-fadeUp flex flex-col items-center text-center p-6 sm:p-10"
       >
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-400/20 dark:text-emerald-400">

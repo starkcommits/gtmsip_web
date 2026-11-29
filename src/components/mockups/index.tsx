@@ -38,8 +38,8 @@ export function Mockup({
   const Component = MOCKUPS[name] ?? InboxMockup;
   const description = MOCKUP_DESCRIPTIONS[name] ?? "GTMSip product interface preview";
   return (
-    <figure role="img" aria-label={description} className="relative">
-      <Component className={className} />
+    <figure role="img" aria-label={description} className="relative h-full">
+      <Component className={className ?? "h-full"} />
     </figure>
   );
 }

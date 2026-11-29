@@ -37,9 +37,9 @@ export function ScrambleLabel({
   }, [text]);
 
   return (
-    <span className={`eyebrow ${className}`}>
+    <span className={`eyebrow max-w-full overflow-hidden ${className}`}>
       {children}
-      <span ref={ref} className="font-mono tracking-[0.14em]">
+      <span ref={ref} className="font-mono tracking-[0.06em] sm:tracking-[0.14em] text-[9.5px] sm:text-[11px] truncate">
         {text}
       </span>
     </span>

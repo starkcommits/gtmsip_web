@@ -17,10 +17,13 @@ function LegalLayout({
   children: ReactNode;
 }) {
   const location = useLocation();
-  const breadcrumbs = [
-    { name: "Legal", path: "/legal/privacy" },
-    { name: title, path: location.pathname },
-  ];
+  const breadcrumbs =
+    location.pathname === "/legal/privacy"
+      ? [{ name: title, path: location.pathname }]
+      : [
+          { name: "Legal", path: "/legal/privacy" },
+          { name: title, path: location.pathname },
+        ];
 
   usePageMeta({
     title: `${title} — GTMSip Compliance & Legal`,

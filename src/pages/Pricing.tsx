@@ -195,11 +195,17 @@ export default function Pricing() {
         aria-labelledby="compare-title"
       >
         <div className="container-x">
-          <h2 id="compare-title" className="text-2xl font-extrabold sm:text-3xl">
-            Tier comparison
-          </h2>
-          <div className="mt-7 overflow-x-auto rounded-2xl border border-stone-200 dark:border-white/10">
-            <table className="w-full min-w-[640px] text-left">
+          <div className="flex items-center justify-between">
+            <h2 id="compare-title" className="text-2xl font-extrabold sm:text-3xl">
+              Tier comparison
+            </h2>
+            <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-stone-500 sm:hidden dark:text-stone-400">
+              Scroll horizontally →
+            </span>
+          </div>
+          <div className="relative mt-7">
+            <div className="overflow-x-auto rounded-2xl border border-stone-200 dark:border-white/10">
+              <table className="w-full min-w-[640px] text-left">
               <caption className="sr-only">
                 Feature comparison between Starter, Growth and Agency tiers
               </caption>
@@ -241,6 +247,7 @@ export default function Pricing() {
               </tbody>
             </table>
           </div>
+        </div>
           <p className="mt-3 text-xs font-semibold text-stone-500 dark:text-stone-400">
             Planned features are labelled as such. Exact limits (seats, volume)
             are confirmed with you during the demo.

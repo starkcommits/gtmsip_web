@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { CheckIcon, ZapIcon } from "../components/icons";
+import { CheckIcon } from "../components/icons";
 import { ScrambleLabel } from "../components/cinematic/ScrambleLabel";
 import OrbitingCirclesGlobe from "../components/ui/orbiting-circles-02";
 import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from "../lib/motion";
@@ -160,9 +160,7 @@ export function Hero() {
         <div ref={contentRef} className="mx-auto" style={{ willChange: "transform, opacity" }}>
           {/* Eyebrow */}
           <div className="hero-stagger flex justify-center">
-            <ScrambleLabel text="AI for sales & social · Firecrawl · Claude MCP">
-              <ZapIcon size={13} />
-            </ScrambleLabel>
+            <ScrambleLabel text="A\ for sales & social · Firecrawl · Claude MCP" />
           </div>
 
           {/* Title */}

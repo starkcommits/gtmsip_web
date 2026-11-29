@@ -146,11 +146,23 @@ export default function BlogPost() {
 
         {/* Author card */}
         <div className="mt-6 flex items-center gap-3.5 border-t border-b border-stone-200 py-4 dark:border-white/10">
-          <img
-            src={post.author.avatar}
-            alt={`${post.author.name}, ${post.author.role} at GTMSip`}
-            className="h-11 w-11 rounded-full object-cover"
-          />
+          {post.author.avatar ? (
+            <img
+              src={post.author.avatar}
+              alt={`${post.author.name}, ${post.author.role} at GTMSip`}
+              className="h-11 w-11 rounded-full object-cover"
+            />
+          ) : (
+            <div
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-stone-300 bg-stone-200 text-stone-500 shadow-inner dark:border-white/10 dark:bg-white/10 dark:text-stone-400"
+              aria-label={`${post.author.name} avatar placeholder`}
+            >
+              <div className="absolute inset-0 -translate-x-full animate-[shimmerSlide_2s_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent dark:via-white/10" />
+              <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+            </div>
+          )}
           <div>
             <p className="text-sm font-extrabold text-stone-900 dark:text-white">
               {post.author.name}
