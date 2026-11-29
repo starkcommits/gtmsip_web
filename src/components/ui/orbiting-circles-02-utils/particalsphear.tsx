@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
 
-const PARTICLE_COUNT = 9000;
+const PARTICLE_COUNT = 2400;
 const RADIUS = 275;
 const COLORS = [
   "#ea580c",
@@ -18,7 +18,7 @@ interface Point3D {
   x: number;
   y: number;
   z: number;
-  color: string;
+  colorIndex: number;
 }
 
 function generateSpherePoints(count: number): Point3D[] {
@@ -42,7 +42,7 @@ function generateSpherePoints(count: number): Point3D[] {
     } else {
       colorIndex = Math.floor(Math.random() * COLORS.length);
     }
-    points.push({ x: Z, y: R, z: p, color: COLORS[colorIndex] });
+    points.push({ x: Z, y: R, z: p, colorIndex });
   }
   return points;
 }
@@ -60,61 +60,88 @@ export default function ParticleSphereAnimation({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: true, willReadFrequently: false });
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     const CANVAS_SIZE = 575;
     canvas.width = CANVAS_SIZE;
     canvas.height = CANVAS_SIZE;
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
+    ctx.imageSmoothingQuality = "medium";
+
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const wasVisible = isVisible;
+        isVisible = entry.isIntersecting;
+        if (!wasVisible && isVisible && !animFrameRef.current) {
+          animFrameRef.current = requestAnimationFrame(animate);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
+
+    // Reusable buffers to eliminate per-frame garbage collection
+    const buckets: { x: number; y: number; size: number }[][] = Array.from(
+      { length: COLORS.length },
+      () => []
+    );
 
     const animate = () => {
+      if (!isVisible) {
+        animFrameRef.current = undefined;
+        return;
+      }
+
       ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
       angleRef.current += 0.003;
       ctx.save();
       ctx.translate(CANVAS_SIZE / 2, CANVAS_SIZE / 2);
 
-      const projected = points.map((p) => {
-        const cos = Math.cos(angleRef.current);
-        const sin = Math.sin(angleRef.current);
+      const cos = Math.cos(angleRef.current);
+      const sin = Math.sin(angleRef.current);
+
+      // Clear buckets
+      for (let i = 0; i < COLORS.length; i++) {
+        buckets[i].length = 0;
+      }
+
+      // Project points and group by color
+      const len = points.length;
+      for (let i = 0; i < len; i++) {
+        const p = points[i];
         const rotX = p.x * cos - p.z * sin;
         const rotZ = p.x * sin + p.z * cos;
         const normZ = (rotZ + RADIUS) / (2 * RADIUS);
-        const distFromCenter = Math.sqrt(rotX * rotX + p.y * p.y);
-        const normDist = Math.min(distFromCenter / RADIUS, 1);
-        const opacity =
-          Math.max(0.1, Math.pow(normDist, 3) * 0.8) * (0.4 + 0.6 * normZ);
         const size = (0.4 + 0.8 * normZ) * 1.5;
 
-        return {
-          x: rotX,
-          y: p.y,
-          z: rotZ,
-          color: p.color,
-          opacity,
-          size,
-        };
-      });
+        buckets[p.colorIndex].push({ x: rotX, y: p.y, size });
+      }
 
-      projected.sort((a, b) => a.z - b.z);
+      // Batch draw each color with a single path (9 draw calls vs 9,000!)
+      for (let c = 0; c < COLORS.length; c++) {
+        const items = buckets[c];
+        if (items.length === 0) continue;
 
-      projected.forEach((p) => {
+        ctx.fillStyle = COLORS[c];
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.opacity;
+        for (let j = 0; j < items.length; j++) {
+          const it = items[j];
+          ctx.moveTo(it.x + it.size, it.y);
+          ctx.arc(it.x, it.y, it.size, 0, Math.PI * 2);
+        }
         ctx.fill();
-      });
+      }
 
-      ctx.globalAlpha = 1;
       ctx.restore();
       animFrameRef.current = requestAnimationFrame(animate);
     };
 
-    animate();
+    animFrameRef.current = requestAnimationFrame(animate);
 
     return () => {
+      observer.disconnect();
       if (animFrameRef.current) {
         cancelAnimationFrame(animFrameRef.current);
       }

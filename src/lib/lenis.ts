@@ -15,24 +15,44 @@ export function useSmoothScroll() {
       }
     }
 
-    const lenis = new Lenis({
-      lerp: 0.1,
-      smoothWheel: true,
-      syncTouch: false,
-    });
-    lenisInstance = lenis;
-    (window as any).__lenis = lenis;
+    let lenis: Lenis | null = null;
+    let raf: ((time: number) => void) | null = null;
+    let idleId: number | null = null;
 
-    const onScroll = () => ScrollTrigger.update();
-    lenis.on("scroll", onScroll);
+    const init = () => {
+      lenis = new Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+        syncTouch: false,
+      });
+      lenisInstance = lenis;
+      (window as any).__lenis = lenis;
 
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+      const onScroll = () => ScrollTrigger.update();
+      lenis.on("scroll", onScroll);
+
+      raf = (time: number) => lenis?.raf(time * 1000);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    };
+
+    // Defer initialization to idle thread to eliminate TBT on initial page paint
+    if ("requestIdleCallback" in window) {
+      idleId = (window as any).requestIdleCallback(init, { timeout: 250 });
+    } else {
+      idleId = window.setTimeout(init, 150);
+    }
 
     return () => {
-      gsap.ticker.remove(raf);
-      lenis.destroy();
+      if (idleId !== null) {
+        if ("cancelIdleCallback" in window) {
+          (window as any).cancelIdleCallback(idleId);
+        } else {
+          window.clearTimeout(idleId);
+        }
+      }
+      if (raf) gsap.ticker.remove(raf);
+      if (lenis) lenis.destroy();
       lenisInstance = null;
     };
   }, []);
