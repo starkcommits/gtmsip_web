@@ -1,12 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Mockup } from "../components/mockups";
 import type { PreviewKey } from "../data/features";
 import { ArrowRightIcon, CheckIcon } from "../components/icons";
 import { ScrambleLabel } from "../components/cinematic/ScrambleLabel";
 import { scrollToY } from "../lib/lenis";
-import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from "../lib/motion";
 
 interface Pillar {
   id: string;
@@ -203,230 +202,223 @@ function Telemetry({ pillarId }: { pillarId: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Pillar content (left copy + morphing mockup)                        */
-/* ------------------------------------------------------------------ */
-
-function PillarContent({ pillar }: { pillar: Pillar }): ReactNode {
-  return (
-    <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.3fr]">
-      {/* Left copy column with locked baseline and bottom-anchored CTA */}
-      <div className="copy-swap flex flex-col justify-between self-stretch min-h-[420px] sm:min-h-[460px]">
-        <div>
-          <h3 className="flex items-start text-2xl font-extrabold sm:text-3xl leading-tight min-h-[4rem] sm:min-h-[4.5rem]">
-            {pillar.title}
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400 min-h-[3.75rem]">
-            {pillar.description}
-          </p>
-          <ul className="mt-5 space-y-2.5">
-            {pillar.bullets.map((bullet, i) => (
-              <li
-                key={bullet}
-                className="copy-bullet flex items-start gap-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200"
-                style={{ animationDelay: `${0.08 + i * 0.07}s` }}
-              >
-                <CheckIcon size={16} className="mt-0.5 shrink-0 text-brand-500" />
-                <span>{bullet}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="pt-6">
-          <Link
-            to={pillar.href}
-            className="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-600 transition hover:gap-2.5 dark:text-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-md"
-          >
-            Explore this feature
-            <ArrowRightIcon size={15} />
-          </Link>
-        </div>
-      </div>
-
-      {/* Morphing browser mockup with standardized locked-height frame */}
-      <div className="mock-stage w-full self-start" aria-hidden="false">
-        <div className="mock-tilt w-full">
-          <div className="mock-frame relative w-full h-[460px] sm:h-[480px] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
-            <div className="relative h-full">
-              <div key={pillar.id} className="mock-body animate-mockIn h-full">
-                <Mockup name={pillar.preview} />
-              </div>
-              <Telemetry pillarId={pillar.id} />
-              {/* scanline shimmer */}
-              <span className="mock-scan rounded-2xl" aria-hidden="true" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* FeaturePillars — pinned 600vh product tour                          */
+/* FeaturePillars — Enterprise Sticky Split-Scroll Architecture       */
 /* ------------------------------------------------------------------ */
 
 export function FeaturePillars() {
   const [active, setActive] = useState(0);
-  const rootRef = useRef<HTMLElement>(null);
-  const railFillRef = useRef<HTMLDivElement>(null);
-  const mockRef = useRef<HTMLDivElement>(null);
-  const stRef = useRef<ScrollTrigger | null>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const isClickingRef = useRef(false);
 
-  const activePillar = PILLARS[active];
+  const activePillar = PILLARS[active] ?? PILLARS[0];
 
-  useLayoutEffect(() => {
-    if (prefersReducedMotion()) return;
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 768px)", () => {
-      const ctx = gsap.context(() => {
-        const st = ScrollTrigger.create({
-          trigger: rootRef.current,
-          start: "top top",
-          end: () => `+=${window.innerHeight * 6}`,
-          pin: ".pillars-stage",
-          pinSpacing: true,
-          scrub: 0.6,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            const p = self.progress;
-            const idx = Math.min(PILLARS.length - 1, Math.floor(p * PILLARS.length));
-            setActive((prev) => (prev === idx ? prev : idx));
-            if (railFillRef.current) {
-              railFillRef.current.style.transform = `scaleY(${p})`;
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isClickingRef.current) return;
+        // Find entry closest to middle of viewport
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = cardsRef.current.indexOf(entry.target as HTMLDivElement);
+            if (idx !== -1) {
+              setActive(idx);
             }
-            if (mockRef.current) {
-              // gentle 3D morph across the tour
-              const local = p * PILLARS.length - idx;
-              const rx = Math.sin(p * Math.PI * 3) * 3.5;
-              const ry = Math.cos(p * Math.PI * 2) * 6;
-              const y = Math.sin(local * Math.PI) * -8;
-              mockRef.current.style.setProperty("--mock-rx", `${rx}deg`);
-              mockRef.current.style.setProperty("--mock-ry", `${ry}deg`);
-              mockRef.current.style.setProperty("--mock-y", `${y}px`);
-            }
-          },
+          }
         });
-        stRef.current = st;
-      }, rootRef);
-      return () => {
-        ctx.revert();
-        stRef.current = null;
-      };
+      },
+      {
+        rootMargin: "-25% 0px -40% 0px",
+        threshold: 0.1,
+      }
+    );
+
+    cardsRef.current.forEach((el) => {
+      if (el) observer.observe(el);
     });
 
-    return () => mm.revert();
+    return () => observer.disconnect();
   }, []);
 
   const goToPillar = (idx: number) => {
-    const st = stRef.current;
-    if (!st) {
-      setActive(idx);
-      return;
+    setActive(idx);
+    const el = cardsRef.current[idx];
+    if (el) {
+      isClickingRef.current = true;
+      const top = el.getBoundingClientRect().top + window.scrollY - 150;
+      scrollToY(top);
+      window.setTimeout(() => {
+        isClickingRef.current = false;
+      }, 700);
     }
-    const target = st.start + (st.end - st.start) * ((idx + 0.5) / PILLARS.length);
-    scrollToY(target);
   };
 
   return (
-    <section id="pillars" ref={rootRef} aria-labelledby="pillars-title" className="relative">
-      <div className="pillars-stage relative flex min-h-[100svh] flex-col justify-center overflow-hidden py-16 sm:py-20">
-        {/* Ambient atmosphere depth (static, calm enterprise lighting) */}
-        <div aria-hidden="true" className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-brand-600/10 dark:bg-brand-500/10 blur-[140px]" />
-        <div className="container-x relative z-10">
-          <div className="max-w-2xl">
-            <ScrambleLabel text="Product tour" />
-            <h2 id="pillars-title" className="mt-5 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-              Six pillars.{" "}
-              <span className="font-serif italic font-normal text-brand-600 dark:text-brand-400">
-                One workspace.
-              </span>
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-400">
-              From scraped lead to closed deal — scrub through the pillars below;
-              each preview runs on synthetic demo data such as Aarav Sharma,
-              Bloom Studio and Order&nbsp;#4821.
-            </p>
+    <section id="pillars" aria-labelledby="pillars-title" className="relative py-20 sm:py-28 border-b border-stone-200 dark:border-white/10">
+      {/* Ambient atmosphere depth (static, calm enterprise lighting) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-brand-600/10 dark:bg-brand-500/10 blur-[140px]"
+      />
+
+      <div className="container-x relative z-10">
+        <div className="max-w-2xl">
+          <ScrambleLabel text="Product tour" />
+          <h2 id="pillars-title" className="mt-5 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+            Six pillars.{" "}
+            <span className="font-serif italic font-normal text-brand-600 dark:text-brand-400">
+              One workspace.
+            </span>
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-400">
+            From scraped lead to closed deal — explore the six integrated modules below. Each preview runs on synthetic demo data such as Aarav Sharma, Bloom Studio and Order&nbsp;#4821.
+          </p>
+        </div>
+
+        {/* Sticky tabs header for quick jumping across pillars */}
+        <div className="sticky top-16 z-30 -mx-4 mt-10 px-4 py-3 bg-white/80 backdrop-blur-xl dark:bg-[#0b0a14]/80 border-y border-stone-200/60 dark:border-white/10 transition-colors">
+          <div
+            role="tablist"
+            aria-label="Feature pillars"
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"
+          >
+            {PILLARS.map((pillar, idx) => {
+              const selected = idx === active;
+              return (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  role="tab"
+                  id={`tab-${pillar.id}`}
+                  aria-selected={selected}
+                  aria-controls={`panel-${pillar.id}`}
+                  onClick={() => goToPillar(idx)}
+                  className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all duration-200 ${
+                    selected
+                      ? "text-white"
+                      : "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/5"
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId="active-pillar-sticky-pill"
+                      className="absolute inset-0 rounded-full bg-brand-600 shadow-[0_8px_20px_-8px_rgba(124,58,237,0.8)]"
+                      transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2">
+                    <span className="font-mono text-[11px] opacity-70">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span>{pillar.label}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Split Grid: Left story cards scroll naturally, Right mockup stays sticky */}
+        <div className="mt-12 lg:mt-16 grid gap-12 lg:grid-cols-[0.9fr_1.3fr] relative">
+          {/* Left Column: 6 scrolling story cards */}
+          <div className="space-y-24 lg:space-y-36 pb-12">
+            {PILLARS.map((pillar, idx) => {
+              const isCurrent = idx === active;
+              return (
+                <article
+                  key={pillar.id}
+                  id={`pillar-card-${pillar.id}`}
+                  ref={(el) => {
+                    cardsRef.current[idx] = el;
+                  }}
+                  className={`scroll-mt-40 transition-all duration-300 ${
+                    isCurrent
+                      ? "opacity-100"
+                      : "opacity-60 hover:opacity-90"
+                  }`}
+                >
+                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1 font-mono text-xs font-extrabold text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300 mb-4">
+                    <span>{String(idx + 1).padStart(2, "0")}</span>
+                    <span>/</span>
+                    <span className="uppercase tracking-wider">{pillar.label}</span>
+                  </div>
+
+                  <h3 className="text-2xl font-extrabold sm:text-3xl leading-tight text-stone-900 dark:text-white">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-300">
+                    {pillar.description}
+                  </p>
+
+                  <ul className="mt-6 space-y-3">
+                    {pillar.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-3 text-sm font-semibold text-stone-700 dark:text-stone-200"
+                      >
+                        <CheckIcon size={17} className="mt-0.5 shrink-0 text-brand-500" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-8">
+                    <Link
+                      to={pillar.href}
+                      className="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-600 transition hover:gap-2.5 dark:text-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-md"
+                    >
+                      Explore this feature
+                      <ArrowRightIcon size={15} />
+                    </Link>
+                  </div>
+
+                  {/* Mobile & Tablet (< lg): render the mockup inline below each card */}
+                  <div className="mt-8 lg:hidden">
+                    <div className="mock-frame relative w-full h-[440px] overflow-hidden rounded-2xl shadow-xl border border-stone-200/80 dark:border-white/10 bg-[#16132e]">
+                      <div className="relative h-full">
+                        <Mockup name={pillar.preview} />
+                        <Telemetry pillarId={pillar.id} />
+                        <span className="mock-scan rounded-2xl" aria-hidden="true" />
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-[auto_1fr]">
-            {/* progress rail */}
-            <div className="hidden w-11 flex-col items-center gap-3 self-stretch lg:flex" aria-hidden="true">
-              <span className="font-mono text-[9px] font-bold tracking-widest text-stone-500 [writing-mode:vertical-rl]">
-                PILLARS
-              </span>
-              <div className="relative w-px flex-1 bg-stone-200 dark:bg-white/10">
-                <div
-                  ref={railFillRef}
-                  className="absolute inset-x-0 top-0 h-full origin-top scale-y-0 bg-gradient-to-b from-brand-500 to-cyan-400 shadow-[0_0_10px_rgba(139,92,246,0.9)]"
-                  style={{ transform: "scaleY(0)" }}
-                />
-              </div>
-              <div className="flex flex-col items-center gap-0.5 font-mono tabular-nums">
-                <span className="text-[10px] font-bold text-brand-600 dark:text-brand-400">
-                  {String(active + 1).padStart(2, "0")}
-                </span>
-                <span className="h-px w-3 bg-stone-300 dark:bg-white/20" />
-                <span className="text-[9px] font-medium text-stone-400 dark:text-stone-500">
-                  {String(PILLARS.length).padStart(2, "0")}
-                </span>
-              </div>
-            </div>
-
-            <div>
-              {/* tabs — clickable, synced with scroll progress */}
-              <div
-                role="tablist"
-                aria-label="Feature pillars"
-                className="-mx-1 flex gap-1 overflow-x-auto pb-1"
-              >
-                {PILLARS.map((pillar, idx) => {
-                  const selected = idx === active;
-                  return (
-                    <button
-                      key={pillar.id}
-                      type="button"
-                      role="tab"
-                      id={`tab-${pillar.id}`}
-                      aria-selected={selected}
-                      aria-controls={`panel-${pillar.id}`}
-                      tabIndex={selected ? 0 : -1}
-                      onClick={() => goToPillar(idx)}
-                      className={`relative whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold transition-colors duration-200 ${
-                        selected
-                          ? "text-white"
-                          : "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white"
-                      }`}
-                    >
-                      {selected && (
-                        <motion.span
-                          layoutId="active-pillar-pill"
-                          className="absolute inset-0 rounded-full bg-brand-600 shadow-[0_10px_24px_-12px_rgba(124,58,237,0.9)]"
-                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                        />
-                      )}
-                      <span className="relative z-10">{pillar.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* active panel — cross-fades as you scrub */}
-              <div className="mt-6" ref={mockRef}>
-                <div
-                  key={activePillar.id}
-                  role="tabpanel"
-                  id={`panel-${activePillar.id}`}
-                  aria-labelledby={`tab-${activePillar.id}`}
-                  tabIndex={0}
-                >
-                  <PillarContent pillar={activePillar} />
+          {/* Right Column: Sticky Mockup Window on Desktop */}
+          <div className="hidden lg:block self-stretch relative">
+            <div className="sticky top-28 xl:top-32 w-full">
+              <div className="mock-tilt w-full">
+                <div className="mock-frame relative w-full h-[520px] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] border border-stone-200/80 dark:border-white/10 bg-[#16132e]">
+                  <div className="relative h-full">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activePillar.id}
+                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                        transition={{ duration: 0.25, ease: "easeOut" }}
+                        className="h-full"
+                      >
+                        <Mockup name={activePillar.preview} />
+                      </motion.div>
+                    </AnimatePresence>
+                    <Telemetry pillarId={activePillar.id} />
+                    <span className="mock-scan rounded-2xl" aria-hidden="true" />
+                  </div>
                 </div>
               </div>
-              <p className="sr-only" aria-live="polite">
-                Showing {activePillar.label}
-              </p>
+              
+              {/* Live Indicator beneath sticky frame */}
+              <div className="mt-3 flex items-center justify-between px-2 text-[11px] font-mono text-stone-500 dark:text-stone-400">
+                <span className="flex items-center gap-1.5 font-bold">
+                  <span className="h-2 w-2 rounded-full bg-brand-500 animate-pulse" />
+                  Live Demo Sync
+                </span>
+                <span>{active + 1} of {PILLARS.length} · {activePillar.label}</span>
+              </div>
             </div>
           </div>
         </div>
