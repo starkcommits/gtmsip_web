@@ -102,8 +102,10 @@ export interface PageMetaOptions {
     description:
       "AI-driven sales and social automation platform connecting Firecrawl lead scraping, Claude MCP workflows, and shared WhatsApp & Instagram inboxes.",
     sameAs: [
-      "https://twitter.com/gtmsip",
+      "https://www.instagram.com/gtmsip/?hl=en",
+      "https://www.facebook.com/profile.php?id=61596823227903",
       "https://www.linkedin.com/company/gtmsip",
+      "https://x.com/gtmsip",
     ],
   };
 

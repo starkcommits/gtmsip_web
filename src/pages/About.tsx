@@ -2,6 +2,7 @@ import { usePageMeta, buildBreadcrumbsSchema } from "../lib/seo";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { CtaBand, PageHeader } from "../components/ui";
 import { WaitlistOnboardingForm } from "../components/forms/WaitlistOnboardingForm";
+import { SOCIAL_CHANNELS } from "../data/social";
 import {
   AlertIcon,
   CheckIcon,
@@ -113,6 +114,23 @@ export default function About() {
               <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
                 Noida Sector 16, Uttar Pradesh, India, 201301
               </p>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500">
+                Connect on social
+              </p>
+              <div className="mt-2.5 flex items-center gap-2.5">
+                {SOCIAL_CHANNELS.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-200/80 bg-stone-100 text-stone-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500/40 hover:bg-white hover:text-brand-600 dark:border-white/10 dark:bg-[#1a1829] dark:text-stone-400 dark:hover:border-brand-500/50 dark:hover:bg-[#25223a] dark:hover:text-white shadow-sm"
+                  >
+                    <item.icon size={item.id === "x" ? 13 : 15} />
+                  </a>
+                ))}
+              </div>
             </div>
           </aside>
         </div>
