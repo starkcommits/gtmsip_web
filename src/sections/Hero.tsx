@@ -36,7 +36,7 @@ function AnimatedTitle() {
           <span
             className={`hero-word-inner inline-block ${
               word.accent
-                ? "font-serif font-normal italic text-brand-500 [text-shadow:0_0_28px_rgba(139,92,246,0.65)] dark:text-brand-400"
+                ? "font-serif font-normal italic text-brand-600 dark:text-brand-400"
                 : ""
             }`}
           >
