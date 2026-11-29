@@ -145,10 +145,10 @@ export function Hero() {
         aria-hidden="true"
         className="hero-glow-right pointer-events-none absolute -right-32 top-20 h-[380px] w-[380px] rounded-full bg-cyan-400/15 blur-3xl"
       />
-      {/* Background Orbiting Circles Globe */}
+      {/* Background Orbiting Circles Globe — Half-dome horizon & concentric arches */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-center overflow-hidden"
       >
         <OrbitingCirclesGlobe />
       </div>
@@ -172,7 +172,7 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="container-x relative z-10 py-24 text-center">
+      <div className="container-x relative z-10 pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 text-center">
         <div ref={contentRef} className="mx-auto max-w-4xl" style={{ willChange: "transform, opacity" }}>
           {/* Logo */}
           <div className="hero-stagger relative mx-auto mb-8 flex justify-center">

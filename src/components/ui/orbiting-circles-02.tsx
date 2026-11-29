@@ -37,7 +37,7 @@ const orbits = [
 
 export default function OrbitingCirclesGlobe() {
   return (
-    <div className="relative w-full h-full min-h-[500px] overflow-hidden flex justify-center items-center pointer-events-none select-none">
+    <div className="relative w-full h-[400px] sm:h-[480px] md:h-[620px] overflow-hidden flex justify-center pointer-events-none select-none">
       <style>{`
         @keyframes orbit-cw {
           from { transform: rotate(var(--start-angle)) }
@@ -57,12 +57,12 @@ export default function OrbitingCirclesGlobe() {
         }
       `}</style>
 
-      {/* Center particle globe */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-square pointer-events-none w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] md:w-[460px] md:h-[460px] z-10">
+      {/* Center particle globe — half submerged at bottom horizon */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 aspect-square pointer-events-none w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] md:w-[580px] md:h-[580px] z-10">
         <ParticleSphereAnimation />
       </div>
 
-      {/* Orbiting rings */}
+      {/* Orbiting rings — concentric arches rising over the globe */}
       {orbits.map((orbit, index) => {
         const isCW = index % 2 === 0;
         const orbitAnim = isCW ? "orbit-cw" : "orbit-ccw";
@@ -80,7 +80,7 @@ export default function OrbitingCirclesGlobe() {
         return (
           <div
             key={index}
-            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-stone-200/50 dark:border-white/15 ${orbit.size}`}
+            className={`absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full border border-stone-200/50 dark:border-white/15 ${orbit.size}`}
           >
             {allIcons.map((iconData, iconIndex) => (
               <div
