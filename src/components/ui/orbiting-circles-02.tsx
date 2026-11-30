@@ -85,6 +85,7 @@ export default function OrbitingCirclesGlobe() {
                 className="absolute top-0 left-1/2 h-1/2 -ml-8 origin-bottom flex flex-col justify-start items-center"
                 style={
                   {
+                    willChange: "transform",
                     "--start-angle": `${iconData.angle}deg`,
                     animation: `${orbitAnim} ${orbit.duration}s linear infinite`,
                   } as React.CSSProperties
@@ -94,6 +95,7 @@ export default function OrbitingCirclesGlobe() {
                   className="p-3 sm:p-4 border border-border rounded-full bg-background -mt-8 relative z-10"
                   style={
                     {
+                      willChange: "transform",
                       "--counter-offset": `${-iconData.angle}deg`,
                       animation: `${counterAnim} ${orbit.duration}s linear infinite`,
                     } as React.CSSProperties
