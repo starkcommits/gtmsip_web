@@ -231,7 +231,7 @@ export function TeamsBento() {
                   <dt className="text-xs font-extrabold text-stone-800 dark:text-white">
                     {item.role}
                   </dt>
-                  <dd className="text-[11px] font-semibold text-stone-500 dark:text-stone-400">
+                  <dd className="text-[11px] font-semibold text-stone-600 dark:text-stone-300">
                     {item.desc}
                   </dd>
                 </div>
@@ -396,7 +396,7 @@ export function SecuritySummary() {
                   <p className="mt-2.5 text-sm font-extrabold text-white">
                     {point.title}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+                  <p className="mt-1 text-xs leading-relaxed text-stone-300">
                     {point.body}
                   </p>
                 </li>
