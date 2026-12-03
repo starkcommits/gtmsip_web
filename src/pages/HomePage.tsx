@@ -32,9 +32,9 @@ const HomeFaq = lazy(() =>
 
 export default function HomePage() {
   usePageMeta({
-    title: "AI Sales & Marketing Automation Platform | GTMSip",
+    title: "AI Sales & WhatsApp Marketing Automation Platform | GTMSip",
     description:
-      "Automate sales, marketing, lead generation and customer engagement with GTMSip. AI sales automation software, B2B lead generation software, and WhatsApp marketing automation with Claude MCP and official Meta business APIs.",
+      "Automate AI sales, WhatsApp marketing & B2B lead generation with GTMSip. Firecrawl scraping, Claude MCP workflows, and a shared Instagram & WhatsApp CRM.",
     canonicalUrl: "/",
     jsonLd: [
       ORGANIZATION_SCHEMA,
@@ -46,7 +46,7 @@ export default function HomePage() {
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         description:
-          "AI sales automation software and marketing automation platform with Firecrawl lead scraping, Google plugins for data scraping and storage, Claude MCP integration, AI workflows, and a shared WhatsApp and Instagram inbox built on official Meta business APIs.",
+          "AI sales automation software and marketing automation platform with Business Finder (Google Maps Places API New & Firecrawl), Google Sheets & Drive sync, Claude MCP integration, AI workflows, and a shared WhatsApp and Instagram inbox built on official Meta business APIs.",
         offers: {
           "@type": "Offer",
           price: "0",
@@ -55,9 +55,9 @@ export default function HomePage() {
         },
         featureList: [
           "AI sales automation software with Claude MCP workflows",
-          "B2B lead generation software powered by Firecrawl",
+          "Business Finder lead discovery powered by Official Google Places API (New) and Firecrawl",
           "WhatsApp marketing automation software with official Meta APIs",
-          "Google plugins for scraping and storing data in Sheets and Drive",
+          "Google plugins for storing leads and syncing data in Sheets and Drive",
           "Shared WhatsApp and Instagram team inbox with CRM tags",
           "Instagram comment-to-DM lead automation",
           "Broadcasts and automated multi-step drip flows",
@@ -81,9 +81,7 @@ export default function HomePage() {
         <TeamsBento />
         <SecuritySummary />
         <HomeFaq />
-        <div className="section">
-          <CtaBand />
-        </div>
+        <CtaBand className="pt-16 sm:pt-20 lg:pt-28" />
       </Suspense>
     </>
   );

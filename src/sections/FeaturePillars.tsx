@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Mockup } from "../components/mockups";
 import type { PreviewKey } from "../data/features";
 import { ArrowRightIcon, CheckIcon } from "../components/icons";
-import { ScrambleLabel } from "../components/cinematic/ScrambleLabel";
 import { scrollToY } from "../lib/lenis";
 
 interface Pillar {
@@ -14,200 +13,117 @@ interface Pillar {
   title: string;
   description: string;
   bullets: string[];
+  sampleEvent: string;
+  planned?: string;
   href: string;
 }
 
 const PILLARS: Pillar[] = [
   {
     id: "ai",
-    label: "Sales Automation",
-    preview: "integrations",
-    title: "AI Sales Automation Software & Claude MCP",
+    label: "Lead Capture",
+    preview: "scraper",
+    title: "Find and capture leads",
     description:
-      "Firecrawl scrapes B2B lead lists, Google plugins store contacts in Sheets, and Claude MCP powers AI sales automation software across your pipeline.",
+      "Discover local businesses via the Official Google Places API (New) and enrich company sites via Firecrawl, sync to Google Sheets & Drive, and route workflows through Claude MCP.",
     bullets: [
-      "AI sales automation software powered by Claude MCP",
-      "B2B lead generation software with Firecrawl extraction",
-      "Google Sheets & Drive plugins for real-time lead sync",
-      "AI workflow chains for scoring, enrichment & routing",
+      "Google Maps (Official Google Places API New) directory search by niche & radius",
+      "Firecrawl website email enrichment and structured web extraction",
+      "Bi-directional sync with Google Sheets & Drive + Claude MCP tools",
+      "Public directory leads default to \"unconfirmed\" consent before WhatsApp outreach",
     ],
-    href: "/solutions/ai-sales-automation",
+    sampleEvent: 'GET /v1/places-finder -> 200 · { "niche": "Dentists", "source": "google_places", "enrich": "firecrawl" }',
+    href: "/features/lead-scraping-firecrawl",
   },
   {
     id: "inbox",
-    label: "WhatsApp CRM",
+    label: "Conversations",
     preview: "inbox",
-    title: "One queue for WhatsApp and Instagram",
+    title: "Manage WhatsApp & Instagram conversations",
     description:
-      "Every message, comment reply and DM lands in one shared queue with assignment, collision detection and the full contact record beside it.",
+      "Handle every customer message, comment reply, and DM in a single shared queue with teammate assignment, collision detection, and full contact history.",
     bullets: [
-      "Shared team inbox with Open / Snoozed / Resolved states",
-      "CRM tags, owner and notes on every thread",
-      "24-hour window countdown per conversation",
-      "Canned replies, internal notes and @mentions",
+      "Unified WhatsApp & Instagram inbox (Open / Snoozed / Resolved)",
+      "Owner assignment, internal notes, and @mentions per thread",
+      "Visible 24-hour messaging window timer on every chat",
+      "Canned replies and contact CRM context side-by-side",
     ],
+    sampleEvent: 'WA message.received -> 200 · { "thread": "th_4821", "window": "24h open" }',
     href: "/solutions/whatsapp-marketing",
   },
   {
     id: "automations",
-    label: "Marketing Automation",
+    label: "Automations",
     preview: "commentDm",
-    title: "Marketing Automation Software for Social & Chat",
+    title: "Automate marketing & follow-ups",
     description:
-      "Keyword-triggered replies on Reels and posts continue in the DM, while drip marketing automation flows follow up until a human takes over.",
+      "Convert high-intent comments into private DMs, broadcast approved WhatsApp templates to opted-in segments, and run conditional drip follow-ups.",
     bullets: [
-      "Marketing automation software for WhatsApp & Instagram",
-      "Public reply → private DM → automated CRM lead",
-      "Multi-step drip flows with wait & branch steps",
-      "100% compliant with official Meta Business APIs",
+      "Keyword comment-to-DM replies on Instagram Reels and posts",
+      "Scheduled broadcasts restricted to Meta-approved templates",
+      "Multi-step drip sequences with wait & reply branches",
+      "Automatic opt-out suppression across active sequences",
     ],
+    sampleEvent: 'IG comment.keyword -> 200 · { "trigger": "INFO", "post": "summer-lookbook" }',
     href: "/solutions/instagram-automation",
   },
   {
     id: "crm",
-    label: "CRM & Pipelines",
+    label: "CRM Pipelines",
     preview: "pipeline",
-    title: "Deals that remember the chat",
+    title: "Manage CRM pipelines",
     description:
-      "Move deals across your own stages and keep the conversation that produced each one one click away.",
+      "Track leads from initial message to closed deal across custom stages, keeping every conversation thread tied directly to its opportunity record.",
     bullets: [
-      "Custom pipeline stages with drag & drop",
-      "Leads captured from comments, DMs and forms",
-      "Conversation history attached to every deal",
-      "Filters by owner, stage and value",
+      "Custom visual deal stages scoped per workspace",
+      "Automatic lead attribution from comments, DMs, and web imports",
+      "Linked WhatsApp & Instagram conversation history per deal",
+      "Filtering by owner, stage, source, and deal value",
     ],
+    sampleEvent: 'CRM deal.stage_changed -> 200 · { "deal": "dl_1193", "stage": "Proposal sent" }',
     href: "/features/leads-pipelines-payments",
   },
   {
     id: "payments",
-    label: "Payments & Meta Ads",
+    label: "Payments & Analytics",
     preview: "analytics",
-    title: "From message to money to measurement",
+    title: "Process payments & measure performance",
     description:
-      "Attach Razorpay Payment Links to deals and read ad performance through official Meta reporting APIs — next to the conversations they produced.",
+      "Create Razorpay Payment Links inside sales chats with payment status reconciled back to deals, alongside team response metrics and Meta ad attribution.",
     bullets: [
-      "Razorpay Payment Links with live status on the deal",
-      "Card details stay on Razorpay's checkout",
-      "First-response & resolution metrics for the team",
-      "Campaign reporting for accounts you authorize",
+      "In-thread Razorpay Payment Links (checkout stays on Razorpay)",
+      "Webhook-backed payment status synced onto deal cards",
+      "First-response time and resolution reporting per inbox",
+      "Campaign attribution metrics for connected Meta ad accounts",
     ],
+    sampleEvent: 'PAY payment.captured -> 200 · { "order": "#4821", "status": "paid" }',
     href: "/features/analytics-meta-ads",
   },
   {
     id: "teams",
-    label: "Teams & Agencies",
+    label: "Teams & Workspaces",
     preview: "team",
-    title: "Multi-brand workspaces, clear roles",
+    title: "Manage teams & workspaces",
     description:
-      "A workspace per brand, three simple roles, and assignment rules that keep conversations from falling through the cracks.",
+      "Run distinct brands from separate workspaces under one agency login, keeping channels, contacts, pipelines, and reporting scoped by workspace.",
     bullets: [
-      "Row-level separation between workspaces",
-      "Owner, Admin and Agent roles",
-      "Manual & rule-based conversation assignment",
-      "Brand approval workflows (Planned)",
+      "Available: Workspace-scoped channels, contacts, and reporting",
+      "Available: Owner, Admin, and Agent role-based permissions",
+      "Available: Manual and tag-based conversation routing",
     ],
+    sampleEvent: 'WS role.applied -> 200 · { "workspace": "Bloom Studio", "role": "Agent" }',
+    planned: "Planned (in development): Client brand approval workflows & scheduled publishing calendar (Plan & Publish).",
     href: "/features/teams-roles-workspaces",
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Live telemetry overlay (typed webhook rows + JSON + status)         */
-/* ------------------------------------------------------------------ */
-
-const TELEMETRY: Record<string, { rows: string[]; json: string[]; amber?: number }> = {
-  ai: {
-    rows: ["POST /v1/scrape  →  200", "GET  /sheets/values  →  200", "MCP  /claude/invoke  →  200"],
-    json: ['{ "keyword": "bloom studio",', '  "rows": 240, "dest": "sheets" }'],
-  },
-  inbox: {
-    rows: ["WA  message.received  →  200", "IG  message.created   →  200", "WS  thread.assigned    →  200"],
-    json: ['{ "thread": "th_4821",', '  "window": "24h open" }'],
-  },
-  automations: {
-    rows: ["IG  comment.keyword   →  200", "IG  dm.private_reply  →  200", "FL  drip.step_2       →  200"],
-    json: ['{ "trigger": "INFO",', '  "post": "summer-lookbook" }'],
-  },
-  crm: {
-    rows: ["CRM  deal.created     →  200", "CRM  stage.changed    →  200", "WS  collision.guard   →  200"],
-    json: ['{ "deal": "dl_1193",', '  "stage": "New lead" }'],
-  },
-  payments: {
-    rows: ["PAY  link.created     →  200", "PAY  payment.captured →  200", "ADS  insights.sync    →  200"],
-    json: ['{ "order": "#4821",', '  "status": "paid" }'],
-    amber: 2,
-  },
-  teams: {
-    rows: ["WS   member.invited   →  200", "RBAC role.applied     →  200", "ASG  roundRobin.tick  →  200"],
-    json: ['{ "workspace": "Bloom Studio",', '  "role": "Agent" }'],
-  },
-};
-
-function Telemetry({ pillarId }: { pillarId: string }) {
-  const data = TELEMETRY[pillarId] ?? TELEMETRY.ai;
-  const [visible, setVisible] = useState(0);
-  const [typed, setTyped] = useState("");
-
-  useEffect(() => {
-    setVisible(0);
-    setTyped("");
-    const full = data.json.join("\n");
-    let i = 0;
-    const typer = window.setInterval(() => {
-      i += 2;
-      setTyped(full.slice(0, i));
-      if (i >= full.length) window.clearInterval(typer);
-    }, 24);
-    const rowTimer = window.setInterval(() => {
-      setVisible((v) => {
-        if (v >= data.rows.length) {
-          window.clearInterval(rowTimer);
-          return v;
-        }
-        return v + 1;
-      });
-    }, 340);
-    return () => {
-      window.clearInterval(typer);
-      window.clearInterval(rowTimer);
-    };
-  }, [pillarId, data]);
-
-  return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 rounded-b-2xl border-t border-stone-200/80 bg-white/95 text-stone-700 dark:border-white/10 dark:bg-[#0B0A1A]/95 dark:text-cyan-300 p-2 sm:p-3 font-mono text-[9.5px] sm:text-[10.5px] leading-relaxed backdrop-blur-sm transition-colors">
-      <div className="mb-1 flex items-center justify-between">
-        <span className="flex items-center gap-1.5 font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-emerald-600 dark:text-emerald-400">
-          <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-500 dark:bg-emerald-400" />
-          Endpoint healthy
-        </span>
-        <span className="text-stone-600 dark:text-stone-300 font-mono text-[9px] sm:text-[9.5px]">latency 12ms · webhook</span>
-      </div>
-      <ul className="space-y-0.5">
-        {data.rows.slice(0, visible).map((row, i) => (
-          <li
-            key={row}
-            className={`telemetry-row ${i >= 2 ? "hidden sm:block" : ""} ${
-              data.amber === i ? "text-amber-600 dark:text-amber-400" : "text-brand-700 dark:text-cyan-300/90"
-            }`}
-          >
-            {data.amber === i ? `↻ ${row}  · retry` : row}
-          </li>
-        ))}
-      </ul>
-      <pre className="mt-1 overflow-hidden whitespace-pre-wrap border-l-2 border-brand-500/60 pl-2 text-stone-800 dark:text-brand-300/90 text-[9px] sm:text-[10px]">
-        {typed}
-        <span className="telemetry-caret">▌</span>
-      </pre>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* FeaturePillars — Enterprise Sticky Split-Scroll Architecture       */
+/* FeaturePillars — Sticky Split-Scroll Architecture                  */
 /* ------------------------------------------------------------------ */
 
 export function FeaturePillars() {
   const [active, setActive] = useState(0);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const cardsRef = useRef<(HTMLElement | null)[]>([]);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const tabListRef = useRef<HTMLDivElement | null>(null);
   const isFirstMount = useRef(true);
@@ -216,7 +132,6 @@ export function FeaturePillars() {
   const activePillar = PILLARS[active] ?? PILLARS[0];
 
   useEffect(() => {
-    // Avoid triggering on initial mount so page refresh never scrolls down to pillars
     if (isFirstMount.current) {
       isFirstMount.current = false;
       return;
@@ -236,10 +151,9 @@ export function FeaturePillars() {
     const observer = new IntersectionObserver(
       (entries) => {
         if (isClickingRef.current) return;
-        // Find entry closest to middle of viewport
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const idx = cardsRef.current.indexOf(entry.target as HTMLDivElement);
+            const idx = cardsRef.current.indexOf(entry.target as HTMLElement);
             if (idx !== -1) {
               setActive(idx);
             }
@@ -264,7 +178,7 @@ export function FeaturePillars() {
     const el = cardsRef.current[idx];
     if (el) {
       isClickingRef.current = true;
-      const top = el.getBoundingClientRect().top + window.scrollY - 150;
+      const top = el.getBoundingClientRect().top + window.scrollY - 140;
       scrollToY(top);
       window.setTimeout(() => {
         isClickingRef.current = false;
@@ -273,34 +187,32 @@ export function FeaturePillars() {
   };
 
   return (
-    <section id="pillars" aria-labelledby="pillars-title" className="relative py-20 sm:py-28 border-b border-stone-200 dark:border-white/10">
-      {/* Ambient atmosphere depth (static, calm enterprise lighting) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-brand-600/10 dark:bg-brand-500/10 blur-[140px]"
-      />
-
+    <section
+      id="pillars"
+      aria-labelledby="pillars-title"
+      className="relative border-b border-stone-200 py-16 sm:py-20 lg:py-24 dark:border-white/10"
+    >
       <div className="container-x relative z-10">
         <div className="max-w-2xl">
-          <ScrambleLabel text="Product tour" />
+          <span className="eyebrow">Connected Platform Workflow</span>
           <h2 id="pillars-title" className="mt-5 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-            Six pillars.{" "}
+            Six modules.{" "}
             <span className="font-serif italic font-normal text-brand-600 dark:text-brand-400">
-              One workspace.
+              One connected system.
             </span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-400">
-            From scraped lead to closed deal — explore the six integrated modules below. Each preview runs on synthetic demo data such as Aarav Sharma, Bloom Studio and Order&nbsp;#4821.
+            Follow a lead from capture through inbox conversation, follow-up automation, pipeline deal, payment link, and workspace governance. All previews show illustrative sample records (such as Bloom Studio and Order #4821), not live production telemetry.
           </p>
         </div>
 
         {/* Sticky tabs header for quick jumping across pillars */}
-        <div className="sticky top-16 z-30 -mx-4 mt-10 px-4 py-3 bg-white/80 backdrop-blur-xl dark:bg-[#0b0a14]/80 border-y border-stone-200/60 dark:border-white/10 transition-colors">
+        <div className="sticky top-16 z-30 -mx-4 mt-8 border-y border-stone-200/70 bg-white/90 px-4 py-2.5 backdrop-blur-md transition-colors dark:border-white/10 dark:bg-[#0b0a14]/90">
           <div
             ref={tabListRef}
             role="tablist"
             aria-label="Feature pillars"
-            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"
+            className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5"
           >
             {PILLARS.map((pillar, idx) => {
               const selected = idx === active;
@@ -316,21 +228,25 @@ export function FeaturePillars() {
                   aria-selected={selected}
                   aria-controls={`panel-${pillar.id}`}
                   onClick={() => goToPillar(idx)}
-                  className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all duration-200 ${
+                  className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-colors duration-200 sm:text-sm ${
                     selected
                       ? "text-white"
-                      : "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-white/5"
+                      : "text-stone-700 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-white"
                   }`}
                 >
                   {selected && (
                     <motion.span
                       layoutId="active-pillar-sticky-pill"
-                      className="absolute inset-0 rounded-full bg-brand-600 shadow-[0_8px_20px_-8px_rgba(124,58,237,0.8)]"
+                      className="absolute inset-0 rounded-full bg-brand-600"
                       transition={{ type: "spring", stiffness: 450, damping: 35 }}
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-2">
-                    <span className="font-mono text-[11px] opacity-70">
+                    <span
+                      className={`font-mono text-[11px] ${
+                        selected ? "text-white/90" : "text-stone-500 dark:text-stone-400"
+                      }`}
+                    >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span>{pillar.label}</span>
@@ -342,9 +258,9 @@ export function FeaturePillars() {
         </div>
 
         {/* Split Grid: Left story cards scroll naturally, Right mockup stays sticky */}
-        <div className="mt-12 lg:mt-16 grid gap-12 lg:grid-cols-[0.9fr_1.3fr] relative">
+        <div className="relative mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[0.88fr_1.32fr] lg:gap-12">
           {/* Left Column: 6 scrolling story cards */}
-          <div className="space-y-24 lg:space-y-36 pb-12">
+          <div className="min-w-0 space-y-16 pb-6 lg:space-y-24 lg:pb-10">
             {PILLARS.map((pillar, idx) => {
               const isCurrent = idx === active;
               return (
@@ -356,27 +272,25 @@ export function FeaturePillars() {
                   ref={(el) => {
                     cardsRef.current[idx] = el;
                   }}
-                  className={`scroll-mt-40 transition-all duration-300 ${
-                    isCurrent
-                      ? "opacity-100"
-                      : "opacity-60 hover:opacity-90"
+                  className={`scroll-mt-36 transition-opacity duration-200 ${
+                    isCurrent ? "opacity-100" : "opacity-85 hover:opacity-100"
                   }`}
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1 font-mono text-xs font-extrabold text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300 mb-4">
+                  <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-mono text-xs font-bold text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300">
                     <span>{String(idx + 1).padStart(2, "0")}</span>
                     <span>/</span>
                     <span className="uppercase tracking-wider">{pillar.label}</span>
                   </div>
 
-                  <h3 className="text-2xl font-extrabold sm:text-3xl leading-tight text-stone-900 dark:text-white">
+                  <h3 className="text-2xl font-extrabold leading-tight text-stone-900 sm:text-3xl dark:text-white">
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-300">
+                  <p className="mt-3.5 text-base leading-relaxed text-stone-600 dark:text-stone-300">
                     {pillar.description}
                   </p>
 
-                  <ul className="mt-6 space-y-3">
+                  <ul className="mt-5 space-y-2.5">
                     {pillar.bullets.map((bullet) => (
                       <li
                         key={bullet}
@@ -388,62 +302,58 @@ export function FeaturePillars() {
                     ))}
                   </ul>
 
-                  <div className="mt-8">
+                  {pillar.planned && (
+                    <p className="mt-4 rounded-xl border border-dashed border-stone-300 bg-stone-50/80 px-3.5 py-2.5 text-xs font-semibold text-stone-700 dark:border-white/20 dark:bg-white/[0.03] dark:text-stone-300">
+                      {pillar.planned}
+                    </p>
+                  )}
+
+                  <div className="mt-6">
                     <Link
                       to={pillar.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-600 transition hover:gap-2.5 dark:text-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-md"
+                      className="inline-flex items-center gap-1.5 rounded-md text-sm font-extrabold text-brand-600 transition-all hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-brand-400"
                     >
                       Explore this feature
                       <ArrowRightIcon size={15} />
                     </Link>
                   </div>
 
-                  {/* Mobile & Tablet (< lg): render the mockup inline below each card */}
-                  <div className="mt-8 lg:hidden">
-                    <div className="mock-frame relative w-full h-[440px] overflow-hidden rounded-2xl shadow-xl border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#16132e] transition-colors">
-                      <div className="relative h-full">
-                        <Mockup name={pillar.preview} />
-                        <Telemetry pillarId={pillar.id} />
-                        <span className="mock-scan rounded-2xl" aria-hidden="true" />
-                      </div>
-                    </div>
+                  {/* Mobile & Tablet (< lg): render the mockup cleanly at natural height below each card */}
+                  <div className="mt-7 min-w-0 lg:hidden">
+                    <Mockup name={pillar.preview} />
+                    <p className="mt-2.5 truncate rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 font-mono text-[10px] text-stone-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-400">
+                      {pillar.sampleEvent}
+                    </p>
                   </div>
                 </article>
               );
             })}
           </div>
 
-          {/* Right Column: Sticky Mockup Window on Desktop */}
-          <div className="hidden lg:block self-stretch relative">
-            <div className="sticky top-28 xl:top-32 w-full">
-              <div className="mock-tilt w-full">
-                <div className="mock-frame relative w-full h-[520px] overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.12)] dark:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#16132e] transition-colors">
-                  <div className="relative h-full">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activePillar.id}
-                        initial={{ opacity: 0, y: 8, scale: 0.99 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -8, scale: 0.99 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="h-full bg-white dark:bg-[#16132e]"
-                      >
-                        <Mockup name={activePillar.preview} />
-                      </motion.div>
-                    </AnimatePresence>
-                    <Telemetry pillarId={activePillar.id} />
-                    <span className="mock-scan rounded-2xl" aria-hidden="true" />
-                  </div>
-                </div>
+          {/* Right Column: Sticky Unobstructed Mockup Window on Desktop */}
+          <div className="relative hidden min-w-0 self-stretch lg:block">
+            <div className="sticky top-32 w-full">
+              <div className="overflow-hidden rounded-2xl">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activePillar.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.16, ease: "easeOut" }}
+                    className="min-h-[430px]"
+                  >
+                    <Mockup name={activePillar.preview} />
+                  </motion.div>
+                </AnimatePresence>
               </div>
-              
-              {/* Live Indicator beneath sticky frame */}
-              <div className="mt-3 flex items-center justify-between px-2 text-[11px] font-mono text-stone-500 dark:text-stone-400">
-                <span className="flex items-center gap-1.5 font-bold">
-                  <span className="h-2 w-2 rounded-full bg-brand-500 animate-pulse" />
-                  Live Demo Sync
+
+              {/* Clean, non-overlapping sample event caption beneath frame */}
+              <div className="mt-3 flex items-center justify-between gap-4 rounded-xl border border-stone-200 bg-stone-50/80 px-3.5 py-2 font-mono text-[11px] text-stone-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-400">
+                <span className="truncate">{activePillar.sampleEvent}</span>
+                <span className="shrink-0 font-bold text-stone-700 dark:text-stone-300">
+                  {active + 1} / {PILLARS.length} · {activePillar.label}
                 </span>
-                <span>{active + 1} of {PILLARS.length} · {activePillar.label}</span>
               </div>
             </div>
           </div>

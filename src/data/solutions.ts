@@ -53,7 +53,7 @@ export const SOLUTIONS: SolutionDetail[] = [
       "Run targeted broadcasts, automated drip campaigns, and responsive sales conversations from a single collaborative shared inbox — fully compliant with official Meta Business APIs.",
     preview: "inbox",
     overview: [
-      "WhatsApp delivers up to 98% open rates and 45% click-through rates, making it the most immediate channel to engage modern buyers. However, managing customer chats across multiple personal phones leads to dropped leads, slow responses, and compliance risks.",
+      "WhatsApp gives buyers an immediate, conversational thread instead of slow email back-and-forth. However, managing customer chats across multiple personal phones leads to dropped leads, slow responses, and compliance risks.",
       "GTMSip provides an enterprise-ready WhatsApp marketing and sales workspace built directly on Meta's official Cloud API. You can broadcast approved marketing templates to opted-in audiences, trigger intelligent multi-step drip flows, and empower your entire team with a unified shared inbox equipped with collision detection, CRM deal pipelines, and in-chat Razorpay payment links.",
     ],
     capabilities: [
@@ -61,7 +61,7 @@ export const SOLUTIONS: SolutionDetail[] = [
         title: "Official Meta Business Cloud API",
         description:
           "Connect your verified WhatsApp Business phone number directly through official Meta channels. No third-party scrapers, unofficial QR connections, or risk of account bans.",
-        benefit: "100% compliant, reliable delivery at enterprise scale.",
+        benefit: "Built on Meta's official Cloud API with template and window guardrails.",
       },
       {
         title: "Template Broadcasts & Smart Segmentation",
@@ -94,21 +94,21 @@ export const SOLUTIONS: SolutionDetail[] = [
         target: "Direct-to-consumer online stores",
         workflow:
           "Send promotional broadcasts for new product launches, answer sizing questions in the shared inbox, and send payment links directly in chat.",
-        result: "3.2x faster checkout turnaround and reduced cart abandonment.",
+        result: "Streamlined inquiry-to-checkout turnaround inside a single conversation thread.",
       },
       {
         title: "Education & Coaching Programs",
         target: "EdTech institutes, coaches, and webinar organizers",
         workflow:
           "Send automated webinar reminders, broadcast curriculum PDFs, and follow up with non-attendees via automated drip flows.",
-        result: "Over 60% webinar show-up rate and seamless course enrollments.",
+        result: "Consistent reminder delivery and structured follow-ups for registrants.",
       },
       {
         title: "B2B Sales & Service Consultancies",
         target: "Agencies, clinics, and professional services",
         workflow:
           "Capture warm inquiries from ads, assign them instantly to available sales reps, and record notes on the contact's CRM card.",
-        result: "Instant first-response time within the critical 5-minute window.",
+        result: "Shared queue ownership keeps replies coordinated inside Meta's 24-hour window.",
       },
     ],
     faqs: [
@@ -155,7 +155,7 @@ export const SOLUTIONS: SolutionDetail[] = [
       "Supercharge your team with Claude MCP integration, automated workflow chains, and AI lead enrichment — while keeping human approval in the loop for customer communication.",
     preview: "integrations",
     overview: [
-      "Modern sales teams spend up to 70% of their working hours on administrative busywork: copying contacts between tools, researching prospects on LinkedIn, drafting repetitive emails, and manually advancing pipeline stages.",
+      "Sales teams lose substantial selling hours to manual busywork: copying contacts between tools, researching prospects across tabs, drafting repetitive follow-ups, and updating pipeline stages by hand.",
       "GTMSip's AI sales automation platform automates these operational bottlenecks. With our native Claude Model Context Protocol (MCP) endpoint, your approved AI assistants can securely inspect deals, enrich contacts, and draft contextual responses. Every workflow runs with strict human-in-the-loop controls so your brand voice and messaging compliance stay protected.",
     ],
     capabilities: [
@@ -190,14 +190,14 @@ export const SOLUTIONS: SolutionDetail[] = [
         target: "SaaS companies and commercial sales organizations",
         workflow:
           "Scraped target accounts are enriched with company size and tech stack, scored by AI, and handed over to account executives with pre-drafted personalized pitches.",
-        result: "40% reduction in lead response time and double pipeline velocity.",
+        result: "Faster lead triage with enriched account context ready before outreach.",
       },
       {
         title: "High-Volume Lead Qualification",
         target: "Recruitment, real estate, and finance agencies",
         workflow:
           "Inbound inquiries across WhatsApp and Instagram are parsed by AI workflows to assess budget and timeline before assigning to senior advisors.",
-        result: "Zero time wasted by senior closers on unqualified prospects.",
+        result: "Advisors open threads pre-tagged with qualification context instead of screening manually.",
       },
     ],
     faqs: [
@@ -234,38 +234,38 @@ export const SOLUTIONS: SolutionDetail[] = [
       "Google Sheets lead database",
       "business lead finder",
     ],
-    heroHeadline: "High-Intent B2B Lead Generation on Autopilot",
+    heroHeadline: "Local & Web B2B Lead Discovery with Built-In Compliance",
     heroTagline:
-      "Extract structured company and contact data with Firecrawl, enrich and score leads with AI, and sync records into Google Sheets and your deal pipeline automatically.",
-    preview: "pipeline",
+      "Discover businesses with the Official Google Places API (New), enrich websites via Firecrawl, and sync consent-tagged leads into Google Sheets and your CRM pipeline.",
+    preview: "scraper",
     overview: [
-      "Finding verified sales leads usually requires juggling multiple disconnected scrapers, costly enrichment databases, and brittle copy-paste spreadsheets.",
-      "GTMSip unites high-performance web extraction, AI enrichment, and pipeline synchronization. With integrated Firecrawl capabilities, you can define your ideal customer profile (ICP) or input target domains. The engine extracts verified contacts, enriches them with AI research notes, and automatically syncs rows to Google Sheets, Drive, and your GTMSip deal stages.",
+      "Finding B2B sales leads usually requires juggling directory lookups, disconnected web scrapers, and brittle spreadsheets without clear consent tracking.",
+      "GTMSip's Business Finder pairs Official Google Places API (New) local discovery (by niche, city, radius, and max leads) with Firecrawl website enrichment for business emails, syncing results to Google Sheets and your CRM. Found directory contacts automatically receive consent status \"unconfirmed\" so outbound WhatsApp marketing stays blocked until opt-in is verified.",
     ],
     capabilities: [
       {
-        title: "Firecrawl Web Lead Scraping",
+        title: "Google Maps Places API Discovery",
         description:
-          "Transform public website directories, company pages, and search queries into clean, deduplicated prospect lists with names, roles, and verified contact channels.",
-        benefit: "Eliminate manual data entry and fragile browser scraping extensions.",
+          "Search Official Google Places API (New) directory listings by business niche, city, radius (km), and lead limit with daily quota transparency.",
+        benefit: "Structured local business prospecting without fragile map scrapers.",
+      },
+      {
+        title: "Firecrawl Website Email Enrichment",
+        description:
+          "Optionally crawl company websites discovered via directory lookups to extract public business emails and structured company context.",
+        benefit: "Enrich local directory listings cleanly without manual tab hopping.",
       },
       {
         title: "Bi-Directional Google Sheets & Drive Sync",
         description:
-          "Store your scraped lead lists automatically in Google Sheets. Update columns in Sheets or in GTMSip — data synchronizes across both platforms continuously.",
+          "Store discovered lead lists automatically in Google Sheets and Drive while keeping pipeline status synchronized inside GTMSip.",
         benefit: "Keep data accessible where your sales team already collaborates.",
       },
       {
-        title: "AI Lead Scoring & Research Briefs",
+        title: "Consent-Gated Pipeline Ingestion",
         description:
-          "Before outreach begins, GTMSip analyzes the prospect's website and writes an executive research summary highlighting pain points and fit score.",
-        benefit: "Reps start conversations armed with actionable background context.",
-      },
-      {
-        title: "Direct-to-Pipeline Deal Ingestion",
-        description:
-          "Newly scraped leads immediately appear in your designated deal stages with source tags, contact ownership, and conversation-ready channels.",
-        benefit: "Bridge the gap between raw data extraction and active sales outreach.",
+          "Every contact imported from public directories starts with consent status \"unconfirmed\" so outbound WhatsApp marketing remains blocked until opt-in is confirmed.",
+        benefit: "Align lead generation cleanly with Meta messaging policies.",
       },
     ],
     useCases: [
@@ -274,7 +274,7 @@ export const SOLUTIONS: SolutionDetail[] = [
         target: "Marketing, branding, and development agencies",
         workflow:
           "Crawl local service directories or niche e-commerce categories, extract business owners, and push enriched lists to Google Sheets for cold outreach.",
-        result: "Hundreds of verified industry leads generated in under 15 minutes.",
+        result: "Clean, deduplicated prospect tables synced directly to Google Sheets and the CRM.",
       },
       {
         title: "SaaS Account-Based Marketing",
@@ -286,19 +286,19 @@ export const SOLUTIONS: SolutionDetail[] = [
     ],
     faqs: [
       {
-        question: "How does Firecrawl scraping work in GTMSip?",
+        question: "How do Google Maps API and Firecrawl work together in GTMSip?",
         answer:
-          "Firecrawl extracts clean, structured data from public web pages without getting blocked by common scraping hurdles. You define the target criteria or URLs, and GTMSip organizes the output into structured contact records.",
+          "GTMSip's Business Finder queries the Official Google Places API (New) by niche, city, radius, and lead cap, then optionally uses Firecrawl to enrich discovered business websites with public contact emails.",
       },
       {
-        question: "Does GTMSip comply with data privacy regulations?",
+        question: "Can I send WhatsApp marketing messages directly to scraped directory leads?",
         answer:
-          "Yes. GTMSip is designed to scrape only publicly accessible business data and provides built-in audit trails, contact deduplication, and opt-out suppression.",
+          "No. Contacts found in public directories are created with consent status \"unconfirmed\". Outbound WhatsApp marketing messages remain strictly blocked under Meta policies until explicit opt-in consent is confirmed.",
       },
       {
-        question: "Can I export my leads into existing CRM software?",
+        question: "Can I export my leads into Google Sheets or existing CRM software?",
         answer:
-          "Yes. Leads can be exported to Google Sheets, downloaded as CSV, or synchronized via webhooks and REST APIs to HubSpot, Salesforce, or custom databases.",
+          "Yes. Leads are designed to sync to Google Sheets, export cleanly, or connect via webhooks and REST APIs.",
       },
     ],
     relatedFeatureSlug: "lead-scraping-firecrawl",
@@ -336,7 +336,7 @@ export const SOLUTIONS: SolutionDetail[] = [
       {
         title: "Public Reply + Private Direct Message",
         description:
-          "Rotate public replies under the post for social proof ('Sent you a DM! Check your inbox ✨'), while delivering the actual resource link privately.",
+          "Rotate public replies under the post for social proof ('Sent you a DM! Check your inbox'), while delivering the actual resource link privately.",
         benefit: "Boosts algorithmic post engagement while guiding followers to private sales.",
       },
       {
@@ -358,7 +358,7 @@ export const SOLUTIONS: SolutionDetail[] = [
         target: "Content creators, coaches, and digital product sellers",
         workflow:
           "Followers comment 'COURSE' on an educational Reel → GTMSip sends the registration link via DM → registrant is tagged in the CRM pipeline.",
-        result: "Over 5x increase in link click-throughs compared to bio link navigation.",
+        result: "Direct link delivery in the commenter's DM inbox with automatic CRM tagging.",
       },
       {
         title: "E-Commerce Flash Sales & Restocks",

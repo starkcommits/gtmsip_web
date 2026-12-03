@@ -23,9 +23,9 @@ export function MockFrame({
         <span className="ml-2 truncate rounded-md bg-stone-200/60 dark:bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-stone-600 dark:text-stone-300">
           {title}
         </span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-500 dark:bg-emerald-400" />
-          live demo
+        <span className="ml-auto shrink-0 whitespace-nowrap font-mono text-[9px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          <span className="sm:hidden">Sample preview</span>
+          <span className="hidden sm:inline">Product preview · sample data</span>
         </span>
       </div>
       <div className={`flex-1 overflow-hidden ${bare ? "" : "p-3.5 sm:p-4"}`}>{children}</div>

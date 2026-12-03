@@ -24,7 +24,8 @@ export type PreviewKey =
   | "analytics"
   | "team"
   | "integrations"
-  | "calendar";
+  | "calendar"
+  | "scraper";
 
 export interface Capability {
   title: string;
@@ -161,69 +162,73 @@ export const FEATURES: FeatureDetail[] = [
   },
   {
     slug: "lead-scraping-firecrawl",
-    navLabel: "Lead Scraping & Google Plugins",
-    title: "Lead Scraping with Firecrawl & Google Plugins",
-    tagline: "Find leads on the web, store them where your team already works.",
-    metaTitle: "B2B Lead Scraping Software with Firecrawl & AI | GTMSip",
+    navLabel: "Business Finder (Google Maps & Firecrawl)",
+    title: "Business Finder: Google Maps API & Firecrawl",
+    tagline: "Find local businesses via the Official Google Places API (New), enrich emails with Firecrawl, and store leads where your team works.",
+    metaTitle: "B2B Lead Discovery: Google Maps Places API & Firecrawl | GTMSip",
     metaDescription:
-      "Scrape B2B lead lists with Firecrawl web extraction, enrich data with AI, and sync verified accounts directly into Google Sheets, Drive, and your CRM pipeline.",
-    h1Heading: "B2B Lead Scraping with Firecrawl & Google Workspace",
+      "Discover local businesses with Official Google Places API (New), enrich websites via Firecrawl, sync to Google Sheets and Drive, with consent gating built in.",
+    h1Heading: "Business Finder with Google Maps Places API & Firecrawl",
     icon: ChartIcon,
-    preview: "pipeline",
+    preview: "scraper",
     summary:
-      "Scrape targeted lead lists with Firecrawl, enrich them with AI, and store the results in Google Sheets, Drive and your deal pipeline — no copy-paste.",
+      "Prospect local niches via Google Maps (Official Google Places API New) and Firecrawl website enrichment, synced to Google Sheets and your CRM.",
     intro: [
-      "Describe your ideal customer or drop in a list of target URLs — Firecrawl crawls the web and extracts structured lead records: name, role, company and contact details, ready for outreach.",
-      "Google plugins then store the data where your team already works — new rows in Sheets, files in Drive — while every lead also lands in your GTMSip pipeline with an owner, a source tag and an AI-written research note.",
+      "GTMSip's Business Finder combines local directory search powered by the Official Google Places API (New) with optional Firecrawl website enrichment for business emails — search by business niche, city, and radius without manual copy-paste.",
+      "Every found contact is created with consent status \"unconfirmed\" (keeping outbound WhatsApp marketing blocked until opt-in is confirmed), while syncing cleanly to Google Sheets, Drive, and your CRM pipeline.",
     ],
     capabilities: [
       {
-        title: "Firecrawl lead scraping",
+        title: "Google Maps directory discovery",
         description:
-          "Turn searches, websites and URL lists into structured lead records without manual copy-paste or brittle spreadsheets.",
+          "Query Official Google Places API (New) by business niche, target city, radius (km), and max lead cap with built-in daily quota visibility.",
       },
       {
-        title: "Google plugins for storage",
+        title: "Firecrawl website enrichment",
         description:
-          "Push scraped data into Google Sheets, save exports to Drive, or pull an existing sheet in as a lead source — synced both ways.",
+          "Crawl public company pages to enrich directory records with business emails, structured company context, and website metadata.",
       },
       {
-        title: "AI enrichment & scoring",
+        title: "Google Sheets & Drive sync",
         description:
-          "Fill the missing fields, score fit against your profile and write a short research note on every lead before it hits the pipeline.",
+          "Push extracted prospect lists into Google Sheets, save exports to Drive, or pull an existing sheet in as a lead source.",
       },
       {
-        title: "Straight into the pipeline",
+        title: "Consent-gated CRM routing",
         description:
-          "New leads land in your deal stages with an owner and source tag — ready for a workflow or a conversation in the shared inbox.",
+          "Contacts found in public directories enter your workspace with consent status \"unconfirmed\" so outbound WhatsApp marketing stays blocked until opt-in.",
       },
     ],
     steps: [
       {
-        title: "Define",
+        title: "Define niche & radius",
         description:
-          "Describe your ideal customer profile or paste the target websites and locations.",
+          "Choose a business niche or quick category, enter your target city, radius in km, and max lead limit.",
       },
       {
-        title: "Scrape",
+        title: "Query Places API & crawl",
         description:
-          "Firecrawl crawls the sources and extracts structured, deduplicated lead records.",
+          "Pull structured local business records via Official Google Places API (New) and optionally enrich websites via Firecrawl.",
       },
       {
-        title: "Enrich & store",
+        title: "Sync to Sheets & CRM",
         description:
-          "AI fills the gaps and scores the lead; Google plugins save the sheet while GTMSip stores the record.",
+          "Store deduplicated records in Google Sheets and create CRM prospects tagged with consent status \"unconfirmed\".",
       },
       {
-        title: "Engage",
+        title: "Engage compliantly",
         description:
-          "The lead enters a workflow or the shared inbox for outreach, with full context attached.",
+          "Route verified or opted-in leads into approved sales workflows and your shared inbox with source context attached.",
       },
     ],
     platformNotes: [
       {
+        title: "Consent status starts as \"unconfirmed\"",
+        body: "Public directory details from Google Places or web crawlers do not constitute opt-in consent. GTMSip marks found contacts as \"unconfirmed\" and blocks outbound WhatsApp marketing until opt-in is confirmed.",
+      },
+      {
         title: "Scrape responsibly",
-        body: "Only pull publicly available data, honour opt-outs and follow the regulations that apply to your market — your workspace keeps the audit trail.",
+        body: "Only pull publicly available business data, honour opt-outs and follow telecommunication and data privacy rules in your market — your workspace keeps the audit trail.",
       },
     ],
     relatedLinks: [
@@ -454,7 +459,7 @@ export const FEATURES: FeatureDetail[] = [
       {
         question: "How do template approvals work for WhatsApp broadcasts?",
         answer:
-          "Every marketing broadcast must use a template approved by Meta. You can submit and preview templates directly inside GTMSip. Once approved by Meta (usually within 1–5 minutes), templates can be sent to your opted-in contact segments.",
+          "Every marketing broadcast must use a template approved by Meta. You can submit and preview templates directly inside GTMSip. Once Meta finishes its template review, templates can be sent to your opted-in contact segments.",
       },
       {
         question: "Can drip follow-up sequences automatically stop when a prospect replies?",
@@ -569,7 +574,7 @@ export const FEATURES: FeatureDetail[] = [
       {
         question: "How quickly does GTMSip reply to post or Reel comments?",
         answer:
-          "Under 3 seconds. The automated webhook listener detects keyword matches instantly, publishes a randomized public reply, and delivers a private direct message to the user's Instagram inbox.",
+          "Replies are driven by official Instagram Graph API webhooks: as soon as Meta delivers the comment event, GTMSip checks keyword matches, publishes the configured public reply, and sends the single private DM.",
       },
       {
         question: "Can I run multiple keyword triggers on the same Reel?",
@@ -1073,7 +1078,7 @@ export const FEATURES: FeatureDetail[] = [
       {
         question: "When will Plan & Publish be available?",
         answer:
-          "Plan & Publish is currently in active development. You can join our early access waitlist to get priority onboarding and a 50% lifetime launch discount.",
+          "Plan & Publish is currently in active development. You can join our early access waitlist to be notified when testing opens.",
       },
     ],
     status: "soon",

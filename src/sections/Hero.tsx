@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
-import { CheckIcon } from "../components/icons";
-import { ScrambleLabel } from "../components/cinematic/ScrambleLabel";
+import { ArrowRightIcon } from "../components/icons";
 import OrbitingCirclesGlobe from "../components/ui/orbiting-circles-02";
-import { gsap, ScrollTrigger, EASE, prefersReducedMotion } from "../lib/motion";
+import { gsap, EASE, prefersReducedMotion } from "../lib/motion";
+import { openWaitlistModal } from "../lib/waitlist";
+import { scrollToY } from "../lib/lenis";
 
 /* ------------------------------------------------------------------ */
-/* Headline: word-by-word blur-to-sharp reveal + mask wipe             */
+/* Headline: calm reveal + clear first-screen hierarchy               */
 /* ------------------------------------------------------------------ */
 
 type TitleWord = { text: string; accent?: boolean };
@@ -25,13 +26,13 @@ const TITLE: TitleWord[] = [
 function AnimatedTitle() {
   return (
     <h1
-      aria-label="Find leads with AI. Close deals in one sales & marketing workspace."
-      className="text-2xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl md:text-5xl lg:text-[3.5rem]"
+      aria-label="Find leads with AI. Close deals in one workspace."
+      className="text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl md:text-5xl lg:text-[3.5rem]"
     >
       {TITLE.map((word, wordIdx) => (
         <span
           key={word.text + wordIdx}
-          className="hero-word mr-2.5 inline-block overflow-hidden align-bottom last:mr-0 sm:mr-4"
+          className="hero-word mr-2.5 inline-block overflow-hidden align-bottom last:mr-0 sm:mr-3.5"
         >
           <span
             className={`hero-word-inner inline-block ${
@@ -41,8 +42,7 @@ function AnimatedTitle() {
             }`}
           >
             {word.text}
-          </span>
-          {" "}
+          </span>{" "}
         </span>
       ))}
     </h1>
@@ -50,7 +50,7 @@ function AnimatedTitle() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero — pinned scene 0 with warp exit                                */
+/* Hero — first screen clarity + half-globe showcase                   */
 /* ------------------------------------------------------------------ */
 
 export function Hero() {
@@ -61,126 +61,96 @@ export function Hero() {
     if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-      const introDelay = isMobile ? 0 : 0.15;
 
-      // Intro: immediate rendering for instant LCP < 1.0s, subtle elevate on desktop
       gsap.fromTo(
         ".hero-word-inner",
         {
-          yPercent: isMobile ? 0 : 25,
-          opacity: isMobile ? 1 : 0.7,
+          yPercent: isMobile ? 0 : 18,
+          opacity: isMobile ? 1 : 0.85,
         },
         {
           yPercent: 0,
           opacity: 1,
-          duration: isMobile ? 0.2 : 0.4,
+          duration: isMobile ? 0.2 : 0.35,
           ease: EASE.out,
-          stagger: isMobile ? 0 : 0.03,
+          stagger: isMobile ? 0 : 0.02,
           delay: 0,
         },
       );
       gsap.fromTo(
         ".hero-stagger",
         {
-          y: isMobile ? 0 : 12,
-          opacity: isMobile ? 1 : 0.8,
+          y: isMobile ? 0 : 8,
+          opacity: isMobile ? 1 : 0.85,
         },
         {
           y: 0,
           opacity: 1,
-          duration: isMobile ? 0.2 : 0.45,
+          duration: isMobile ? 0.2 : 0.4,
           ease: EASE.out,
-          stagger: isMobile ? 0 : 0.03,
+          stagger: isMobile ? 0 : 0.04,
           delay: 0,
         },
       );
-
-      // Scroll: subtle fade and parallax on scroll without pinning
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      });
-      tl.to(
-        contentRef.current,
-        {
-          opacity: 0.15,
-          y: -40,
-          ease: "none",
-        },
-        0,
-      );
-      tl.to(".hero-glow-left", { x: -100, opacity: 0 }, 0);
-      tl.to(".hero-glow-right", { x: 100, opacity: 0 }, 0);
     }, rootRef);
     return () => ctx.revert();
   }, []);
+
+  const scrollToProduct = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const target = document.getElementById("pillars");
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 72;
+      scrollToY(top);
+    }
+  };
 
   return (
     <section
       id="hero"
       ref={rootRef}
-      className="relative flex flex-col justify-start items-center min-h-[calc(100svh-4rem)] overflow-hidden border-b border-white/10 bg-transparent pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-0"
+      className="relative flex flex-col justify-start items-center min-h-[calc(100svh-4rem)] overflow-hidden border-b border-stone-200 dark:border-white/10 bg-transparent pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-0"
     >
-      {/* Atmosphere */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-pattern opacity-50" />
-      <div
-        aria-hidden="true"
-        className="hero-glow-left pointer-events-none absolute -left-40 -top-52 h-[480px] w-[480px] rounded-full bg-brand-500/25 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="hero-glow-right pointer-events-none absolute -right-32 top-20 h-[380px] w-[380px] rounded-full bg-cyan-400/15 blur-3xl"
-      />
+      {/* Subtle static surface grid */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-pattern opacity-40" />
 
-      {/* corner brackets */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-6 hidden lg:block">
-        <span className="absolute left-0 top-0 h-8 w-8 border-l border-t border-brand-400/40" />
-        <span className="absolute right-0 top-0 h-8 w-8 border-r border-t border-cyan-400/40" />
-        <span className="absolute bottom-0 left-0 h-8 w-8 border-b border-l border-cyan-400/30" />
-        <span className="absolute bottom-0 right-0 h-8 w-8 border-b border-r border-brand-400/30" />
-      </div>
-
-      {/* HUD micro labels */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden font-mono text-[10px] font-bold tracking-[0.18em] text-stone-700 dark:text-stone-300 lg:block">
-        <span className="absolute left-10 top-16 flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 animate-pulseDot rounded-full bg-emerald-400" />
-          SYS.ONLINE
-        </span>
-        <span className="absolute right-10 top-16">LATENCY 12ms</span>
-        <span className="absolute left-10 bottom-16">WEBHOOK 200</span>
-        <span className="absolute right-10 bottom-16 text-brand-700 dark:text-brand-300">SCROLL TO SCRUB ▾</span>
-      </div>
-
-      {/* Top Content: Eyebrow, Headline, Subcopy */}
+      {/* Top Content: Value Proposition + Two Clear CTAs */}
       <div className="container-x relative z-10 w-full max-w-4xl text-center px-4">
-        <div ref={contentRef} className="mx-auto" style={{ willChange: "transform, opacity" }}>
-          {/* Eyebrow */}
+        <div ref={contentRef} className="mx-auto">
           <div className="hero-stagger flex justify-center">
-            <ScrambleLabel text="A\ for sales & social · Firecrawl · Claude MCP" />
+            <span className="eyebrow">Connected B2B Sales &amp; Social CRM</span>
           </div>
 
-          {/* Title */}
-          <div className="mt-3 sm:mt-4 md:mt-5">
+          <div className="mt-3 sm:mt-4">
             <AnimatedTitle />
           </div>
 
-          {/* Subcopy */}
-          <p className="hero-stagger mx-auto mt-2.5 sm:mt-3 md:mt-3.5 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-stone-600 dark:text-stone-300">
-            GTMSip is the AI-driven sales and social platform. Firecrawl scrapes
-            lead lists, Google plugins pull and store data in your sheets, and
-            Claude MCP wires it all into AI workflows — with a shared WhatsApp
-            &amp; Instagram inbox to close every conversation.
+          <p className="hero-stagger mx-auto mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-stone-600 dark:text-stone-300">
+            GTMSip brings AI lead sourcing, automated follow-ups, and official WhatsApp &amp; Instagram inboxes into one connected system for sales teams, D2C brands, and multi-brand agencies — replacing scattered spreadsheets and shared phones.
           </p>
+
+          <div className="hero-stagger mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={openWaitlistModal}
+              className="btn-primary w-full sm:w-auto"
+            >
+              Join the waitlist
+              <ArrowRightIcon size={16} />
+            </button>
+            <a
+              href="#pillars"
+              onClick={scrollToProduct}
+              className="btn-secondary w-full sm:w-auto"
+            >
+              Explore the product
+            </a>
+          </div>
         </div>
       </div>
 
       {/* Bottom Stage: Half Globe */}
-      <div className="relative w-full overflow-hidden flex flex-col justify-end items-center flex-1 min-h-[380px] md:min-h-[460px]">
-        {/* Background Orbiting Circles Globe — Half-dome horizon & concentric arches */}
+      <div className="relative w-full overflow-hidden flex flex-col justify-end items-center flex-1 min-h-[300px] md:min-h-[380px] mt-4">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-center overflow-hidden"
@@ -193,145 +163,80 @@ export function Hero() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Trust strip — velocity-linked marquee                                */
+/* Connected Integrations Band (separated from core capabilities)     */
 /* ------------------------------------------------------------------ */
 
-const TRUST_ITEMS = [
+const INTEGRATION_GROUPS = [
   {
-    title: "Firecrawl Lead Scraping",
-    detail: "Scrape targeted lead lists from the web and push them straight into your pipeline.",
+    category: "Lead & Data Sources",
+    items: [
+      { name: "Firecrawl", detail: "Targeted web scraping & directory extraction" },
+      { name: "Google Sheets & Drive", detail: "Structured spreadsheet sync & storage" },
+    ],
   },
   {
-    title: "Claude MCP Endpoint",
-    detail: "Approved AI assistants read and act on lead, conversation and payment events in real time.",
+    category: "AI Workflow Engines",
+    items: [
+      { name: "Claude MCP", detail: "Scoped assistant access to leads, deals & drafts" },
+      { name: "OpenAI & Gemini", detail: "Lead enrichment, scoring & reply drafting" },
+    ],
   },
   {
-    title: "Google Plugins for Data",
-    detail: "Scrape with Google plugins and store results in Sheets and Drive — no copy-paste.",
-  },
-  {
-    title: "AI Workflows",
-    detail: "Chain scraping, enrichment, follow-ups and handoffs into workflows your team triggers.",
-  },
-  {
-    title: "Built on Official WhatsApp Business & Instagram APIs",
-    detail: "Connected through Meta's official business APIs — no unofficial automation.",
-  },
-  {
-    title: "Automated Opt-Out & 24-Hour Window Compliance",
-    detail: "STOP is honoured automatically; window state is visible on every thread.",
+    category: "Channels & Settlement",
+    items: [
+      { name: "WhatsApp & Instagram APIs", detail: "Official Meta Business Cloud messaging" },
+      { name: "Razorpay Payment Links", detail: "In-thread checkout links & payment status" },
+    ],
   },
 ];
 
 export function TrustStrip() {
-  const rootRef = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    if (prefersReducedMotion()) return;
-    const ctx = gsap.context(() => {
-      const track = rootRef.current?.querySelector<HTMLElement>(".marquee-track");
-      if (!track) return;
-
-      // continuous marquee whose speed is boosted by scroll velocity
-      const items = Array.from(track.querySelectorAll<HTMLElement>(".marquee-item"));
-      let x = 0;
-      let velocity = 0;
-      let half = track.scrollWidth / 2;
-      let raf = 0;
-
-      const measure = () => {
-        half = track.scrollWidth / 2;
-      };
-      window.addEventListener("resize", measure);
-
-      const st = ScrollTrigger.create({
-        trigger: rootRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        onUpdate: (self) => {
-          velocity = self.getVelocity() / 900;
-        },
-      });
-
-      const tick = () => {
-        raf = requestAnimationFrame(tick);
-        const base = 0.6;
-        const speed = base + Math.min(6, Math.abs(velocity)) * Math.sign(velocity || 1);
-        x -= speed;
-        velocity *= 0.94;
-        if (half > 0 && x <= -half) x += half;
-        track.style.transform = `translate3d(${x}px,0,0)`;
-
-        // light up items crossing the viewport centre
-        const center = window.innerWidth / 2;
-        for (const item of items) {
-          const rect = item.getBoundingClientRect();
-          const mid = rect.left + rect.width / 2;
-          const lit = Math.abs(mid - center) < rect.width * 0.6;
-          item.classList.toggle("marquee-lit", lit);
-        }
-      };
-      raf = requestAnimationFrame(tick);
-
-      return () => {
-        cancelAnimationFrame(raf);
-        window.removeEventListener("resize", measure);
-        st.kill();
-      };
-    }, rootRef);
-    return () => ctx.revert();
-  }, []);
-
-  const row = (key: string) => (
-    <ul key={key} className="flex shrink-0 items-stretch gap-4 pr-4" aria-hidden={key === "b"}>
-      {TRUST_ITEMS.map((item) => (
-        <li
-          key={item.title}
-          className="marquee-item glass-panel relative w-[300px] shrink-0 rounded-2xl p-4 sm:w-[340px]"
-        >
-          <span className="absolute left-3 top-3 h-3 w-3 border-l border-t border-brand-400/50" />
-          <span className="absolute bottom-3 right-3 h-3 w-3 border-b border-r border-cyan-400/40" />
-          <span className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-brand-700 dark:bg-brand-400/15 dark:text-brand-300">
-              <CheckIcon size={15} />
-            </span>
-            <span>
-              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-stone-700 dark:text-stone-300">
-                {String(TRUST_ITEMS.indexOf(item) + 1).padStart(2, "0")} / SYS.CHECK
-              </span>
-              <span className="mt-1 block text-[13px] font-extrabold leading-snug text-stone-900 dark:text-stone-100">
-                {item.title}
-              </span>
-              <span className="mt-1 block text-xs leading-relaxed text-stone-600 dark:text-stone-300">
-                {item.detail}
-              </span>
-            </span>
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-
   return (
     <section
-      id="trust"
-      ref={rootRef}
-      aria-label="Architecture highlights"
-      className="relative overflow-hidden border-b border-white/10 bg-white/60 py-8 dark:bg-[#0B0A1A]/70"
+      id="integrations"
+      aria-labelledby="integrations-heading"
+      className="border-b border-stone-200 bg-stone-50/70 py-10 sm:py-12 dark:border-white/10 dark:bg-[#0B0A1A]/70"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent dark:from-[#0B0A1A]" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent dark:from-[#0B0A1A]" />
-      <div className="marquee-mask overflow-hidden">
-        <div className="marquee-track flex w-max">
-          {row("a")}
-          {row("b")}
+      <div className="container-x">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">
+              Connected Ecosystem
+            </p>
+            <h2 id="integrations-heading" className="mt-1 text-lg font-extrabold text-stone-900 dark:text-white sm:text-xl">
+              Integrations built around your workflow
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+            Official channel APIs, scoped AI tooling, and payment links connected without brittle bridges.
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {INTEGRATION_GROUPS.map((group) => (
+            <div
+              key={group.category}
+              className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-white/10 dark:bg-[#151228]"
+            >
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
+                {group.category}
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {group.items.map((item) => (
+                  <li key={item.name}>
+                    <p className="text-sm font-extrabold text-stone-900 dark:text-white">
+                      {item.name}
+                    </p>
+                    <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                      {item.detail}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
-      <p className="sr-only">
-        Firecrawl lead scraping, Claude MCP endpoint, Google plugins for data,
-        AI workflows, official WhatsApp Business &amp; Instagram APIs, and
-        automated opt-out &amp; 24-hour window compliance.
-      </p>
     </section>
   );
 }

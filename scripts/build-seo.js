@@ -13,7 +13,7 @@ const ROUTES = [
     title: 'AI Sales & WhatsApp Marketing Automation Platform | GTMSip',
     h1: 'Find leads with AI. Close deals in one sales & marketing workspace.',
     description:
-      'Automate sales, marketing, and lead generation with GTMSip. AI workflows, Claude MCP, Firecrawl scraping, and shared WhatsApp & Instagram CRM inbox.',
+      'Automate AI sales, WhatsApp marketing & B2B lead generation with GTMSip. Firecrawl scraping, Claude MCP workflows, and a shared Instagram & WhatsApp CRM.',
     ogType: 'website',
   },
 
@@ -60,9 +60,9 @@ const ROUTES = [
     path: '/blog',
     priority: '0.8',
     changefreq: 'daily',
-    title: 'Blog — AI Sales, WhatsApp Marketing & Lead Automation | GTMSip',
+    title: 'GTMSip Blog: AI Sales & WhatsApp Marketing Playbooks',
     description:
-      'Actionable playbooks, strategic guides, and technical walkthroughs for WhatsApp marketing automation, Firecrawl lead scraping, Claude MCP sales workflows, and social commerce.',
+      'Actionable guides and walkthroughs for WhatsApp marketing automation, Firecrawl lead scraping, Claude MCP sales workflows, and Instagram comment-to-DM.',
     ogType: 'website',
   },
   {
@@ -125,10 +125,10 @@ const ROUTES = [
     path: '/features',
     priority: '0.8',
     changefreq: 'weekly',
-    title: 'Features Hub — All 10 Modules | GTMSip AI Sales & Social Platform',
+    title: 'GTMSip Features: AI Sales, WhatsApp CRM & Scraping Modules',
     h1: 'Features Hub: All 10 Modules for AI Sales & Messaging',
     description:
-      'Explore every GTMSip module: Firecrawl lead scraping, Google plugins, AI workflows and Claude MCP, shared WhatsApp & Instagram inbox, broadcasts, comment-to-DM, pipelines with Razorpay, and workspaces.',
+      'Explore all 10 GTMSip modules: Firecrawl lead scraping, Google plugins, Claude MCP AI workflows, WhatsApp CRM inbox, comment-to-DM, and deal pipelines.',
     ogType: 'website',
   },
   {
@@ -237,7 +237,7 @@ const ROUTES = [
     path: '/how-it-works',
     priority: '0.7',
     changefreq: 'monthly',
-    title: 'How GTMSip Works: AI Sales Automation & Meta CRM Architecture',
+    title: 'How GTMSip Works: AI Sales & WhatsApp CRM Architecture',
     h1: 'How GTMSip Works: AI Sales Automation & Meta CRM Architecture',
     description:
       'Discover how GTMSip connects official Meta Business APIs, Firecrawl web scraping, Claude MCP workflows, and shared team inboxes into a 3-step sales engine.',
@@ -247,7 +247,7 @@ const ROUTES = [
     path: '/use-cases',
     priority: '0.7',
     changefreq: 'monthly',
-    title: 'Use Cases: Lead Gen, Agencies, D2C & High-Ticket Sales | GTMSip',
+    title: 'GTMSip Use Cases: Lead Gen, Agencies & D2C Sales Teams',
     h1: 'Use Cases: Lead Gen, Agencies, D2C & High-Ticket Sales',
     description:
       'See how B2B sales teams, marketing agencies, D2C e-commerce, and education brands scale revenue with GTMSip AI lead scraping and WhatsApp automation.',
@@ -331,7 +331,7 @@ function generateSitemapXml() {
   const today = new Date().toISOString().split('T')[0];
 
   const urlEntries = ROUTES.map((r) => {
-    const loc = r.path === '/' ? SITE_URL : `${SITE_URL}${r.path}`;
+    const loc = r.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.path}`;
     return `  <url>
     <loc>${loc}</loc>
     <lastmod>${today}</lastmod>
@@ -413,23 +413,91 @@ function run() {
 
       const semanticFallback = `<div id="root">
     <div class="sr-only">
-      <h1>Find leads with AI. Close deals in one sales &amp; marketing workspace.</h1>
-      <p>GTMSip is the AI-driven sales and marketing automation platform: Firecrawl lead scraping, Google plugins for data storage, Claude MCP workflows, and shared WhatsApp &amp; Instagram inbox to close deals.</p>
-      <nav aria-label="Solutions and Key Sections">
-        <ul>
-          <li><a href="/solutions/whatsapp-marketing">WhatsApp Marketing Software &amp; Automation</a></li>
-          <li><a href="/solutions/ai-sales-automation">AI Sales Automation Software &amp; Claude MCP</a></li>
-          <li><a href="/solutions/lead-generation-software">B2B Lead Generation Software &amp; Scraping</a></li>
-          <li><a href="/solutions/instagram-automation">Instagram Comment to DM Automation</a></li>
-          <li><a href="/features">Features Hub (All 10 Modules)</a></li>
-          <li><a href="/how-it-works">How It Works</a></li>
-          <li><a href="/use-cases">Use Cases</a></li>
-          <li><a href="/pricing">Pricing Plans</a></li>
-          <li><a href="/security">Security &amp; Compliance</a></li>
-          <li><a href="/about">About &amp; Contact</a></li>
-          <li><a href="/blog">Blog &amp; Playbooks</a></li>
-        </ul>
-      </nav>
+      <header>
+        <nav aria-label="Main Navigation">
+          <ul>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/solutions/whatsapp-marketing">WhatsApp Marketing</a></li>
+            <li><a href="/solutions/ai-sales-automation">AI Sales Automation</a></li>
+            <li><a href="/solutions/lead-generation-software">Lead Generation Software</a></li>
+            <li><a href="/solutions/instagram-automation">Instagram Automation</a></li>
+            <li><a href="/how-it-works">How It Works</a></li>
+            <li><a href="/use-cases">Use Cases</a></li>
+            <li><a href="/blog">Blog &amp; Playbooks</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/security">Security</a></li>
+            <li><a href="/about">About</a></li>
+          </ul>
+        </nav>
+      </header>
+      <main>
+        <section aria-labelledby="ssr-hero-title">
+          <h1 id="ssr-hero-title">Find leads with AI. Close deals in one workspace.</h1>
+          <p>GTMSip is the AI-driven sales and social automation platform. Firecrawl scrapes B2B lead lists, Google plugins pull and store data in Google Sheets and Drive, and Claude MCP wires it all into AI workflows — with a shared WhatsApp CRM and Instagram inbox to close every conversation.</p>
+          <ul>
+            <li>Firecrawl Lead Scraping: Scrape targeted B2B lead lists from the web and push them straight into your pipeline.</li>
+            <li>Claude MCP Endpoint: Approved AI assistants read and act on lead, conversation, and payment events in real time.</li>
+            <li>Google Plugins for Data: Store scraped results in Google Sheets and Drive with zero copy-paste.</li>
+            <li>AI Workflows: Chain scraping, enrichment, follow-ups, and human handoffs into automated pipelines.</li>
+            <li>Built on Official WhatsApp Business &amp; Instagram APIs: Connected through Meta's official business APIs with no unofficial automation.</li>
+            <li>Automated Opt-Out &amp; 24-Hour Window Compliance: STOP opt-outs are honoured automatically and 24-hour messaging window status is visible on every thread.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="ssr-pillars-title">
+          <h2 id="ssr-pillars-title">Six pillars. One workspace.</h2>
+          <p>From scraped lead to closed deal — explore the six integrated modules connecting AI lead generation, WhatsApp marketing, Instagram automation, and CRM deal pipelines.</p>
+          <article>
+            <h3>AI Sales Automation Software &amp; Claude MCP</h3>
+            <p>Firecrawl scrapes B2B lead lists, Google plugins store contacts in Sheets, and Claude MCP powers AI sales automation software across your pipeline for lead scoring, enrichment, and routing.</p>
+          </article>
+          <article>
+            <h3>WhatsApp CRM: One Queue for WhatsApp and Instagram</h3>
+            <p>Every WhatsApp message, Instagram comment reply, and DM lands in one shared team inbox with agent assignment, collision detection, Open/Snoozed/Resolved states, 24-hour window countdown, internal notes, and the full CRM contact record beside it.</p>
+          </article>
+          <article>
+            <h3>Marketing Automation Software for Social &amp; Chat</h3>
+            <p>Keyword-triggered replies on Instagram Reels and posts continue in private DMs, while multi-step drip marketing automation flows and approved WhatsApp template broadcasts follow up until a human takes over.</p>
+          </article>
+          <article>
+            <h3>CRM &amp; Deal Pipelines That Remember the Chat</h3>
+            <p>Move deals across custom drag-and-drop pipeline stages, capture leads automatically from comments, DMs, and forms, and keep full conversation history attached to every deal.</p>
+          </article>
+          <article>
+            <h3>In-Chat Razorpay Payments &amp; Meta Ads Attribution</h3>
+            <p>Attach Razorpay Payment Links directly to deals with live checkout status and read Meta Ads campaign reporting beside the customer conversations they produced.</p>
+          </article>
+          <article>
+            <h3>Teams &amp; Agencies: Multi-Brand Workspaces and Clear Roles</h3>
+            <p>Isolate each brand at the database row level with dedicated channels, contacts, pipelines, and Owner, Admin, and Agent role-based access control.</p>
+          </article>
+        </section>
+        <section aria-labelledby="ssr-walkthrough-title">
+          <h2 id="ssr-walkthrough-title">From comment to booked lead in four steps.</h2>
+          <ol>
+            <li>Comment arrives: A follower comments a trigger keyword on your Instagram Reel or post and GTMSip matches the automation rule.</li>
+            <li>Public reply: GTMSip posts a contextual reply under the comment to keep engagement on the post.</li>
+            <li>Automated private DM: Continues the conversation with Instagram's private reply inside the 24-hour window.</li>
+            <li>Lead captured in CRM: The contact, keyword, and source post are saved as a qualified CRM lead with an owner.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="ssr-pricing-security-title">
+          <h2 id="ssr-pricing-security-title">Plans for Teams &amp; Enterprise-Grade Security</h2>
+          <p>Starter, Growth, and Agency plans scale with your WhatsApp CRM seats, workspaces, and AI workflow volume. Security includes tenant-isolated database rows, AES-256 encrypted tokens, HMAC-SHA256 signed webhooks, scoped Claude MCP access, and Meta 24-hour window and opt-out enforcement.</p>
+        </section>
+        <section aria-labelledby="ssr-faq-title">
+          <h2 id="ssr-faq-title">Frequently Asked Questions</h2>
+          <dl>
+            <dt>What is the 24-hour messaging window?</dt>
+            <dd>When a customer messages you on WhatsApp or Instagram, a 24-hour window opens for free replies. Outside that window, only Meta-approved message templates can be sent.</dd>
+            <dt>How do Firecrawl, Google plugins, and Claude MCP fit together?</dt>
+            <dd>Firecrawl extracts B2B lead lists, Google plugins sync results to Sheets and Drive, and Claude MCP lets approved AI assistants read and act on lead, conversation, and payment events inside GTMSip.</dd>
+            <dt>Is it safe to connect Claude or another AI assistant?</dt>
+            <dd>Yes. The MCP endpoint uses scoped, revocable permissions and AI-drafted WhatsApp and Instagram messages always pass through official Meta Business APIs, approved templates, and opt-out compliance checks.</dd>
+            <dt>Does GTMSip work with existing CRMs and tools?</dt>
+            <dd>Yes. GTMSip provides HMAC-signed webhooks, a scoped REST API, Google Sheets and Drive integrations, Firecrawl lead scraping, and a Claude MCP endpoint.</dd>
+          </dl>
+        </section>
+      </main>
     </div>
   </div>`;
 
@@ -512,7 +580,7 @@ function run() {
     }
 
     // Ensure Cloudflare configuration files and 404 page exist in dist
-    const staticConfigs = ['_headers', '_redirects', '404.html'];
+    const staticConfigs = ['_headers', '404.html'];
     for (const file of staticConfigs) {
       const srcFile = path.join(publicDir, file);
       const destFile = path.join(distDir, file);

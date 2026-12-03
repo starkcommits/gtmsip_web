@@ -160,13 +160,6 @@ export const SendIcon = (p: IconProps) => (
   </svg>
 );
 
-export const SparklesIcon = (p: IconProps) => (
-  <svg {...base(p)}>
-    <path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3Z" />
-    <path d="M18.5 15.5 19.4 18l2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z" />
-  </svg>
-);
-
 export const BuildingIcon = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M15 10h3a2 2 0 0 1 2 2v9M2 21h20" />
@@ -205,6 +198,13 @@ export const AlertIcon = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M12 4 2.8 19.5h18.4L12 4Z" />
     <path d="M12 10v4M12 17h.01" />
+  </svg>
+);
+
+export const InfoIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 16v-4.5M12 8h.01" />
   </svg>
 );
 
@@ -327,6 +327,25 @@ export const XIcon = ({ size = 14, className = "", ...props }: IconProps) => (
     {...props}
   >
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+export const PlusIcon = ({ size = 16, className = "", ...props }: IconProps) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    focusable={false}
+    className={className}
+    {...props}
+  >
+    <path d="M12 5v14M5 12h14" />
   </svg>
 );
 

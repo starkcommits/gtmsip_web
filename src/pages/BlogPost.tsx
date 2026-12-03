@@ -3,9 +3,9 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { getBlogPost, BLOG_POSTS } from "../data/blog";
 import { usePageMeta, buildBreadcrumbsSchema } from "../lib/seo";
 import { Breadcrumbs } from "../components/Breadcrumbs";
-import { CtaBand } from "../components/ui";
+import { CtaBand, InfoDisclosure } from "../components/ui";
 import { openWaitlistModal } from "../lib/waitlist";
-import { ArrowRightIcon, CheckIcon, AlertIcon } from "../components/icons";
+import { CheckIcon, InfoIcon } from "../components/icons";
 
 function slugify(text: string) {
   return text
@@ -125,7 +125,7 @@ export default function BlogPost() {
       <Breadcrumbs items={breadcrumbs} />
 
       {/* Article Header */}
-      <header className="container-x max-w-4xl pt-8 pb-10">
+      <header className="container-x max-w-3xl pt-8 pb-8">
         <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500 dark:text-stone-400">
           <span className="rounded-full bg-brand-50 px-3 py-1 font-bold text-brand-700 dark:bg-brand-400/10 dark:text-brand-300">
             {post.category}
@@ -136,92 +136,75 @@ export default function BlogPost() {
           <span>{post.readTime}</span>
         </div>
 
-        <h1 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl md:text-5xl">
+        <h1 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-[2.75rem]">
           {post.title}
         </h1>
 
-        <p className="mt-5 text-lg leading-relaxed text-stone-600 dark:text-stone-300">
+        <p className="mt-4 text-base sm:text-lg leading-relaxed text-stone-600 dark:text-stone-300">
           {post.excerpt}
         </p>
 
-        {/* Author card */}
-        <div className="mt-6 flex items-center gap-3.5 border-t border-b border-stone-200 py-4 dark:border-white/10">
-          {post.author.avatar ? (
-            <img
-              src={post.author.avatar}
-              alt={`${post.author.name}, ${post.author.role} at GTMSip`}
-              className="h-11 w-11 rounded-full object-cover"
-            />
-          ) : (
-            <div
-              className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-stone-300 bg-stone-200 text-stone-500 shadow-inner dark:border-white/10 dark:bg-white/10 dark:text-stone-400"
-              aria-label={`${post.author.name} avatar placeholder`}
-            >
-              <div className="absolute inset-0 -translate-x-full animate-[shimmerSlide_2s_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent dark:via-white/10" />
-              <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-              </svg>
-            </div>
-          )}
+        {/* Clean editorial byline */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-y border-stone-200 py-3.5 text-sm dark:border-white/10">
           <div>
-            <p className="text-sm font-extrabold text-stone-900 dark:text-white">
+            <span className="font-bold text-stone-900 dark:text-white">
               {post.author.name}
-            </p>
-            <p className="text-xs text-stone-500 dark:text-stone-400">
+            </span>
+            <span className="mx-2 text-stone-400">·</span>
+            <span className="text-stone-500 dark:text-stone-400">
               {post.author.role}
-            </p>
+            </span>
           </div>
         </div>
       </header>
 
       {/* Article Content Layout */}
-      <article className="container-x max-w-4xl pb-16">
-        {/* Key Takeaways Box */}
-        <aside className="mb-10 rounded-2xl border border-brand-200 bg-brand-50/70 p-6 dark:border-brand-400/20 dark:bg-brand-400/5">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand-800 dark:text-brand-300">
-            Executive Summary & Key Takeaways
-          </p>
-          <ul className="mt-4 space-y-2.5 text-sm text-stone-700 dark:text-stone-300">
-            {post.takeaways.map((point, idx) => (
-              <li key={idx} className="flex items-start gap-2.5">
-                <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-200 text-[10px] font-bold text-brand-800 dark:bg-brand-400/20 dark:text-brand-300">
-                  ✓
-                </span>
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-
-        {/* Table of Contents */}
-        <nav
-          aria-label="Table of Contents"
-          className="mb-12 rounded-2xl border border-stone-200 bg-stone-50/80 p-6 dark:border-white/10 dark:bg-white/[0.03]"
-        >
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-white">
-            Table of Contents
-          </p>
-          <ol className="mt-4 space-y-2.5 text-sm">
-            {post.sections.map((section, idx) => {
-              const anchor = slugify(section.heading);
-              return (
-                <li key={idx}>
-                  <a
-                    href={`#${anchor}`}
-                    className="group flex items-baseline gap-2.5 text-stone-600 transition-colors hover:text-brand-600 dark:text-stone-400 dark:hover:text-brand-400"
-                  >
-                    <span className="font-mono text-xs font-semibold text-stone-400 group-hover:text-brand-500 dark:text-stone-500">
-                      {String(idx + 1).padStart(2, "0")}.
-                    </span>
-                    <span className="underline-offset-4 group-hover:underline">
-                      {section.heading}
-                    </span>
-                  </a>
+      <article className="container-x max-w-3xl pb-16">
+        {/* Compact Key Takeaways & Contents strip */}
+        <div className="mb-10 grid gap-5 md:grid-cols-2">
+          <aside className="min-w-0 rounded-2xl border border-stone-200 bg-stone-50 p-5 dark:border-white/10 dark:bg-white/[0.03]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300">
+              Key Takeaways
+            </p>
+            <ul className="mt-3 space-y-2 text-[13px] leading-snug text-stone-700 dark:text-stone-300">
+              {post.takeaways.map((point, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <CheckIcon size={14} className="mt-0.5 shrink-0 text-brand-500" />
+                  <span>{point}</span>
                 </li>
-              );
-            })}
-          </ol>
-        </nav>
+              ))}
+            </ul>
+          </aside>
+
+          <nav
+            aria-label="Table of Contents"
+            className="min-w-0 rounded-2xl border border-stone-200 bg-stone-50/80 p-5 dark:border-white/10 dark:bg-white/[0.03]"
+          >
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-stone-900 dark:text-white">
+              In this article
+            </p>
+            <ol className="mt-3 space-y-2 text-[13px] leading-snug">
+              {post.sections.map((section, idx) => {
+                const anchor = slugify(section.heading);
+                return (
+                  <li key={idx}>
+                    <a
+                      href={`#${anchor}`}
+                      className="group flex items-baseline gap-2 text-stone-600 transition-colors hover:text-brand-600 dark:text-stone-400 dark:hover:text-brand-400"
+                    >
+                      <span className="font-mono text-[11px] font-semibold text-stone-400 group-hover:text-brand-500 dark:text-stone-500">
+                        {String(idx + 1).padStart(2, "0")}.
+                      </span>
+                      <span className="underline-offset-4 group-hover:underline">
+                        {section.heading}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        </div>
 
         {/* Sections */}
         <div className="prose-legal space-y-10 text-[16px] leading-relaxed text-stone-700 dark:text-stone-300">
@@ -237,20 +220,27 @@ export default function BlogPost() {
                   <p key={pIdx}>{renderContentWithLinks(p)}</p>
                 ))}
 
-                {section.callout && (
-                  <div
-                    className={`mt-4 rounded-xl border p-4 text-sm leading-relaxed ${
-                      section.callout.type === "warning"
-                        ? "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200"
-                        : "border-brand-200 bg-brand-50 text-brand-900 dark:border-brand-400/20 dark:bg-brand-400/10 dark:text-brand-200"
-                    }`}
-                  >
-                    <p className="font-bold flex items-center gap-1.5 mb-1">
-                      {section.callout.type === "warning" ? "⚠️ Caution:" : "💡 Pro Tip:"}
-                    </p>
-                    <p>{renderContentWithLinks(section.callout.text)}</p>
-                  </div>
-                )}
+                {section.callout &&
+                  (section.callout.type === "warning" ? (
+                    <InfoDisclosure
+                      compact
+                      className="not-prose mt-4"
+                      label="Platform caution"
+                      summary={section.callout.text.split(/[.!?](?:\s|$)/)[0] + "."}
+                    >
+                      <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-300">
+                        {renderContentWithLinks(section.callout.text)}
+                      </p>
+                    </InfoDisclosure>
+                  ) : (
+                    <div className="mt-4 rounded-xl border border-brand-200 bg-brand-50/75 p-4 text-sm leading-relaxed text-brand-900 dark:border-brand-400/20 dark:bg-brand-400/10 dark:text-brand-200">
+                      <p className="mb-1 flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider">
+                        <InfoIcon size={14} className="shrink-0" />
+                        Key Tip
+                      </p>
+                      <p>{renderContentWithLinks(section.callout.text)}</p>
+                    </div>
+                  ))}
               </section>
             );
           })}
@@ -273,7 +263,7 @@ export default function BlogPost() {
               onClick={openWaitlistModal}
               className="btn-primary !py-2.5 !px-5 text-sm"
             >
-              Join Early Access Waitlist
+              Join the waitlist
             </button>
             <Link
               to={`/solutions/${post.relatedSolutionSlug}`}
@@ -287,15 +277,19 @@ export default function BlogPost() {
 
       {/* Related Posts */}
       {related.length > 0 && (
-        <section className="section border-t border-stone-200 bg-stone-50/50 dark:border-white/10 dark:bg-white/[0.02]" aria-labelledby="related-articles-heading">
+        <section className="section border-y border-stone-200 bg-stone-50/50 dark:border-white/10 dark:bg-white/[0.02]" aria-labelledby="related-articles-heading">
           <div className="container-x">
             <h2 id="related-articles-heading" className="text-xl font-extrabold sm:text-2xl">
               Related Playbooks &amp; Articles
             </h2>
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={`mt-6 grid gap-6 ${
+                related.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"
+              }`}
+            >
               {related.map((item) => (
-                <article key={item.slug}>
+                <article key={item.slug} className="min-w-0">
                   <Link
                     to={`/blog/${item.slug}`}
                     className="card card-hover group flex h-full flex-col justify-between p-6"
@@ -322,7 +316,7 @@ export default function BlogPost() {
         </section>
       )}
 
-      <CtaBand />
+      <CtaBand className="pt-16 sm:pt-20 lg:pt-28" />
     </>
   );
 }

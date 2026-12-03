@@ -1,18 +1,57 @@
 import { Link } from "react-router-dom";
 import { usePageMeta, buildBreadcrumbsSchema } from "../lib/seo";
-import { FEATURES } from "../data/features";
+import { FEATURES, type FeatureDetail } from "../data/features";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { ComingSoon, CtaBand, PageHeader } from "../components/ui";
 import { ArrowRightIcon } from "../components/icons";
 import { openWaitlistModal } from "../lib/waitlist";
 
+const FEATURE_GROUPS = [
+  {
+    id: "find-leads",
+    eyebrow: "01 · Find & Enrich Leads",
+    title: "Source prospects and automate context before outreach",
+    description:
+      "Discover businesses via Google Maps Places API & Firecrawl, sync to Google Sheets, and automate via Claude MCP.",
+    slugs: ["lead-scraping-firecrawl", "ai-workflows-mcp"],
+    gridClass: "sm:grid-cols-2",
+  },
+  {
+    id: "capture-conversations",
+    eyebrow: "02 · Capture Conversations & Follow-ups",
+    title: "Run compliant WhatsApp and Instagram messaging in one queue",
+    description:
+      "Unify inbound threads, approved template drips, and Reel comment-to-DM triggers inside official Meta rules.",
+    slugs: ["whatsapp-crm-inbox", "broadcasts-drip-flows", "instagram-comment-to-dm"],
+    gridClass: "sm:grid-cols-2 lg:grid-cols-3",
+  },
+  {
+    id: "convert-connect",
+    eyebrow: "03 · Convert, Measure & Connect",
+    title: "Close pipeline deals, reconcile payments, and attribute outcomes",
+    description:
+      "Track deal stages with Razorpay payment links, inspect Meta Ads attribution, and integrate custom systems via REST and webhooks.",
+    slugs: ["leads-pipelines-payments", "analytics-meta-ads", "integrations-api"],
+    gridClass: "sm:grid-cols-2 lg:grid-cols-3",
+  },
+  {
+    id: "govern-roadmap",
+    eyebrow: "04 · Governance & Roadmap",
+    title: "Separate multi-brand client workspaces and preview what is next",
+    description:
+      "Keep agency accounts isolated with Owner/Admin/Agent roles today, alongside the upcoming Plan & Publish calendar.",
+    slugs: ["teams-roles-workspaces", "plan-publish"],
+    gridClass: "sm:grid-cols-2",
+  },
+] as const;
+
 export default function FeaturesHub() {
   const breadcrumbs = [{ name: "Features", path: "/features" }];
 
   usePageMeta({
-    title: "Features Hub — All 10 Modules | GTMSip AI Sales & Social Platform",
+    title: "GTMSip Features: AI Sales, WhatsApp CRM & Scraping Modules",
     description:
-    "Explore every GTMSip module: Firecrawl lead scraping, Google plugins, AI workflows and Claude MCP, shared WhatsApp & Instagram inbox, broadcasts, comment-to-DM, pipelines with Razorpay, and workspaces.",
+      "Explore all 10 GTMSip modules: Firecrawl lead scraping, Google plugins, Claude MCP AI workflows, WhatsApp CRM inbox, comment-to-DM, and deal pipelines.",
     canonicalUrl: "/features",
     jsonLd: [buildBreadcrumbsSchema(breadcrumbs)],
   });
@@ -42,34 +81,67 @@ export default function FeaturesHub() {
       </PageHeader>
 
       <section className="section" aria-label="Feature modules">
-        <div className="container-x">
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((feature) => (
-              <li key={feature.slug}>
-                <Link
-                  to={`/features/${feature.slug}`}
-                  className="card card-hover group flex h-full flex-col p-6"
-                >
-                  <span className="flex items-start justify-between gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-600 transition group-hover:scale-105 dark:bg-brand-400/15 dark:text-brand-400">
-                      <feature.icon size={20} />
-                    </span>
-                    {feature.status === "soon" && <ComingSoon />}
+        <div className="container-x space-y-14">
+          {FEATURE_GROUPS.map((group) => {
+            const items = group.slugs
+              .map((slug) => FEATURES.find((f) => f.slug === slug))
+              .filter((f): f is FeatureDetail => Boolean(f));
+            return (
+              <div key={group.id}>
+                <div className="max-w-2xl">
+                  <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-400">
+                    {group.eyebrow}
                   </span>
-                  <h2 className="mt-4 text-base font-extrabold leading-snug">
-                    {feature.title}
+                  <h2 className="mt-2 text-xl font-extrabold text-stone-900 sm:text-2xl dark:text-white">
+                    {group.title}
                   </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                    {feature.summary}
+                  <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                    {group.description}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-600 transition group-hover:gap-2.5 dark:text-brand-400">
-                    View module
-                    <ArrowRightIcon size={15} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                </div>
+
+                <ul className={`mt-6 grid gap-5 ${group.gridClass}`}>
+                  {items.map((feature) => {
+                    const num =
+                      FEATURE_GROUPS.flatMap((g): string[] => [...g.slugs]).indexOf(
+                        feature.slug,
+                      ) + 1;
+                    return (
+                      <li key={feature.slug} className="min-w-0">
+                        <Link
+                          to={`/features/${feature.slug}`}
+                          className="card card-hover group flex h-full flex-col p-6"
+                        >
+                          <span className="flex items-center justify-between gap-3">
+                            <span className="font-mono text-xs font-bold text-stone-500 dark:text-stone-400">
+                              {String(num).padStart(2, "0")}
+                            </span>
+                            {feature.status === "soon" ? (
+                              <ComingSoon />
+                            ) : (
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                                Available
+                              </span>
+                            )}
+                          </span>
+                          <h3 className="mt-3 text-base font-extrabold leading-snug text-stone-900 dark:text-white">
+                            {feature.title}
+                          </h3>
+                          <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                            {feature.summary}
+                          </p>
+                          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 dark:text-brand-400">
+                            View module
+                            <ArrowRightIcon size={15} />
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -116,7 +188,7 @@ export default function FeaturesHub() {
                   {
                     capability: "WhatsApp Compliance & Stability",
                     legacy: "Unofficial QR code web scrapers; high risk of permanent Meta number bans and message delays",
-                    gtmsip: "Direct Meta Cloud API integration; 100% compliant with approved marketing templates and zero ban risk",
+                    gtmsip: "Direct Meta Cloud API integration built around approved marketing templates and official platform rules",
                   },
                   {
                     capability: "Team Collaboration & Routing",
@@ -131,7 +203,7 @@ export default function FeaturesHub() {
                   {
                     capability: "Lead Ingestion & Storage",
                     legacy: "Manual CSV exports and brittle scraping scripts that require hours of cleaning before outreach",
-                    gtmsip: "Automated Firecrawl web scraping synced bi-directionally to Google Sheets, Drive, and CRM pipelines",
+                    gtmsip: "Google Maps Places API & Firecrawl Business Finder synced to Google Sheets, Drive, and CRM",
                   },
                   {
                     capability: "In-Conversation Payment Settlement",
@@ -169,7 +241,6 @@ export default function FeaturesHub() {
       </section>
 
       <CtaBand />
-      <div className="section" />
     </>
   );
 }

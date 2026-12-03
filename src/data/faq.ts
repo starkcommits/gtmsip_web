@@ -37,9 +37,9 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     id: "ai-data",
-    question: "How do Firecrawl, Google plugins and Claude MCP fit together?",
+    question: "How do Google Maps API, Firecrawl, Google plugins and Claude MCP fit together?",
     answer:
-      "Firecrawl scrapes targeted lead lists from the web, Google plugins store the results in Sheets and Drive (or pull your existing sheets in as a lead source), and Claude MCP lets approved AI assistants read and act on that data inside GTMSip. AI workflows then chain it together — scrape, enrich, score, route — with a human approving anything customer-facing.",
+      "GTMSip's Business Finder pairs Official Google Places API (New) directory discovery with Firecrawl website enrichment, stores records in Google Sheets and Drive, and marks directory contacts as \"unconfirmed\" until opt-in consent is verified. Claude MCP then lets approved AI assistants inspect CRM context while humans approve anything customer-facing.",
   },
   {
     id: "mcp-safety",

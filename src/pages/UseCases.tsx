@@ -3,90 +3,93 @@ import { usePageMeta, buildBreadcrumbsSchema } from "../lib/seo";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { CtaBand, PageHeader } from "../components/ui";
 import { openWaitlistModal } from "../lib/waitlist";
-import {
-  ArrowRightIcon,
-  BuildingIcon,
-  CardIcon,
-  ChartIcon,
-  ChatIcon,
-  UsersIcon,
-} from "../components/icons";
+import { ArrowRightIcon, CheckIcon } from "../components/icons";
 
 const USE_CASES = [
   {
     id: "lead-gen",
-    icon: ChartIcon,
     title: "Sales & Lead Gen",
-    subtitle: "From scrape to closed deal",
-    body: "Firecrawl scrapes targeted lead lists, AI enriches and scores them, and Google plugins store the results in Sheets — then outreach and every reply happen in the same workspace.",
+    subtitle: "From web scraping to pipeline",
+    problem: "Prospecting lists get stuck in disconnected scrapers and manual CSV spreadsheets before reps ever start outreach.",
+    body: "Search local niches via the Official Google Places API (New), enrich business emails with Firecrawl, and sync to Google Sheets — with directory leads marked \"unconfirmed\" until opt-in.",
     points: [
-      "Firecrawl scraping into a structured lead pipeline",
-      "AI enrichment, scoring and research notes per lead",
-      "Google Sheets & Drive sync for the list itself",
-      "Claude MCP so your AI assistant can act on the data",
+      "Google Maps (Official Places API New) niche & city discovery",
+      "Firecrawl website enrichment & AI research notes",
+      "Google Sheets & Drive sync for live prospect tables",
+      "Consent-gated CRM routing & Claude MCP assistant actions",
     ],
     example:
-      "A scraped list lands in Sheets and the pipeline, an AI workflow scores it, and the first replies go out from the shared inbox.",
+      "A scraped list lands in Sheets and the pipeline, an AI workflow scores accounts, and qualified replies continue in the shared inbox.",
+    href: "/solutions/lead-generation-software",
+    linkLabel: "Explore Lead Generation Software",
   },
   {
     id: "agencies",
-    icon: UsersIcon,
     title: "Agencies",
-    subtitle: "Many clients, one login",
-    body: "Run every client's WhatsApp and Instagram presence from one GTMSip login, with a workspace per brand so contacts, conversations and reporting never cross over.",
+    subtitle: "Multiple client brands, separated workspaces",
+    problem: "Juggling shared logins and browser profiles across client accounts mixes contacts and metrics.",
+    body: "Run every client's WhatsApp and Instagram presence from one GTMSip login, with a workspace per brand so contacts, conversations and reporting stay isolated.",
     points: [
       "Workspace-per-brand isolation for clean client boundaries",
       "Owner / Admin / Agent roles per workspace",
       "Per-brand response and pipeline reporting",
-      "Brand approval workflows (Planned) for client sign-off",
+      "Brand approval workflows (Planned — in development)",
     ],
     example:
-      "Northwind Agency manages Bloom Studio and EduWebinar — separate inboxes, separate metrics, one agency team.",
+      "Northwind Agency runs Bloom Studio and EduWebinar — separate inboxes and reporting, one agency team.",
+    href: "/features/teams-roles-workspaces",
+    linkLabel: "Explore Teams, Roles & Workspaces",
   },
   {
     id: "d2c",
-    icon: CardIcon,
     title: "D2C & E-commerce",
-    subtitle: "From comment to cash",
-    body: "Turn product Reels into conversations, answer order questions from a shared inbox, and collect payments with Razorpay Payment Links shared right inside the chat.",
+    subtitle: "From Reel comment to paid order",
+    problem: "Order enquiries get lost across Instagram DMs while support reps chase payment screenshots manually.",
+    body: "Turn product Reels into conversations, answer order questions from a shared inbox, and attach Razorpay Payment Links directly inside deals.",
     points: [
-      "Comment-to-DM for product launches and restocks",
-      "Order questions handled by any available agent",
-      "Payment links attached to deals with live status",
-      "Win-back broadcasts to lapsed segments",
+      "Comment-to-DM automation for product launches and restocks",
+      "Order questions handled by any available teammate",
+      "Payment links attached to deals with webhook status sync",
+      "Approved template win-back broadcasts to lapsed segments",
     ],
     example:
-      "Order #4821 — Aarav asks for an invoice, the agent replies in-thread, the payment link shows Paid on the deal.",
+      "Order #4821 — Tinkal asks for an invoice, an agent replies in-thread, and the Razorpay link updates status on the deal.",
+    href: "/solutions/whatsapp-marketing",
+    linkLabel: "Explore WhatsApp Marketing",
   },
   {
     id: "education",
-    icon: ChatIcon,
     title: "Education & Webinars",
-    subtitle: "Fill seats on autopilot",
-    body: "Keyword comments like INFO or JOIN trigger instant replies and DMs, then a drip flow reminds registrants until they show up — with opt-outs respected throughout.",
+    subtitle: "Turn post engagement into registrations",
+    problem: "Manually replying to hundreds of comments asking for links slows conversion during webinar launches.",
+    body: "Keyword comments like INFO or JOIN trigger public replies and single private DMs, then follow-up drips keep leads warm while respecting opt-outs.",
     points: [
       "Per-post keywords for each cohort or webinar",
-      "Drip reminders with wait and branch steps",
-      "Leads tagged by course, source post and interest",
-      "Approved templates for schedule-change notices",
+      "Multi-step reminders with wait and branch rules",
+      "Contacts tagged automatically by source post and topic",
+      "Approved templates for schedule notices outside the 24h window",
     ],
     example:
-      "A student comments “JOIN” on the masterclass Reel → auto-DM with the registration link → day-1 and day-1 reminders.",
+      "A prospective student comments “JOIN” on a workshop Reel → public reply + private DM with link → CRM lead created with source tag.",
+    href: "/solutions/instagram-automation",
+    linkLabel: "Explore Instagram Automation",
   },
   {
     id: "services",
-    icon: BuildingIcon,
     title: "Service Businesses",
-    subtitle: "Never lose a warm lead",
-    body: "Consultants, clinics and local services get every enquiry into one queue with assignment rules, so nothing sits unanswered while someone is on a call.",
+    subtitle: "Route warm enquiries fast",
+    problem: "Unassigned inbound messages go stale when practitioners or consultants are in client meetings.",
+    body: "Every enquiry lands in one shared queue with assignment rules, internal handover notes, and 24-hour window timers visible on each thread.",
     points: [
-      "Round-robin assignment by tag or availability",
-      "Pipeline stages from enquiry to confirmed booking",
-      "Internal notes for handovers between teammates",
-      "Window countdown so replies go out in time",
+      "Round-robin assignment by tag or teammate availability",
+      "Pipeline stages from first enquiry to confirmed booking",
+      "Internal notes for context handovers between teammates",
+      "Window countdown so replies stay inside active sessions",
     ],
     example:
-      "Three enquiries arrive during a consultation — each is assigned, tagged and answered inside the 24-hour window.",
+      "Three enquiries arrive during a consultation — each is assigned, tagged, and answered before the window expires.",
+    href: "/features/whatsapp-crm-inbox",
+    linkLabel: "Explore WhatsApp CRM & Inbox",
   },
 ];
 
@@ -94,7 +97,7 @@ export default function UseCases() {
   const breadcrumbs = [{ name: "Use cases", path: "/use-cases" }];
 
   usePageMeta({
-    title: "Use Cases: Lead Gen, Agencies, D2C & High-Ticket Sales | GTMSip",
+    title: "GTMSip Use Cases: Lead Gen, Agencies & D2C Sales Teams",
     description:
       "See how B2B sales teams, marketing agencies, D2C e-commerce, and education companies scale revenue with GTMSip AI lead scraping and WhatsApp automation.",
     canonicalUrl: "/use-cases",
@@ -114,7 +117,7 @@ export default function UseCases() {
             </span>
           </>
         }
-        description="Five ways teams use GTMSip day to day — from AI lead scraping to daily conversations, with realistic synthetic examples, never invented customer claims."
+        description="Five practical ways teams structure GTMSip — pairing customer workflows with illustrative sample scenarios rather than invented claims."
       >
         <button type="button" onClick={openWaitlistModal} className="btn-primary">
           Join the waitlist
@@ -124,59 +127,87 @@ export default function UseCases() {
         </Link>
       </PageHeader>
 
-      <section className="section space-y-6" aria-label="Use case details">
+      <section className="section" aria-label="Use case details">
         <div className="container-x">
-          {USE_CASES.map((useCase, index) => (
-            <article
-              key={useCase.id}
-              id={useCase.id}
-              className="card grid items-start gap-7 p-6 sm:p-8 lg:grid-cols-2"
-            >
-              <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-600 dark:bg-brand-400/15 dark:text-brand-400">
-                  <useCase.icon size={20} />
-                </span>
-                <p className="mt-4 text-xs font-extrabold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
-                  {useCase.subtitle}
-                </p>
-                <h2 className="mt-2 text-2xl font-extrabold">{useCase.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                  {useCase.body}
-                </p>
-                <p className="mt-5 rounded-xl border border-stone-200 bg-stone-50 p-4 text-[13px] leading-relaxed text-stone-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300">
-                  <strong className="font-extrabold text-stone-800 dark:text-white">
-                    Example scenario:
-                  </strong>{" "}
-                  {useCase.example}
-                </p>
-              </div>
+          <nav
+            aria-label="Jump to industry"
+            className="mb-10 flex flex-wrap items-center gap-2 border-b border-stone-200 pb-6 dark:border-white/10"
+          >
+            <span className="mr-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
+              Jump to:
+            </span>
+            {USE_CASES.map((useCase) => (
+              <a
+                key={useCase.id}
+                href={`#${useCase.id}`}
+                className="rounded-full border border-stone-200 px-3 py-1 text-xs font-semibold text-stone-700 transition-colors hover:border-brand-400 hover:text-brand-700 dark:border-white/10 dark:text-stone-300 dark:hover:border-brand-400/50 dark:hover:text-brand-300"
+              >
+                {useCase.title}
+              </a>
+            ))}
+          </nav>
 
-              <ul className="space-y-3 lg:order-1">
-                {useCase.points.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-3 rounded-xl border border-stone-200 bg-white p-4 text-sm font-semibold text-stone-700 transition hover:border-brand-300 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-200 dark:hover:border-brand-400/40"
+          <div className="divide-y divide-stone-200 dark:divide-white/10">
+            {USE_CASES.map((useCase, index) => (
+              <article
+                key={useCase.id}
+                id={useCase.id}
+                className={`scroll-mt-24 grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] ${
+                  index === 0 ? "pb-12" : "py-12"
+                } ${index === USE_CASES.length - 1 ? "!pb-0" : ""}`}
+              >
+                <div className="min-w-0">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-400">
+                    {String(index + 1).padStart(2, "0")} · {useCase.subtitle}
+                  </p>
+                  <h2 className="mt-2 text-2xl font-extrabold">{useCase.title}</h2>
+                  <p className="mt-3 text-sm font-semibold text-stone-800 dark:text-stone-200">
+                    Problem: {useCase.problem}
+                  </p>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                    {useCase.body}
+                  </p>
+                  <p className="mt-5 border-l-2 border-brand-500 pl-4 text-[13px] leading-relaxed text-stone-600 dark:text-stone-300">
+                    <strong className="font-bold text-stone-800 dark:text-white">
+                      Sample scenario:
+                    </strong>{" "}
+                    {useCase.example}
+                  </p>
+                </div>
+
+                <div className="min-w-0 rounded-2xl border border-stone-200 bg-stone-50/70 p-6 dark:border-white/10 dark:bg-white/[0.02]">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Workflow capabilities
+                  </p>
+                  <ul className="mt-4 space-y-3">
+                    {useCase.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200"
+                      >
+                        <CheckIcon size={15} className="mt-0.5 shrink-0 text-brand-500" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={useCase.href}
+                    className="mt-5 inline-flex items-center gap-1.5 border-t border-stone-200 pt-4 text-xs font-bold text-brand-600 transition-colors hover:text-brand-700 dark:border-white/10 dark:text-brand-400 dark:hover:text-brand-300"
                   >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-[11px] font-extrabold text-brand-700 dark:bg-brand-400/20 dark:text-brand-300">
-                      ✓
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+                    {useCase.linkLabel} <ArrowRightIcon size={13} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
 
-          <p className="mt-8 flex items-center gap-2 text-xs font-semibold text-stone-500 dark:text-stone-400">
-            <ArrowRightIcon size={14} />
-            Scenarios use fictional demo data (Bloom Studio, Order #4821) and
-            describe product behaviour, not customer results.
+          <p className="mt-10 pt-6 text-xs font-medium text-stone-500 dark:text-stone-400">
+            Note: Scenarios use synthetic sample names (Bloom Studio, Order #4821) to describe product workflow behavior rather than customer case studies.
           </p>
         </div>
       </section>
 
       <CtaBand />
-      <div className="section" />
     </>
   );
 }

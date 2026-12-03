@@ -37,16 +37,17 @@ export function useSmoothScroll() {
     };
 
     // Defer initialization to idle thread to eliminate TBT on initial page paint
-    if ("requestIdleCallback" in window) {
-      idleId = (window as any).requestIdleCallback(init, { timeout: 250 });
+    const hasIdleCallback = typeof window.requestIdleCallback === "function";
+    if (hasIdleCallback) {
+      idleId = window.requestIdleCallback(init, { timeout: 250 });
     } else {
       idleId = window.setTimeout(init, 150);
     }
 
     return () => {
       if (idleId !== null) {
-        if ("cancelIdleCallback" in window) {
-          (window as any).cancelIdleCallback(idleId);
+        if (hasIdleCallback && typeof window.cancelIdleCallback === "function") {
+          window.cancelIdleCallback(idleId);
         } else {
           window.clearTimeout(idleId);
         }

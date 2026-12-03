@@ -1,29 +1,36 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
-import { youwareVitePlugin } from '@youware/vite-plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
 function waitlistApiPlugin(): Plugin {
-  const filePath = path.resolve(process.cwd(), 'src/data/waitlist_users.json');
+  const filePath = path.resolve(process.cwd(), 'waitlist_users.local.json');
 
   return {
     name: 'waitlist-api',
     configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url && req.url.includes('waitlist_users')) {
+          res.statusCode = 403;
+          res.end('Forbidden');
+          return;
+        }
+        next();
+      });
+
       server.middlewares.use('/api/waitlist', (req, res, next) => {
         if (req.method === 'GET') {
+          let count = 0;
           try {
             if (fs.existsSync(filePath)) {
-              const data = fs.readFileSync(filePath, 'utf-8');
-              res.setHeader('Content-Type', 'application/json');
-              res.end(data);
-              return;
+              const data = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+              if (Array.isArray(data)) count = data.length;
             }
           } catch {
             /* ignore */
           }
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify([]));
+          res.end(JSON.stringify({ count }));
           return;
         }
 
@@ -58,7 +65,6 @@ function waitlistApiPlugin(): Plugin {
                   success: true,
                   spotNumber,
                   count: entries.length,
-                  record: newRecord,
                 }),
               );
             } catch (err: any) {
@@ -75,7 +81,7 @@ function waitlistApiPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [youwareVitePlugin(), react(), waitlistApiPlugin()],
+  plugins: [react(), waitlistApiPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(process.cwd(), './src'),

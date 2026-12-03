@@ -2,46 +2,53 @@ import { Link } from "react-router-dom";
 import { usePageMeta, buildBreadcrumbsSchema } from "../lib/seo";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { CtaBand, PageHeader } from "../components/ui";
-import {
-  AlertIcon,
-  ArrowRightIcon,
-  CheckIcon,
-  LockIcon,
-  ShieldIcon,
-  UsersIcon,
-  ZapIcon,
-} from "../components/icons";
+import { ArrowRightIcon } from "../components/icons";
 
-const PILLARS = [
+const CONTROLS = [
   {
-    icon: ShieldIcon,
+    status: "Implemented in architecture",
     title: "Row-level tenant isolation",
     body: "Every record — conversation, contact, deal, event — carries its workspace ID and queries are scoped to it. One tenant's data is never reachable from another's context.",
   },
   {
-    icon: LockIcon,
+    status: "Implemented in architecture",
     title: "Encrypted tokens & connections",
     body: "Channel credentials and API tokens are encrypted at rest, shown only at creation, and rotatable from workspace settings.",
   },
   {
-    icon: ZapIcon,
+    status: "Implemented in architecture",
     title: "Webhook signature verification",
     body: "Every outbound webhook carries an HMAC signature so your endpoint can verify authenticity and reject tampered or replayed payloads.",
   },
   {
-    icon: CheckIcon,
+    status: "Implemented in architecture",
     title: "Messaging-window & opt-out enforcement",
     body: "The 24-hour window state is tracked per conversation, template rules are enforced before sends, and opt-outs are recorded and honoured automatically.",
   },
   {
-    icon: UsersIcon,
+    status: "Implemented in architecture",
     title: "Role-based access",
     body: "Owner, Admin and Agent roles keep permissions legible, and removing a member revokes their access immediately.",
   },
   {
-    icon: AlertIcon,
+    status: "Implemented in architecture",
+    title: "Scoped Claude MCP access",
+    body: "MCP endpoints authenticate with workspace-scoped, revocable tokens so AI assistants can only read or trigger actions explicitly enabled for that workspace.",
+  },
+  {
+    status: "Implemented in architecture",
+    title: "Human-in-the-loop outreach approval",
+    body: "AI drafts contextual replies in the shared inbox for teammate review by default instead of sending unsupervised outbound messages to buyers.",
+  },
+  {
+    status: "Implemented in architecture",
     title: "Least-privilege integrations",
     body: "API keys are workspace-scoped with explicit scopes, and Meta permissions are requested only for the features you switch on.",
+  },
+  {
+    status: "Planned",
+    title: "Brand approval workflows & scheduled calendar",
+    body: "Pre-publish client approval queues for draft campaign replies and social schedules are currently in development under Plan & Publish.",
   },
 ];
 
@@ -49,9 +56,9 @@ export default function Security() {
   const breadcrumbs = [{ name: "Security & Trust", path: "/security" }];
 
   usePageMeta({
-    title: "Security & Compliance Architecture — SOC-2 Ready | GTMSip",
+    title: "Security & Architecture Overview — GTMSip",
     description:
-      "Inspect GTMSip security: tenant-isolated database rows, AES-256 encrypted tokens, HMAC-signed webhooks, and official Meta Cloud API compliance guarantees.",
+      "Inspect GTMSip security architecture: workspace-scoped data isolation, encrypted channel tokens at rest, HMAC-signed webhooks, and Meta messaging-window & opt-out checks.",
     canonicalUrl: "/security",
     jsonLd: [buildBreadcrumbsSchema(breadcrumbs)],
   });
@@ -69,11 +76,10 @@ export default function Security() {
             </span>
           </>
         }
-        description="This page describes how GTMSip is built and how platform rules are enforced in the product. It describes our design and engineering approach — not legal or contractual guarantees."
+        description="This page describes how GTMSip is built and how platform rules are enforced in the product. It explains our engineering architecture — not formal third-party certifications or legal guarantees."
       >
         <Link to="/legal/meta-data-use" className="btn-primary">
           Meta Data Use Statement
-          <ArrowRightIcon size={15} />
         </Link>
         <Link to="/legal/data-deletion" className="btn-secondary">
           Data deletion instructions
@@ -83,21 +89,53 @@ export default function Security() {
       <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="pillars-title">
         <div className="container-x">
           <h2 id="pillars-title" className="text-2xl font-extrabold sm:text-3xl">
-            Built with these controls
+            Technical controls &amp; availability
           </h2>
-          <ul className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PILLARS.map((pillar) => (
-              <li key={pillar.title} className="card p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-600 dark:bg-brand-400/15 dark:text-brand-400">
-                  <pillar.icon size={19} />
-                </span>
-                <h3 className="mt-4 text-sm font-extrabold">{pillar.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-stone-600 dark:text-stone-400">
-                  {pillar.body}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-2 max-w-2xl text-sm text-stone-600 dark:text-stone-400">
+            Clear breakdown of product-level security controls and planned workflow governance features.
+          </p>
+
+          <div className="mt-7 overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-white/10 dark:bg-white/[0.02]">
+            <table className="w-full min-w-[640px] text-left">
+              <caption className="sr-only">
+                GTMSip technical security controls and status
+              </caption>
+              <thead className="border-b border-stone-200 bg-stone-50 dark:border-white/10 dark:bg-white/[0.04]">
+                <tr>
+                  <th scope="col" className="w-1/4 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Control
+                  </th>
+                  <th scope="col" className="w-1/5 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Status
+                  </th>
+                  <th scope="col" className="px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Implementation detail
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-stone-200 text-sm dark:divide-white/10">
+                {CONTROLS.map((control) => (
+                  <tr key={control.title}>
+                    <th scope="row" className="px-6 py-4 align-top font-bold text-stone-900 dark:text-white">
+                      {control.title}
+                    </th>
+                    <td className="px-6 py-4 align-top">
+                      {control.status === "Planned" ? (
+                        <span className="badge-soon">Planned</span>
+                      ) : (
+                        <span className="inline-flex shrink-0 whitespace-nowrap items-center rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300">
+                          Architected
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-6 py-4 align-top text-stone-600 dark:text-stone-400">
+                      {control.body}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -105,15 +143,15 @@ export default function Security() {
         <div className="container-x grid gap-8 lg:grid-cols-2">
           <div>
             <span className="eyebrow">Platform enforcement</span>
-            <h2 id="meta-rules-title" className="mt-5 text-2xl font-extrabold sm:text-3xl">
+            <h2 id="meta-rules-title" className="mt-4 text-2xl font-extrabold sm:text-3xl">
               How Meta's messaging rules show up in the product
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
               GTMSip operates on official WhatsApp and Instagram business APIs,
-              which come with rules we can't — and don't — work around. The
-              product surfaces and enforces them where it can.
+              which come with rules we do not work around. The product surfaces
+              and enforces them in daily workflows.
             </p>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 space-y-4 border-t border-stone-200 pt-6 dark:border-white/10">
               {[
                 {
                   title: "24-hour window tracking",
@@ -132,18 +170,13 @@ export default function Security() {
                   body: "Opt-out signals are recorded on the contact and block further automated sends to them.",
                 },
               ].map((item) => (
-                <li key={item.title} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-400/15 dark:text-brand-400">
-                    <CheckIcon size={13} />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-extrabold text-stone-800 dark:text-white">
-                      {item.title}
-                    </span>
-                    <span className="mt-0.5 block text-[13px] leading-relaxed text-stone-500 dark:text-stone-400">
-                      {item.body}
-                    </span>
-                  </span>
+                <li key={item.title}>
+                  <p className="text-sm font-extrabold text-stone-900 dark:text-white">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-stone-600 dark:text-stone-400">
+                    {item.body}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -152,41 +185,40 @@ export default function Security() {
           <div className="card h-fit p-6">
             <h3 className="text-base font-extrabold">Read the source documents</h3>
             <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-              Our legal drafts cover exactly what data is processed, why, and
-              how to remove it.
+              Our legal documentation details what data is processed, why, and
+              how to request deletion or revoke access.
             </p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-white/10 dark:border-white/10">
               {[
                 { to: "/legal/meta-data-use", label: "Meta Data Use Statement" },
-                { to: "/legal/privacy", label: "Privacy Policy (draft)" },
+                { to: "/legal/privacy", label: "Privacy Policy" },
                 { to: "/legal/data-deletion", label: "Data Deletion Instructions" },
-                { to: "/legal/cookies", label: "Cookie Notice (draft)" },
+                { to: "/legal/cookies", label: "Cookie Notice" },
               ].map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-stone-200 px-4 py-3 text-sm font-bold text-stone-700 transition hover:border-brand-400 hover:text-brand-700 dark:border-white/10 dark:text-stone-200 dark:hover:border-brand-400/50 dark:hover:text-brand-300"
+                    className="flex items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-stone-700 transition-colors hover:bg-stone-50 hover:text-brand-700 dark:text-stone-200 dark:hover:bg-white/[0.04] dark:hover:text-brand-300"
                   >
                     {link.label}
-                    <ArrowRightIcon size={15} className="text-brand-500" />
+                    <ArrowRightIcon size={15} className="text-stone-400" />
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 rounded-xl bg-stone-50 p-3.5 text-xs leading-relaxed text-stone-500 dark:bg-white/[0.04] dark:text-stone-400">
-              <strong className="font-extrabold text-stone-700 dark:text-stone-200">
+            <p className="mt-5 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+              <strong className="font-extrabold text-stone-800 dark:text-stone-200">
                 Honest note:
               </strong>{" "}
-              This page describes how the product is built. It is not a legal
-              guarantee, certification or uptime commitment — those would only
-              ever come from a signed agreement.
+              This page describes how the product is architected. It is not a
+              formal SOC 2 or ISO audit certification, legal guarantee, or SLA —
+              any formal SLA would come from a written customer agreement.
             </p>
           </div>
         </div>
       </section>
 
       <CtaBand />
-      <div className="section" />
     </>
   );
 }

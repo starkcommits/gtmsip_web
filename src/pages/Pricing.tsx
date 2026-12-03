@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { usePageMeta, buildBreadcrumbsSchema, buildFaqSchema, SOFTWARE_APPLICATION_SCHEMA } from "../lib/seo";
 import { Breadcrumbs } from "../components/Breadcrumbs";
-import { CtaBand, PageHeader } from "../components/ui";
+import { CtaBand, InfoDisclosure, PageHeader } from "../components/ui";
 import { Accordion } from "../components/Accordion";
 import { PRICING_FAQ } from "../data/faq";
-import { AlertIcon, CheckIcon, CloseIcon } from "../components/icons";
+import { CheckIcon, CloseIcon } from "../components/icons";
 
 const TIERS = [
   {
@@ -23,11 +23,12 @@ const TIERS = [
   {
     id: "growth",
     name: "Growth",
-    blurb: "For growing teams that need broadcasts, drips and deeper automation.",
+    blurb: "For growing teams that need scraping, broadcasts, drips and deeper automation.",
     best: "Growing teams",
     highlight: true,
     features: [
       "Everything in Starter",
+      "Google Maps API & Firecrawl Business Finder",
       "Broadcasts with approved templates",
       "Multi-step drip flows",
       "Deal pipelines & payment status sync",
@@ -57,11 +58,12 @@ const COMPARISON: Array<{ label: string; values: [boolean | string, boolean | st
   { label: "Contact CRM & tags", values: [true, true, true] },
   { label: "Comment-to-DM automation", values: [true, true, true] },
   { label: "Razorpay payment links", values: [true, true, true] },
+  { label: "Google Maps API & Firecrawl Finder", values: [false, true, true] },
   { label: "Broadcasts (approved templates)", values: [false, true, true] },
   { label: "Automated drip flows", values: [false, true, true] },
   { label: "Analytics dashboards", values: [false, true, true] },
   { label: "Webhooks & REST API", values: [false, true, true] },
-  { label: "MCP endpoint", values: [false, false, true] },
+  { label: "Claude MCP endpoint", values: [false, false, true] },
   { label: "Role-based access control", values: [false, false, true] },
   { label: "Brand approval workflows (Planned)", values: [false, false, true] },
 ];
@@ -115,19 +117,16 @@ export default function Pricing() {
         </a>
       </PageHeader>
 
-      {/* Placeholder honesty banner */}
-      <div className="container-x pt-8">
-        <div
-          role="note"
-          className="flex items-start gap-3 rounded-2xl border border-amber-300/70 bg-amber-50 p-4.5 p-4 dark:border-amber-400/30 dark:bg-amber-400/[0.08]"
+      {/* Placeholder honesty notice */}
+      <div className="container-x pt-8" role="note">
+        <InfoDisclosure
+          label="Placeholder pricing"
+          summary="All prices show [Price TBD] on purpose — confirmed rates are shared before any agreement."
         >
-          <AlertIcon size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
-          <p className="text-[13px] font-semibold leading-relaxed text-amber-800 dark:text-amber-200">
-            All prices on this page are marked <strong>[Price TBD]</strong> on
-            purpose. We don't publish invented rates — confirmed pricing is
-            shared during your demo, before any agreement.
+          <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-300">
+            Final packaging for GTMSip is still being finalised, so we show honest <strong>[Price TBD]</strong> placeholders instead of invented rates. Confirmed pricing, seats, and volume limits are shared during your onboarding conversation.
           </p>
-        </div>
+        </InfoDisclosure>
       </div>
 
       {/* Tiers */}
@@ -137,17 +136,19 @@ export default function Pricing() {
             {TIERS.map((tier) => (
               <article
                 key={tier.id}
-                className={`card relative flex flex-col p-7 ${tier.highlight
-                    ? "border-brand-500 shadow-[0_24px_60px_-30px_rgba(124,58,237,0.55)] dark:border-brand-400/60"
+                className={`card relative flex min-w-0 flex-col p-7 ${tier.highlight
+                    ? "border-brand-500 dark:border-brand-400/60"
                     : ""
                   }`}
               >
-                {tier.highlight && (
-                  <span className="absolute -top-3 left-7 rounded-full bg-brand-600 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
-                    Most popular
-                  </span>
-                )}
-                <h2 className="text-lg font-extrabold">{tier.name}</h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-lg font-extrabold">{tier.name}</h2>
+                  {tier.highlight && (
+                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-400/15 dark:text-brand-300">
+                      Recommended
+                    </span>
+                  )}
+                </div>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-stone-500 dark:text-stone-400">
                   {tier.blurb}
                 </p>
@@ -165,7 +166,7 @@ export default function Pricing() {
                   to="/about#book-demo"
                   className={`mt-6 ${tier.highlight ? "btn-primary" : "btn-secondary"}`}
                 >
-                  Talk to us
+                  Request early access
                 </Link>
 
                 <p className="mt-6 text-[11px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
@@ -275,11 +276,10 @@ export default function Pricing() {
       </section>
 
       <CtaBand
-        title="Lock in 50% lifetime discount on any tier"
-        body="Join the first 100 early adopters to get 50% off every GTMSip tier for life, plus free priority onboarding."
+        title="Join the early-access waitlist"
+        body="Tell us about your team and channels. We share confirmed packaging and tier limits directly during onboarding conversations."
         primaryLabel="Join the waitlist"
       />
-      <div className="section" />
     </>
   );
 }

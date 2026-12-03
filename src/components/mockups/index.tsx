@@ -1,7 +1,7 @@
 import type { PreviewKey } from "../../data/features";
 import { AnalyticsMockup, InboxMockup, PipelineMockup } from "./crm";
 import { BroadcastMockup, CalendarMockup, CommentDmMockup } from "./flows";
-import { IntegrationsMockup, TeamMockup } from "./system";
+import { IntegrationsMockup, ScraperMockup, TeamMockup } from "./system";
 
 const MOCKUPS: Record<
   PreviewKey,
@@ -15,6 +15,7 @@ const MOCKUPS: Record<
   team: TeamMockup,
   integrations: IntegrationsMockup,
   calendar: CalendarMockup,
+  scraper: ScraperMockup,
 };
 
 const MOCKUP_DESCRIPTIONS: Record<PreviewKey, string> = {
@@ -26,6 +27,7 @@ const MOCKUP_DESCRIPTIONS: Record<PreviewKey, string> = {
   team: "Mockup of GTMSip multi-brand workspace management and role-based permissions",
   integrations: "Mockup of GTMSip Claude Model Context Protocol (MCP) and HMAC webhook integrations",
   calendar: "Mockup of GTMSip multi-channel social content planning and publishing calendar",
+  scraper: "Mockup of GTMSip Business Finder using Official Google Places API (New) and Firecrawl web enrichment",
 };
 
 export function Mockup({

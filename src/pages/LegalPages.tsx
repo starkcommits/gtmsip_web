@@ -3,12 +3,19 @@ import { Link, useLocation } from "react-router-dom";
 import { usePageMeta, buildBreadcrumbsSchema } from "../lib/seo";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { PageHeader } from "../components/ui";
-import { AlertIcon, CheckIcon } from "../components/icons";
+
+const LEGAL_DOCS = [
+  { to: "/legal/privacy", label: "Privacy Policy" },
+  { to: "/legal/terms", label: "Terms & Conditions" },
+  { to: "/legal/cookies", label: "Cookie Notice" },
+  { to: "/legal/data-deletion", label: "Data Deletion" },
+  { to: "/legal/meta-data-use", label: "Meta Data Use" },
+];
 
 function LegalLayout({
   title,
   description,
-  updated = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
+  updated = "November 30, 2026",
   children,
 }: {
   title: string;
@@ -17,13 +24,10 @@ function LegalLayout({
   children: ReactNode;
 }) {
   const location = useLocation();
-  const breadcrumbs =
-    location.pathname === "/legal/privacy"
-      ? [{ name: title, path: location.pathname }]
-      : [
-          { name: "Legal", path: "/legal/privacy" },
-          { name: title, path: location.pathname },
-        ];
+  const breadcrumbs = [
+    { name: "Legal", path: "/legal/privacy" },
+    { name: title, path: location.pathname },
+  ];
 
   usePageMeta({
     title: `${title} — GTMSip Compliance & Legal`,
@@ -35,12 +39,7 @@ function LegalLayout({
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />
-      <PageHeader eyebrow="Legal & Compliance" title={title} description={description}>
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-300">
-          <CheckIcon size={14} />
-          Official Policy
-        </span>
-      </PageHeader>
+      <PageHeader eyebrow="Legal & Compliance" title={title} description={description} />
 
       <article className="section prose-legal mx-auto max-w-3xl">
         <div className="container-x">
@@ -49,6 +48,33 @@ function LegalLayout({
           </p>
           {children}
 
+          <nav
+            aria-label="Legal policies"
+            className="not-prose mt-12 border-t border-stone-200 pt-6 dark:border-white/10"
+          >
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
+              Related legal documentation
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {LEGAL_DOCS.map((doc) => {
+                const active = location.pathname === doc.to;
+                return (
+                  <Link
+                    key={doc.to}
+                    to={doc.to}
+                    aria-current={active ? "page" : undefined}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      active
+                        ? "border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-400/50 dark:bg-brand-400/15 dark:text-brand-300"
+                        : "border-stone-200 text-stone-700 hover:border-brand-400 hover:text-brand-700 dark:border-white/10 dark:text-stone-300 dark:hover:border-brand-400/40 dark:hover:text-brand-300"
+                    }`}
+                  >
+                    {doc.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
         </div>
       </article>
     </>
@@ -61,7 +87,7 @@ export function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      description="Draft GTMSip Privacy Policy: what data we process, why, who we share it with, retention, your rights and how to contact us."
+      description="GTMSip Privacy Policy: what personal and Meta platform data we process, retention, your rights, and how to contact our privacy team."
     >
       <p>
         This Privacy Policy describes how <strong>GTMSip Technologies Private Limited</strong>{" "}
@@ -160,7 +186,7 @@ export function TermsPage() {
   return (
     <LegalLayout
       title="Terms of Service"
-      description="Draft GTMSip Terms of Service covering accounts, acceptable use, Meta platform rules, payments, disclaimers and termination."
+      description="GTMSip Terms of Service covering workspace accounts, acceptable use, official Meta Business API rules, billing, and termination."
     >
       <p>
         These Terms govern your use of GTMSip, provided by{" "}
@@ -238,8 +264,7 @@ export function TermsPage() {
       <h2>10. Contact</h2>
       <p>
         Questions: <strong>support@gtmsip.com</strong>. These Terms were last
-        updated on <strong>{new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</strong> and remain a draft
-        pending legal review.
+        updated on <strong>November 30, 2026</strong>.
       </p>
     </LegalLayout>
   );
@@ -251,7 +276,7 @@ export function CookiesPage() {
   return (
     <LegalLayout
       title="Cookie Notice"
-      description="Draft GTMSip Cookie Notice: essential cookies, preference storage, optional analytics placeholders and how to manage your choices."
+      description="GTMSip Cookie Notice explaining essential theme and session storage, Google Analytics telemetry, and how to manage browser preferences."
     >
       <p>
         This notice explains the cookies and similar technologies used on the
@@ -270,12 +295,14 @@ export function CookiesPage() {
         </li>
       </ul>
 
-      <h2>2. Analytics (optional)</h2>
+      <h2>2. Analytics &amp; Performance Telemetry</h2>
       <p>
-        First-party or privacy-friendly analytics may be used to understand
-        page performance. Provider and status:{" "}
-        <strong>Privacy-first, cookieless telemetry</strong>. Analytics are only loaded
-        once a compliant choice is in place — this preview site sets none.
+        GTMSip integrates Google Analytics (GA4) and Google Tag Manager with
+        Google Consent Mode v2. Analytics storage is{" "}
+        <strong>denied by default</strong> and external GTM scripts do not load
+        until you explicitly click <strong>Accept analytics</strong> in the
+        cookie preferences banner. Your preference is stored locally under{" "}
+        <code>gtmsip_cookie_consent</code>.
       </p>
 
       <h2>3. What we don't do</h2>
@@ -284,11 +311,13 @@ export function CookiesPage() {
         <li>No selling or sharing of cookie data for cross-site tracking.</li>
       </ul>
 
-      <h2>4. Managing your choices</h2>
+      <h2>4. Managing &amp; withdrawing consent</h2>
       <p>
-        You can clear or block cookies in your browser settings at any time.
-        Blocking essential storage may prevent sign-in or theme persistence
-        from working.
+        You can withdraw or update your analytics consent at any time by
+        clicking <strong>Cookie settings</strong> in the website footer and
+        choosing <strong>Essential only</strong>. Selecting Essential only sets{" "}
+        <code>analytics_storage</code> back to <code>denied</code> and clears
+        existing analytics cookies.
       </p>
 
       <h2>5. Contact</h2>
@@ -485,7 +514,7 @@ function DataTable({ caption, rows }: { caption: string; rows: DataRow[] }) {
     <div className="mb-8 overflow-x-auto rounded-2xl border border-stone-200 dark:border-white/10">
       <table className="w-full min-w-[640px] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
-        <thead className="bg-stone-50 text-xs font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400 dark:bg-white/[0.04] dark:text-stone-500">
+        <thead className="bg-stone-50 text-xs font-extrabold uppercase tracking-wider text-stone-500 dark:bg-white/[0.04] dark:text-stone-400">
           <tr>
             <th scope="col" className="px-4 py-3">Platform</th>
             <th scope="col" className="px-4 py-3">Permission / data processed</th>

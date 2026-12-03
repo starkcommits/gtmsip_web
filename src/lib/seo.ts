@@ -139,37 +139,12 @@ export interface PageMetaOptions {
     description:
       "AI sales and marketing automation platform connecting Firecrawl lead scraping, Claude MCP workflows, and shared WhatsApp & Instagram inboxes.",
     offers: {
-      "@type": "AggregateOffer",
+      "@type": "Offer",
+      price: "0",
       priceCurrency: "USD",
-      lowPrice: "49",
-      highPrice: "299",
-      offerCount: "3",
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Starter Plan",
-          price: "49",
-          priceCurrency: "USD",
-          availability: "https://schema.org/PreOrder",
-          url: `${SITE_URL}/pricing`,
-        },
-        {
-          "@type": "Offer",
-          name: "Growth Plan",
-          price: "129",
-          priceCurrency: "USD",
-          availability: "https://schema.org/PreOrder",
-          url: `${SITE_URL}/pricing`,
-        },
-        {
-          "@type": "Offer",
-          name: "Agency Plan",
-          price: "299",
-          priceCurrency: "USD",
-          availability: "https://schema.org/PreOrder",
-          url: `${SITE_URL}/pricing`,
-        },
-      ],
+      availability: "https://schema.org/PreOrder",
+      url: `${SITE_URL}/pricing`,
+      description: "Early access waitlist — final tier packaging confirmed during onboarding.",
     },
     featureList: [
       "Firecrawl B2B Lead Scraping",

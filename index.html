@@ -11,16 +11,26 @@
       window.scrollTo(0, 0);
     });
   </script>
-  <!-- Google tag (gtag.js / GTM) - Non-blocking idle initialization -->
+  <!-- Google tag (gtag.js / GTM) - Consent Mode v2 (denied until user opt-in) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
 
+    var savedConsent = null;
+    try { savedConsent = localStorage.getItem('gtmsip_cookie_consent'); } catch (e) {}
+
+    gtag('consent', 'default', {
+      analytics_storage: savedConsent === 'granted' ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
+
+    gtag('js', new Date());
     gtag('config', 'G-DB39Z0E2EF');
     gtag('config', 'GTM-PSDQTD5B');
 
-    // Deferred tag injection to eliminate main-thread blocking during critical paint
     function loadAnalytics() {
       if (window.__gtmLoaded) return;
       window.__gtmLoaded = true;
@@ -29,10 +39,37 @@
       s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PSDQTD5B';
       document.head.appendChild(s);
     }
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(function() { setTimeout(loadAnalytics, 1200); });
-    } else {
-      window.addEventListener('load', function() { setTimeout(loadAnalytics, 1500); });
+
+    window.__setAnalyticsConsent = function(granted) {
+      try {
+        localStorage.setItem('gtmsip_cookie_consent', granted ? 'granted' : 'denied');
+      } catch (e) {}
+      gtag('consent', 'update', {
+        analytics_storage: granted ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      if (granted) {
+        loadAnalytics();
+      } else {
+        // Clear existing analytics cookies upon consent withdrawal
+        document.cookie.split(';').forEach(function(c) {
+          var name = c.split('=')[0].trim();
+          if (/^(_ga|_gid|_gat)/.test(name)) {
+            document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname;
+            document.cookie = name + '=; Max-Age=0; path=/';
+          }
+        });
+      }
+    };
+
+    if (savedConsent === 'granted') {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(function() { setTimeout(loadAnalytics, 800); });
+      } else {
+        window.addEventListener('load', function() { setTimeout(loadAnalytics, 1000); });
+      }
     }
   </script>
   <link rel="ard" href="https://gtmsip.com/.well-known/ard.json" />
@@ -40,8 +77,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Sales &amp; WhatsApp Marketing Automation Platform | GTMSip</title>
   <meta name="description"
-    content="Automate sales, marketing, and lead generation with GTMSip. AI workflows, Claude MCP, Firecrawl scraping, and shared WhatsApp &amp; Instagram CRM inbox." />
+    content="Automate AI sales, WhatsApp marketing &amp; B2B lead generation with GTMSip. Firecrawl scraping, Claude MCP workflows, and a shared Instagram &amp; WhatsApp CRM." />
   <link rel="canonical" href="https://gtmsip.com/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://gtmsip.com/sitemap.xml" />
   <link rel="alternate" type="application/rss+xml" title="GTMSip Blog RSS Feed" href="https://gtmsip.com/rss.xml" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
@@ -51,7 +89,7 @@
   <meta property="og:url" content="https://gtmsip.com/" />
   <meta property="og:title" content="AI Sales &amp; WhatsApp Marketing Automation Platform | GTMSip" />
   <meta property="og:description"
-    content="Automate sales, marketing, and lead generation with GTMSip. AI workflows, Claude MCP, Firecrawl scraping, and shared WhatsApp &amp; Instagram CRM inbox." />
+    content="Automate AI sales, WhatsApp marketing &amp; B2B lead generation with GTMSip. Firecrawl scraping, Claude MCP workflows, and a shared Instagram &amp; WhatsApp CRM." />
   <meta property="og:image" content="https://gtmsip.com/images/og-image.png" />
   <meta property="og:image:alt" content="AI Sales &amp; WhatsApp Marketing Automation Platform | GTMSip" />
   <meta property="og:image:width" content="1200" />
@@ -64,7 +102,7 @@
   <meta name="twitter:creator" content="@gtmsip" />
   <meta name="twitter:title" content="AI Sales &amp; WhatsApp Marketing Automation Platform | GTMSip" />
   <meta name="twitter:description"
-    content="Automate sales, marketing, and lead generation with GTMSip. AI workflows, Claude MCP, Firecrawl scraping, and shared WhatsApp &amp; Instagram CRM inbox." />
+    content="Automate AI sales, WhatsApp marketing &amp; B2B lead generation with GTMSip. Firecrawl scraping, Claude MCP workflows, and a shared Instagram &amp; WhatsApp CRM." />
   <meta name="twitter:image" content="https://gtmsip.com/images/og-image.png" />
   <meta name="twitter:image:alt" content="AI Sales &amp; WhatsApp Marketing Automation Platform | GTMSip" />
 
@@ -77,14 +115,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -149,10 +187,6 @@
 </head>
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSDQTD5B"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

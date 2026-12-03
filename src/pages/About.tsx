@@ -3,13 +3,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { CtaBand, PageHeader } from "../components/ui";
 import { WaitlistOnboardingForm } from "../components/forms/WaitlistOnboardingForm";
 import { SOCIAL_CHANNELS } from "../data/social";
-import {
-  AlertIcon,
-  CheckIcon,
-  MailIcon,
-  MapPinIcon,
-  UsersIcon,
-} from "../components/icons";
+import { CheckIcon } from "../components/icons";
 
 export default function About() {
   const breadcrumbs = [{ name: "About & Contact", path: "/about" }];
@@ -44,17 +38,18 @@ export default function About() {
           <div className="prose-legal text-[15px]">
             <h2 id="story-title" className="!mt-0">What GTMSip is</h2>
             <p>
-              GTMSip is an all-in-one workspace for WhatsApp and Instagram
-              customer conversations: a shared team inbox with contact CRM,
-              automation for broadcasts, drip flows and comment-to-DM, deal
-              pipelines with Razorpay payment links, and reporting that connects
-              to Meta's own APIs.
+              GTMSip is an integrated business growth platform connecting
+              discovery through conversion: Google Maps (Places API New) and
+              Firecrawl-powered lead discovery with Google Sheets &amp; Drive sync,
+              a shared WhatsApp and Instagram inbox with contact CRM, broadcast
+              and comment-to-DM automation, Claude MCP AI sales workflows, deal
+              pipelines with Razorpay payment links, and Meta Ads intelligence.
             </p>
             <p>
-              It's designed for two kinds of teams: businesses that run sales
-              and support inside WhatsApp and Instagram every day, and agencies
-              that need to do that for several brands without the data ever
-              bleeding together.
+              It's designed for two kinds of teams: businesses that run lead
+              generation, sales, and support inside WhatsApp and Instagram every
+              day, and agencies managing multiple client brands that need strict
+              workspace isolation without data ever bleeding together.
             </p>
             <h2>How we work</h2>
             <ul>
@@ -82,10 +77,7 @@ export default function About() {
           </div>
 
           <aside className="card h-fit p-6">
-            <h2 className="flex items-center gap-2 text-base font-extrabold">
-              <UsersIcon size={18} className="text-brand-500" />
-              Who it's for
-            </h2>
+            <h2 className="text-base font-extrabold">Who it's for</h2>
             <ul className="mt-4 space-y-3 text-sm text-stone-600 dark:text-stone-400">
               {[
                 "D2C & e-commerce teams answering comments and DMs at volume",
@@ -95,26 +87,26 @@ export default function About() {
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <CheckIcon size={15} className="mt-0.5 shrink-0 text-brand-500" />
-                  {item}
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-5 border-t border-stone-200 pt-4 dark:border-white/10">
-              <p className="flex items-center gap-2 text-sm font-bold text-stone-700 dark:text-stone-200">
-                <MailIcon size={15} className="text-brand-500" />
-                Email
+            <div className="mt-6 border-t border-stone-200 pt-5 dark:border-white/10">
+              <p className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                Contact email
               </p>
-              <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-                support@gtmsip.com
+              <p className="mt-1 text-sm font-semibold text-stone-800 dark:text-stone-200">
+                <a href="mailto:support@gtmsip.com" className="underline underline-offset-2 hover:text-brand-600 dark:hover:text-brand-400">
+                  support@gtmsip.com
+                </a>
               </p>
-              <p className="mt-3 flex items-center gap-2 text-sm font-bold text-stone-700 dark:text-stone-200">
-                <MapPinIcon size={15} className="text-brand-500" />
+              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
                 Registered address
               </p>
-              <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
+              <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
                 Noida Sector 16, Uttar Pradesh, India, 201301
               </p>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-stone-400 dark:text-stone-500">
+              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
                 Connect on social
               </p>
               <div className="mt-2.5 flex items-center gap-2.5">
@@ -125,7 +117,7 @@ export default function About() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-200/80 bg-stone-100 text-stone-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500/40 hover:bg-white hover:text-brand-600 dark:border-white/10 dark:bg-[#1a1829] dark:text-stone-400 dark:hover:border-brand-500/50 dark:hover:bg-[#25223a] dark:hover:text-white shadow-sm"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-600 transition-colors hover:border-stone-300 hover:text-stone-900 dark:border-white/10 dark:bg-[#1a1829] dark:text-stone-400 dark:hover:border-white/25 dark:hover:text-white"
                   >
                     <item.icon size={item.id === "x" ? 13 : 15} />
                   </a>
@@ -142,22 +134,21 @@ export default function About() {
         className="section scroll-mt-20 border-b border-stone-200 dark:border-white/10"
         aria-labelledby="waitlist-title"
       >
-        <div id="book-demo" className="scroll-mt-20" />
         <div className="container-x grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <div>
+          <div id="book-demo" className="min-w-0 scroll-mt-24">
             <span className="eyebrow">Early Access Waitlist</span>
             <h2 id="waitlist-title" className="mt-5 text-3xl font-extrabold sm:text-4xl">
-              Lock in your launch access &amp; 50% lifetime offer
+              Request early access for your team
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-              The first 100 teams to join receive a 50% lifetime discount across all tiers, prioritized API access, and white-glove setup for WhatsApp, Instagram, Firecrawl, and Claude MCP workflows.
+              We are onboarding early teams and agencies in waves. Share your workspace details to receive setup updates for WhatsApp, Instagram, Firecrawl, and Claude MCP workflows.
             </p>
             <ul className="mt-6 space-y-3">
               {[
-                "Guaranteed 50% lifetime discount locked to your organization",
-                "Direct API access with prioritized Firecrawl & Claude MCP rate limits",
-                "White-glove onboarding for WhatsApp Business & Instagram DM automation",
-                "Early access to private beta drops and roadmap feature requests",
+                "Priority cohort invitations as onboarding capacity opens",
+                "Guided channel setup on official Meta Business APIs",
+                "Transparent pricing confirmation before any agreement",
+                "Direct input into upcoming roadmap features like Plan & Publish",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200">
                   <CheckIcon size={16} className="mt-0.5 shrink-0 text-brand-500" />
@@ -165,13 +156,9 @@ export default function About() {
                 </li>
               ))}
             </ul>
-            <div
-              role="note"
-              className="mt-6 flex items-start gap-2.5 rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs leading-relaxed text-stone-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-400"
-            >
-              <AlertIcon size={15} className="mt-0.5 shrink-0 text-stone-500 dark:text-stone-400" />
-              Limited to the first 100 organizations. Spots are assigned on a first-come, first-served basis.
-            </div>
+            <p className="mt-6 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+              Invitations are sent in order of review based on team channels and workspace requirements.
+            </p>
           </div>
 
           <WaitlistOnboardingForm />
@@ -185,19 +172,18 @@ export default function About() {
         aria-labelledby="contact-title"
       >
         <div className="container-x">
-          <div className="card flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="flex flex-col items-start gap-5 border-t border-stone-200 pt-8 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 id="contact-title" className="text-xl font-extrabold">
-                Prefer to write instead?
+                Prefer to write directly?
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
                 Send your question to <strong className="font-bold text-stone-800 dark:text-white">support@gtmsip.com</strong>{" "}
-                or use the demo form above — either reaches the same team.
+                or use the waitlist form above — either reaches the same team.
                 Grievance contact: <strong className="font-bold text-stone-800 dark:text-white">Grievance Officer (support@gtmsip.com)</strong>.
               </p>
             </div>
-            <a href="mailto:%5BContact%20Email%5D" className="btn-primary shrink-0">
-              <MailIcon size={16} />
+            <a href="mailto:support@gtmsip.com" className="btn-primary shrink-0">
               Email the team
             </a>
           </div>
@@ -212,7 +198,6 @@ export default function About() {
         secondaryLabel="View pricing"
         secondaryTo="/pricing"
       />
-      <div className="section" />
     </>
   );
 }

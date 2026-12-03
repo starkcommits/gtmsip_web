@@ -1,4 +1,5 @@
 import { Avatar, MockFrame, Pill } from "./common";
+import { InfoDisclosure } from "../ui";
 
 /* ------------------------------------------------------------------ */
 /* Broadcasts + automated drip flows                                   */
@@ -56,7 +57,7 @@ export function BroadcastMockup({ className = "" }: { className?: string }) {
                 <div className="rounded-lg border border-stone-200 bg-white p-2.5 dark:border-white/10 dark:bg-[#1e1a3a]">
                   <p className="flex items-center gap-2 text-[11px] font-extrabold text-stone-800 dark:text-white">
                     <span
-                      className={`flex h-4.5 w-4.5 h-5 w-5 items-center justify-center rounded-md text-[9.5px] font-extrabold ${
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[9.5px] font-extrabold ${
                         node.tone === "green"
                           ? "bg-brand-100 text-brand-700 dark:bg-brand-400/20 dark:text-brand-300"
                           : node.tone === "blue"
@@ -101,7 +102,7 @@ export function CommentDmMockup({ className = "" }: { className?: string }) {
       visual: (
         <div className="rounded-lg bg-stone-100 p-2.5 dark:bg-white/[0.06]">
           <p className="text-[10.5px] font-bold text-stone-700 dark:text-stone-200">
-            📹 Summer lookbook · Reel
+            Reel · Summer lookbook
           </p>
           <p className="mt-1.5 rounded-lg rounded-bl-sm bg-white px-2 py-1.5 text-[10.5px] font-bold text-stone-700 shadow-sm dark:bg-[#272247] dark:text-stone-200">
             bloomstudio: INFO
@@ -116,13 +117,13 @@ export function CommentDmMockup({ className = "" }: { className?: string }) {
       visual: (
         <div className="rounded-lg bg-stone-100 p-2.5 dark:bg-white/[0.06]">
           <p className="text-[10.5px] font-bold text-stone-700 dark:text-stone-200">
-            📹 Summer lookbook · Reel
+            Reel · Summer lookbook
           </p>
           <p className="mt-1.5 rounded-lg rounded-bl-sm bg-white px-2 py-1.5 text-[10.5px] font-bold text-stone-700 shadow-sm dark:bg-[#272247] dark:text-stone-200">
             bloomstudio: INFO
           </p>
           <p className="mt-1.5 rounded-lg rounded-br-sm bg-brand-600 px-2 py-1.5 text-[10.5px] font-semibold text-white">
-            GTMSip: Check your DMs for the details! ✉️
+            GTMSip: Check your DMs for the details!
           </p>
         </div>
       ),
@@ -137,7 +138,7 @@ export function CommentDmMockup({ className = "" }: { className?: string }) {
             Direct message · 1 of 1 per comment
           </p>
           <p className="mt-1.5 rounded-lg rounded-bl-sm bg-white dark:bg-white/10 px-2 py-1.5 text-[10.5px] text-stone-800 dark:text-stone-200 shadow-sm border border-stone-200/60 dark:border-transparent">
-            Hi! Here's the lookbook + pricing you asked for 👇
+            Hi! Here's the lookbook + pricing you asked for:
           </p>
           <p className="mt-1.5 inline-block rounded-lg rounded-br-sm bg-brand-600 px-2 py-1.5 text-[10.5px] font-semibold text-white">
             gtmsip.com/bloom-lookbook
@@ -197,13 +198,16 @@ export function CommentDmMockup({ className = "" }: { className?: string }) {
           </li>
         ))}
       </ol>
-      <p className="mt-3 flex items-start gap-2 text-[10.5px] font-semibold text-amber-700 dark:text-amber-300">
-        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[10px] font-extrabold dark:bg-amber-400/20">
-          !
-        </span>
-        Instagram allows one private reply per comment. Free-form replies are
-        only possible inside the 24-hour window after the person messages you.
-      </p>
+      <InfoDisclosure
+        compact
+        className="mt-3"
+        label="Meta rule"
+        summary="1 private reply per comment · free-form DMs inside 24h window"
+      >
+        <p className="text-[10.5px] leading-relaxed text-stone-600 dark:text-stone-300">
+          Instagram allows one automated private reply per comment. Free-form follow-up replies are possible only inside the 24-hour window after the recipient messages you.
+        </p>
+      </InfoDisclosure>
     </MockFrame>
   );
 }
@@ -240,16 +244,16 @@ export function CalendarMockup({ className = "" }: { className?: string }) {
           <span className="badge-soon scale-125">Coming soon · in development</span>
         </div>
         <div className="grid gap-3 lg:grid-cols-[1fr_200px]">
-          <div className="rounded-xl border border-stone-200 p-2.5 dark:border-white/10">
+          <div className="min-w-0 rounded-xl border border-stone-200 p-2.5 dark:border-white/10">
             <p className="flex items-center justify-between pb-2 text-[10.5px] font-extrabold uppercase tracking-wide text-stone-500 dark:text-stone-400">
               Content calendar · November
               <Pill>Week</Pill>
             </p>
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
               {days.map((day) => (
                 <div
                   key={day}
-                  className="min-h-[110px] rounded-lg bg-stone-50 p-1.5 dark:bg-white/[0.04]"
+                  className="min-w-0 min-h-[110px] rounded-lg bg-stone-50 p-1.5 dark:bg-white/[0.04]"
                 >
                   <p className="text-[9.5px] font-extrabold text-stone-500 dark:text-stone-400">
                     {day}
