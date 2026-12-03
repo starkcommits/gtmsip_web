@@ -109,7 +109,7 @@ export function Hero() {
     <section
       id="hero"
       ref={rootRef}
-      className="relative flex flex-col justify-start items-center min-h-[calc(100svh-4rem)] overflow-hidden border-b border-stone-200 dark:border-white/10 bg-transparent pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-0"
+      className="relative flex flex-col justify-start items-center min-h-[calc(100svh-4rem)] overflow-hidden border-b border-stone-200 dark:border-white/10 bg-transparent pt-5 sm:pt-7 md:pt-8 lg:pt-10 pb-0"
     >
       {/* Subtle static surface grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-pattern opacity-40" />
@@ -150,7 +150,8 @@ export function Hero() {
       </div>
 
       {/* Bottom Stage: Half Globe */}
-      <div className="relative w-full overflow-hidden flex flex-col justify-end items-center flex-1 min-h-[300px] md:min-h-[380px] mt-4">
+      <div className="relative w-full overflow-hidden flex flex-col justify-end items-center flex-1 min-h-[395px] md:min-h-[565px] mt-2">
+        {/* Background Orbiting Circles Globe — Half-dome horizon & concentric arches */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-center overflow-hidden"

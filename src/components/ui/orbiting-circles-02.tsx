@@ -6,28 +6,28 @@ import ParticleSphereAnimation from "@/components/ui/orbiting-circles-02-utils/p
 const orbits = [
   {
     size: "w-110 h-110 md:w-180 md:h-180",
-    duration: 22,
+    duration: 18,
     icons: [
-      { src: "/icons/facebook.svg", alt: "Facebook", angle: -55 },
-      { src: "/icons/gemini.svg", alt: "Gemini", angle: 65 },
-      { src: "/icons/sheets.svg", alt: "Google Sheets", angle: 185 },
+      { src: "/icons/facebook.svg", alt: "Facebook", angle: -60 },
+      { src: "/icons/gemini.svg", alt: "Gemini", angle: 0 },
+      { src: "/icons/sheets.svg", alt: "Google Sheets", angle: 60 },
     ],
   },
   {
     size: "w-150 h-150 md:w-220 md:h-220",
-    duration: 28,
+    duration: 24,
     icons: [
-      { src: "/icons/whatsapp.svg", alt: "WhatsApp", angle: -25 },
-      { src: "/icons/chatgpt.svg", alt: "ChatGPT", angle: 155 },
+      { src: "/icons/whatsapp.svg", alt: "WhatsApp", angle: 0 },
+      { src: "/icons/chatgpt.svg", alt: "ChatGPT", angle: -90 },
     ],
   },
   {
     size: "w-180 h-180 md:w-265 md:h-265",
-    duration: 34,
+    duration: 30,
     icons: [
-      { src: "/icons/claude.svg", alt: "Claude", angle: -65 },
-      { src: "/icons/firecrawl.svg", alt: "Firecrawl", angle: 15 },
-      { src: "/icons/instagram.svg", alt: "Instagram", angle: 110 },
+      { src: "/icons/claude.svg", alt: "Claude", angle: -60 },
+      { src: "/icons/firecrawl.svg", alt: "Firecrawl", angle: 0 },
+      { src: "/icons/instagram.svg", alt: "Instagram", angle: 60 },
     ],
   },
 ];
@@ -59,20 +59,29 @@ export default function OrbitingCirclesGlobe() {
         <ParticleSphereAnimation />
       </div>
 
-      {/* Orbiting rings (unique integration logos, no duplicates) */}
+      {/* Orbiting rings */}
       {orbits.map((orbit, index) => {
         const isCW = index % 2 === 0;
         const orbitAnim = isCW ? "orbit-cw" : "orbit-ccw";
         const counterAnim = isCW ? "counter-cw" : "counter-ccw";
+
+        const allIcons = [
+          ...orbit.icons,
+          ...orbit.icons.map((ic) => ({
+            ...ic,
+            angle: ic.angle + 180,
+            alt: `${ic.alt}-mirror`,
+          })),
+        ];
 
         return (
           <div
             key={index}
             className={`absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full border border-border ${orbit.size}`}
           >
-            {orbit.icons.map((iconData) => (
+            {allIcons.map((iconData, iconIndex) => (
               <div
-                key={iconData.alt}
+                key={iconIndex}
                 className="absolute top-0 left-1/2 h-1/2 -ml-8 origin-bottom flex flex-col justify-start items-center"
                 style={
                   {
