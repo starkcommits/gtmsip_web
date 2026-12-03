@@ -109,7 +109,7 @@ export function Hero() {
     <section
       id="hero"
       ref={rootRef}
-      className="relative flex flex-col justify-start items-center min-h-[calc(100svh-4rem)] overflow-hidden border-b border-stone-200 dark:border-white/10 bg-transparent pt-5 sm:pt-7 md:pt-8 lg:pt-10 pb-0"
+      className="relative flex flex-col justify-start items-center min-h-[calc(100svh-4rem)] overflow-hidden border-b border-stone-200 dark:border-white/10 bg-transparent pt-4 sm:pt-5 md:pt-6 lg:pt-7 pb-0"
     >
       {/* Subtle static surface grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-pattern opacity-40" />
@@ -121,15 +121,15 @@ export function Hero() {
             <span className="eyebrow">Connected B2B Sales &amp; Social CRM</span>
           </div>
 
-          <div className="mt-3 sm:mt-4">
+          <div className="mt-2.5 sm:mt-3">
             <AnimatedTitle />
           </div>
 
-          <p className="hero-stagger mx-auto mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-stone-600 dark:text-stone-300">
+          <p className="hero-stagger mx-auto mt-2.5 sm:mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-stone-600 dark:text-stone-300">
             GTMSip brings AI lead sourcing, automated follow-ups, and official WhatsApp &amp; Instagram inboxes into one connected system for sales teams, D2C brands, and multi-brand agencies — replacing scattered spreadsheets and shared phones.
           </p>
 
-          <div className="hero-stagger mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="hero-stagger mt-4 sm:mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               type="button"
               onClick={openWaitlistModal}
@@ -150,7 +150,13 @@ export function Hero() {
       </div>
 
       {/* Bottom Stage: Half Globe */}
-      <div className="relative w-full overflow-hidden flex flex-col justify-end items-center flex-1 min-h-[395px] md:min-h-[565px] mt-2">
+      <div
+        className="relative w-full overflow-hidden flex flex-col justify-end items-center flex-1 min-h-[360px] md:min-h-[440px]"
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 0%, black 12%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 12%)",
+        }}
+      >
         {/* Background Orbiting Circles Globe — Half-dome horizon & concentric arches */}
         <div
           aria-hidden="true"
