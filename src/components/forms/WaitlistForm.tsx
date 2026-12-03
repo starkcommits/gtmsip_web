@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { Honeypot } from "../Field";
 import { AlertIcon, CheckCircleIcon } from "../icons";
+import { saveWaitlistEntry } from "../../lib/waitlist";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -15,8 +17,9 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success">(
     "idle",
   );
+  const [persistedRemotely, setPersistedRemotely] = useState(true);
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (honeypot) return;
     const value = email.trim();
@@ -30,40 +33,54 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
     }
     setError(null);
     setStatus("submitting");
-    window.setTimeout(() => setStatus("success"), 550);
+    try {
+      const result = await saveWaitlistEntry({
+        fullName: "Plan & Publish Subscriber",
+        phoneNumber: "",
+        email: value,
+        organization: "Plan & Publish",
+      });
+      setPersistedRemotely(result.persistedRemotely);
+      setStatus("success");
+    } catch {
+      setStatus("idle");
+      setError("Unable to save right now. Please try again.");
+    }
   };
 
   if (status === "success") {
     return (
       <div className="relative">
-        {/* confetti-light particle burst */}
-        <span aria-hidden="true" className="pointer-events-none absolute -top-6 left-1/2 z-10 h-0 w-0">
-          {Array.from({ length: 18 }, (_, i) => {
-            const angle = (i / 18) * Math.PI * 2;
-            const dist = 46 + ((i * 37) % 50);
-            return (
-              <span
-                key={i}
-                className="confetti-bit absolute block h-1.5 w-1.5 rounded-[2px]"
-                style={{
-                  background: ["#8B5CF6", "#22D3EE", "#34D399", "#FBBF24"][i % 4],
-                  ["--cx" as string]: `${Math.cos(angle) * dist}px`,
-                  ["--cy" as string]: `${Math.sin(angle) * dist + 30}px`,
-                  ["--cr" as string]: `${200 + i * 37}deg`,
-                  animationDelay: `${(i % 6) * 0.03}s`,
-                } as React.CSSProperties}
-              />
-            );
-          })}
-        </span>
         <p
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className="flex items-center gap-2.5 rounded-xl border border-brand-300 bg-brand-50 px-4 py-3 text-sm font-bold text-brand-800 animate-fadeUp dark:border-brand-400/30 dark:bg-brand-400/10 dark:text-brand-200"
+          className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-bold ${
+            persistedRemotely
+              ? "border-brand-300 bg-brand-50 text-brand-800 dark:border-brand-400/30 dark:bg-brand-400/10 dark:text-brand-200"
+              : "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-100"
+          }`}
         >
-          <CheckCircleIcon size={18} className="shrink-0" />
-          You're on the list — we'll email you when Plan &amp; Publish early access opens.
+          {persistedRemotely ? (
+            <>
+              <CheckCircleIcon size={18} className="shrink-0" />
+              You're on the list — we'll email you when Plan &amp; Publish early access opens.
+            </>
+          ) : (
+            <>
+              <AlertIcon size={18} className="shrink-0" />
+              <span>
+                Waitlist API is unavailable in this static build. Please email{" "}
+                <a
+                  href={`mailto:support@gtmsip.com?subject=${encodeURIComponent("Plan & Publish Early Access")}&body=${encodeURIComponent(`Email: ${email.trim()}`)}`}
+                  className="underline underline-offset-2"
+                >
+                  support@gtmsip.com
+                </a>{" "}
+                directly.
+              </span>
+            </>
+          )}
         </p>
       </div>
     );
@@ -115,11 +132,11 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
         )}
       </div>
       <Honeypot name="bot_field" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
-      <p className="mt-2.5 text-xs text-stone-500 dark:text-stone-400">
+      <p className="mt-2.5 text-xs text-stone-600 dark:text-stone-400">
         One email when it ships. Nothing else — see the{" "}
-        <a href="/legal/privacy" className="font-semibold underline underline-offset-2">
+        <Link to="/legal/privacy" className="font-semibold underline underline-offset-2">
           Privacy Policy
-        </a>
+        </Link>
         .
       </p>
     </form>

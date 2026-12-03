@@ -82,20 +82,18 @@ export default function ParticleSphereAnimation({
     );
     observer.observe(canvas);
 
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     // Reusable buffers to eliminate per-frame garbage collection
     const buckets: { x: number; y: number; size: number }[][] = Array.from(
       { length: COLORS.length },
       () => []
     );
 
-    const animate = () => {
-      if (!isVisible) {
-        animFrameRef.current = undefined;
-        return;
-      }
-
+    const drawFrame = () => {
       ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
-      angleRef.current += 0.003;
       ctx.save();
       ctx.translate(CANVAS_SIZE / 2, CANVAS_SIZE / 2);
 
@@ -135,10 +133,24 @@ export default function ParticleSphereAnimation({
       }
 
       ctx.restore();
+    };
+
+    const animate = () => {
+      if (!isVisible || reducedMotion) {
+        animFrameRef.current = undefined;
+        return;
+      }
+
+      angleRef.current += 0.003;
+      drawFrame();
       animFrameRef.current = requestAnimationFrame(animate);
     };
 
-    animFrameRef.current = requestAnimationFrame(animate);
+    if (reducedMotion) {
+      drawFrame();
+    } else {
+      animFrameRef.current = requestAnimationFrame(animate);
+    }
 
     return () => {
       observer.disconnect();

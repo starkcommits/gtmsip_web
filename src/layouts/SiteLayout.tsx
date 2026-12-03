@@ -2,10 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import { Loader } from "../components/cinematic/Loader";
-import { Cursor } from "../components/cinematic/Cursor";
-import { ScrollChrome } from "../components/cinematic/ScrollChrome";
-import { MicroInteractions } from "../components/cinematic/MicroInteractions";
+import { CookieConsent } from "../components/CookieConsent";
 import { scrollToY, useSmoothScroll } from "../lib/lenis";
 import { ScrollTrigger } from "../lib/motion";
 import { trackPageView } from "../lib/analytics";
@@ -57,18 +54,15 @@ export function SiteLayout() {
         Skip to content
       </a>
       <ScrollManager />
-      <Loader />
-      <Cursor />
-      <MicroInteractions />
       <Navbar />
       <Suspense fallback={null}>
         <WaitlistModal />
       </Suspense>
-      <ScrollChrome />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
       <Footer />
+      <CookieConsent />
     </div>
   );
 }

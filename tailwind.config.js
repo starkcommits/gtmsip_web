@@ -43,30 +43,6 @@ export default {
           950: "#2e1065",
         },
       },
-      keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(16px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideIn: {
-          "0%": { opacity: "0", transform: "translateX(12px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        pulseDot: {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.45", transform: "scale(0.8)" },
-        },
-      },
-      animation: {
-        fadeUp: "fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both",
-        fadeIn: "fadeIn 0.5s ease both",
-        slideIn: "slideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both",
-        pulseDot: "pulseDot 1.6s ease-in-out infinite",
-      },
     },
   },
   plugins: [],

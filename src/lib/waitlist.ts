@@ -12,7 +12,7 @@ export interface WaitlistEntry {
 }
 
 const STORAGE_COUNT_KEY = "gtmsip_waitlist_count_v2";
-const STORAGE_ENTRIES_KEY = "gtmsip_waitlist_entries_v2";
+const LEGACY_ENTRIES_KEY = "gtmsip_waitlist_entries_v2";
 const DEFAULT_INITIAL_COUNT = 0;
 export const MAX_WAITLIST_SPOTS = 100;
 
@@ -25,11 +25,7 @@ const CACHE_TTL_MS = 60000; // 60 seconds
 export function getWaitlistCount(): number {
   if (typeof window === "undefined") return DEFAULT_INITIAL_COUNT;
   try {
-    const rawEntries = localStorage.getItem(STORAGE_ENTRIES_KEY);
-    if (rawEntries) {
-      const parsed = JSON.parse(rawEntries);
-      if (Array.isArray(parsed)) return Math.min(parsed.length, MAX_WAITLIST_SPOTS);
-    }
+    localStorage.removeItem(LEGACY_ENTRIES_KEY);
     const raw = localStorage.getItem(STORAGE_COUNT_KEY);
     if (raw) {
       const parsed = parseInt(raw, 10);
@@ -58,13 +54,18 @@ export function fetchServerWaitlistCount(): Promise<number | null> {
   activeFetchPromise = fetch("/api/waitlist")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
-      if (Array.isArray(data)) {
-        const count = Math.min(data.length, MAX_WAITLIST_SPOTS);
+      const rawCount =
+        typeof data?.count === "number"
+          ? data.count
+          : Array.isArray(data)
+            ? data.length
+            : null;
+      if (rawCount !== null) {
+        const count = Math.min(rawCount, MAX_WAITLIST_SPOTS);
         cachedServerCount = count;
         lastFetchTime = Date.now();
         try {
           localStorage.setItem(STORAGE_COUNT_KEY, count.toString());
-          localStorage.setItem(STORAGE_ENTRIES_KEY, JSON.stringify(data));
         } catch {}
         return count;
       }
@@ -83,37 +84,16 @@ export async function saveWaitlistEntry(data: {
   phoneNumber: string;
   email: string;
   organization: string;
-}): Promise<{ spotNumber: number }> {
+}): Promise<{ spotNumber: number; persistedRemotely: boolean }> {
   const currentCount = getWaitlistCount();
   const nextSpot = Math.min(currentCount + 1, MAX_WAITLIST_SPOTS);
 
-  const localEntry: WaitlistEntry = {
-    id: `lead_${Date.now()}`,
-    ...data,
-    joinedAt: new Date().toISOString(),
-    spotNumber: nextSpot,
-  };
-
-  // 1. Immediately persist locally
-  try {
-    const existingRaw = localStorage.getItem(STORAGE_ENTRIES_KEY);
-    const entries: WaitlistEntry[] = existingRaw ? JSON.parse(existingRaw) : [];
-    entries.push(localEntry);
-    localStorage.setItem(STORAGE_ENTRIES_KEY, JSON.stringify(entries));
-    localStorage.setItem(STORAGE_COUNT_KEY, entries.length.toString());
-    cachedServerCount = entries.length;
-    lastFetchTime = Date.now();
-  } catch {
-    /* storage unavailable */
-  }
-
-  // Track lead conversion in Google Analytics & Tag Manager
+  // Track aggregate conversion without sending PII
   trackEvent("generate_lead", {
     spot_number: nextSpot,
-    organization: data.organization,
   });
 
-  // 2. Persist to server JSON store
+  // Persist to backend API when available; never cache user PII in localStorage
   try {
     const res = await fetch("/api/waitlist", {
       method: "POST",
@@ -124,20 +104,30 @@ export async function saveWaitlistEntry(data: {
       const json = await res.json();
       if (json.spotNumber) {
         cachedServerCount = json.count;
+        lastFetchTime = Date.now();
+        try {
+          localStorage.setItem(STORAGE_COUNT_KEY, String(json.count));
+        } catch {}
         window.dispatchEvent(
           new CustomEvent("gtmsip-waitlist-updated", { detail: { count: json.count } }),
         );
-        return { spotNumber: json.spotNumber };
+        return { spotNumber: json.spotNumber, persistedRemotely: true };
       }
     }
   } catch {
     /* offline fallback */
   }
 
+  try {
+    localStorage.setItem(STORAGE_COUNT_KEY, nextSpot.toString());
+    cachedServerCount = nextSpot;
+    lastFetchTime = Date.now();
+  } catch {}
+
   window.dispatchEvent(
     new CustomEvent("gtmsip-waitlist-updated", { detail: { count: nextSpot } }),
   );
-  return { spotNumber: nextSpot };
+  return { spotNumber: nextSpot, persistedRemotely: false };
 }
 
 /** React hook for synchronized count across all components */
@@ -169,45 +159,6 @@ export function useWaitlistCount() {
   }, []);
 
   return { count, total: MAX_WAITLIST_SPOTS, remaining: Math.max(0, MAX_WAITLIST_SPOTS - count) };
-}
-
-/** Export stored waitlist as downloadable CSV for Google Sheets / Excel */
-export function exportWaitlistCSV() {
-  try {
-    const raw = localStorage.getItem(STORAGE_ENTRIES_KEY);
-    const entries: WaitlistEntry[] = raw ? JSON.parse(raw) : [];
-    if (!entries.length) {
-      alert("No waitlist entries recorded yet.");
-      return;
-    }
-    const headers = [
-      "Spot Number",
-      "Full Name",
-      "Phone Number",
-      "Work Email",
-      "Organization",
-      "Joined Date",
-    ];
-    const rows = entries.map((e) => [
-      e.spotNumber,
-      `"${e.fullName.replace(/"/g, '""')}"`,
-      `"${e.phoneNumber.replace(/"/g, '""')}"`,
-      `"${e.email.replace(/"/g, '""')}"`,
-      `"${e.organization.replace(/"/g, '""')}"`,
-      e.joinedAt,
-    ]);
-    const csvContent = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.setAttribute("download", `gtmsip_waitlist_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  } catch (err) {
-    console.error("Export error:", err);
-  }
 }
 
 /** Global Modal State Dispatcher */

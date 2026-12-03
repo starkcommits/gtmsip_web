@@ -19,15 +19,22 @@ export default function BlogHub() {
 
   const filteredPosts =
     selectedCategory === "All"
-      ? BLOG_POSTS.slice(1)
+      ? BLOG_POSTS
       : BLOG_POSTS.filter((post) => post.category === selectedCategory);
+
+  const gridColsClass =
+    filteredPosts.length === 1
+      ? "max-w-xl"
+      : filteredPosts.length === 2 || filteredPosts.length === 4
+        ? "sm:grid-cols-2"
+        : "sm:grid-cols-2 lg:grid-cols-3";
 
   const breadcrumbs = [{ name: "Blog", path: "/blog" }];
 
   usePageMeta({
-    title: "Blog — AI Sales, WhatsApp Marketing & Lead Automation | GTMSip",
+    title: "GTMSip Blog: AI Sales & WhatsApp Marketing Playbooks",
     description:
-      "Actionable playbooks, strategic guides, and technical walkthroughs for WhatsApp marketing automation, Firecrawl lead scraping, Claude MCP sales workflows, and social commerce.",
+      "Actionable guides and walkthroughs for WhatsApp marketing automation, Firecrawl lead scraping, Claude MCP sales workflows, and Instagram comment-to-DM.",
     canonicalUrl: "/blog",
     jsonLd: [
       buildBreadcrumbsSchema(breadcrumbs),
@@ -80,10 +87,11 @@ export default function BlogHub() {
               <button
                 key={cat}
                 type="button"
+                aria-pressed={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition ${
                   selectedCategory === cat
-                    ? "bg-brand-600 text-white shadow-sm dark:bg-brand-500"
+                    ? "bg-brand-600 text-white dark:bg-brand-500"
                     : "bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-white/5 dark:text-stone-300 dark:hover:bg-white/10"
                 }`}
               >
@@ -117,49 +125,29 @@ export default function BlogHub() {
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      {featured.author.avatar ? (
-                        <img
-                          src={featured.author.avatar}
-                          alt={`${featured.author.name}, ${featured.author.role}`}
-                          className="h-10 w-10 rounded-full object-cover"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div
-                          className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-stone-300 bg-stone-200 text-stone-500 shadow-inner dark:border-white/10 dark:bg-white/10 dark:text-stone-400"
-                          aria-label={`${featured.author.name} avatar placeholder`}
-                        >
-                          <div className="absolute inset-0 -translate-x-full animate-[shimmerSlide_2s_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent dark:via-white/10" />
-                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                          </svg>
-                        </div>
-                      )}
-                      <div>
-                        <p className="text-xs font-bold text-stone-900 dark:text-white">
-                          {featured.author.name}
-                        </p>
-                        <p className="text-[11px] text-stone-500 dark:text-stone-400">
-                          {featured.author.role}
-                        </p>
-                      </div>
+                  <div className="mt-6 flex items-center justify-between border-t border-stone-200/70 pt-4 dark:border-white/10">
+                    <div>
+                      <p className="text-xs font-bold text-stone-900 dark:text-white">
+                        {featured.author.name}
+                      </p>
+                      <p className="text-[11px] text-stone-500 dark:text-stone-400">
+                        {featured.author.role} · {new Date(featured.datePublished).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                      </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand-600 transition group-hover:gap-2.5 dark:text-brand-400">
-                      Read guide <ArrowRightIcon size={16} />
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 dark:text-brand-400">
+                      Read guide <ArrowRightIcon size={15} />
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-center rounded-2xl bg-gradient-to-br from-brand-50 to-stone-100 p-6 dark:from-brand-950/40 dark:to-stone-900/40 lg:col-span-4">
-                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-400">
+                <div className="flex flex-col justify-center rounded-2xl border border-stone-200 bg-stone-50 p-6 dark:border-white/10 dark:bg-white/[0.03] lg:col-span-4">
+                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300">
                     Key Takeaways
                   </p>
                   <ul className="mt-4 space-y-2.5 text-xs text-stone-700 dark:text-stone-300">
                     {featured.takeaways.map((point, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="text-brand-500 font-bold">•</span>
+                        <span className="text-brand-600 dark:text-brand-400 font-bold">•</span>
                         <span>{point}</span>
                       </li>
                     ))}
@@ -170,9 +158,9 @@ export default function BlogHub() {
           )}
 
           {/* Grid of Articles */}
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={`mt-10 grid gap-6 ${gridColsClass}`}>
             {filteredPosts.map((post) => (
-              <article key={post.slug}>
+              <article key={post.slug} className="min-w-0">
                 <Link
                   to={`/blog/${post.slug}`}
                   className="card card-hover group flex h-full flex-col justify-between p-6"
@@ -194,31 +182,16 @@ export default function BlogHub() {
                   </div>
 
                   <div className="mt-6 border-t border-stone-100 pt-4 dark:border-white/5">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
-                        {post.author.avatar ? (
-                          <img
-                            src={post.author.avatar}
-                            alt={`${post.author.name}, ${post.author.role}`}
-                            className="h-8 w-8 rounded-full object-cover"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div
-                            className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-stone-300 bg-stone-200 text-stone-500 dark:border-white/10 dark:bg-white/10 dark:text-stone-400"
-                            aria-label={`${post.author.name} avatar placeholder`}
-                          >
-                            <div className="absolute inset-0 -translate-x-full animate-[shimmerSlide_2s_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent dark:via-white/10" />
-                            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-                            </svg>
-                          </div>
-                        )}
-                        <span className="text-xs font-bold text-stone-800 dark:text-stone-200">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <span className="block text-xs font-bold text-stone-800 dark:text-stone-200">
                           {post.author.name}
                         </span>
+                        <span className="block text-[11px] text-stone-500 dark:text-stone-400">
+                          {new Date(post.datePublished).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                        </span>
                       </div>
-                      <span className="text-xs font-bold text-brand-600 dark:text-brand-400 transition group-hover:translate-x-1">
+                      <span className="text-xs font-bold text-brand-600 dark:text-brand-400">
                         Read →
                       </span>
                     </div>

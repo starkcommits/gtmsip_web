@@ -1,7 +1,6 @@
 export interface BlogAuthor {
   name: string;
   role: string;
-  avatar: string;
 }
 
 export interface BlogSection {
@@ -35,7 +34,6 @@ export interface BlogPost {
 export const FOUNDER_AUTHOR: BlogAuthor = {
   name: "Tinkal Kumar",
   role: "Founder, GTMSip",
-  avatar: "", // No image — skeleton placeholder only
 };
 
 export const BLOG_AUTHORS = {
@@ -43,27 +41,22 @@ export const BLOG_AUTHORS = {
   aarav: {
     name: "Aarav Sharma",
     role: "Lead Systems Architect, GTMSip",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
   },
   siddharth: {
     name: "Siddharth Rao",
     role: "Head of Product & Growth, GTMSip",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
   },
   pooja: {
     name: "Pooja Mehta",
     role: "Social Commerce Lead, GTMSip",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
   },
   neha: {
     name: "Neha Iyer",
     role: "Head of Customer Operations, GTMSip",
-    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
   },
   kabir: {
     name: "Kabir Malhotra",
     role: "Integrations & Automations Lead, GTMSip",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
   },
 };
 
@@ -92,7 +85,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The Danger of Unofficial WhatsApp 'Automation' Tools",
         paragraphs: [
-          "With an open rate exceeding 95% and average response times under 90 seconds, WhatsApp has become the primary sales channel across India, Southeast Asia, Latin America, and Europe. Naturally, many growth teams rush to automate outbound messaging using cheap web scrapers or unauthorized desktop extensions.",
+          "With direct push notifications and familiar two-way chat, WhatsApp has become a primary sales channel across India, Southeast Asia, Latin America, and Europe. Naturally, many growth teams rush to automate outbound messaging using cheap web scrapers or unauthorized desktop extensions.",
           "Meta proactively detects automated emulators, unofficial web wrappers, and irregular click sequences. Using unofficial tools almost inevitably triggers a permanent phone number ban, forfeiting all historical conversation history, brand credibility, and customer contacts in seconds.",
         ],
         callout: {
@@ -159,7 +152,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "The four layers of modern AI sales infrastructure.",
       "How Claude Model Context Protocol (MCP) gives AI assistants real-time CRM capabilities.",
       "Where automated workflows beat manual reps, and where human intervention is mandatory.",
-      "Designing automated scrape-to-deal pipelines that convert at 3x benchmark rates.",
+      "Designing automated scrape-to-deal pipelines without manual CRM handoffs.",
     ],
     sections: [
       {
@@ -198,7 +191,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Layer 4: Human-in-the-Loop Message Approval",
         paragraphs: [
           "The greatest mistake organizations make with generative AI is allowing completely unsupervised messaging to customers on private channels like WhatsApp or Instagram. Hallucinated pricing or awkward bot replies destroy buyer trust instantly.",
-          "The winning balance is Human-in-the-Loop (HITL). In GTMSip, AI generates highly contextual, personalized response drafts based on previous chat context and CRM fields. Your sales representative reviews the draft in the [shared team inbox](/features/whatsapp-crm-inbox), tweaks the tone if needed, and clicks send in under 5 seconds.",
+          "The winning balance is Human-in-the-Loop (HITL). In GTMSip, AI generates contextual, personalized response drafts based on previous chat context and CRM fields. Your sales representative reviews the draft in the [shared team inbox](/features/whatsapp-crm-inbox), tweaks the tone if needed, and clicks send with one action.",
         ],
       },
     ],
@@ -234,7 +227,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The Frustration with Traditional Prospecting",
         paragraphs: [
-          "Most sales development reps (SDRs) lose between 12 and 15 hours each week performing manual data entry: finding companies on search engines, clicking into contact pages, copying emails into spreadsheets, and looking up phone numbers.",
+          "Sales development reps (SDRs) routinely lose hours each week performing manual data entry: finding companies on search engines, clicking into contact pages, copying emails into spreadsheets, and looking up phone numbers.",
           "Traditional web scrapers often fail on modern JavaScript-rendered websites, get trapped by CAPTCHAs, or produce unformatted, messy CSV files that require hours of cleaning before outreach can begin.",
         ],
       },
@@ -293,14 +286,14 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "The Death of 'Check the Link in Bio'",
         paragraphs: [
           "For years, social media marketing forced users through high-friction navigation: watch a video, navigate to the profile page, tap a link tree, scroll through multiple external links, and wait for a slow mobile browser to load.",
-          "Every step in that sequence cuts conversion rates by 50% or more. Today's consumers expect instant gratification. When someone comments on an engaging Reel, delivering the requested resource directly to their Instagram Direct Messages captures their intent at the absolute peak of excitement.",
+          "Every extra step in that sequence drops high-intent visitors before they ever reach your offer. Modern buyers expect immediate answers. When someone comments on an engaging Reel, delivering the requested resource directly to their Instagram Direct Messages captures their intent right away.",
         ],
       },
       {
         heading: "How Comment-to-DM Works Under the Hood",
         paragraphs: [
           "The workflow is triggered by an automated listener connected to Meta's official Instagram Graph API. You publish a post or Reel with a clear call-to-action: 'Comment BLUEPRINT below and I'll send you our 2025 playbook'.",
-          "When a follower comments with that exact keyword, GTMSip executes two synchronized actions in under 3 seconds: first, it posts an algorithmic public reply under the comment ('Sent you a DM! Check your requests 🚀'), and second, it delivers a personalized private DM containing the asset link using [Instagram comment-to-DM automation software](/features/instagram-comment-to-dm).",
+          "When a follower comments with that exact keyword, GTMSip executes two synchronized actions via webhook: first, it posts an automated public reply under the comment ('Sent you a DM! Check your requests'), and second, it delivers a personalized private DM containing the asset link using [Instagram comment-to-DM automation software](/features/instagram-comment-to-dm).",
         ],
         callout: {
           type: "tip",
@@ -343,19 +336,19 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "6 min read",
     author: BLOG_AUTHORS.neha,
     excerpt:
-      "Email marketing averages a 21% open rate, while WhatsApp consistently delivers 98%. But does that mean email is dead? Here is how leading brands orchestrate both channels for maximum revenue.",
+      "Promotional emails frequently land in cluttered inbox tabs, while WhatsApp arrives in a high-attention personal chat thread. Here is how leading brands orchestrate both channels cleanly.",
     takeaways: [
-      "Side-by-side performance metrics: Open rates, CTRs, and conversion speed.",
+      "Channel differences: attention, response lag, and message formatting.",
       "Cost economics: Flat subscription vs Meta conversation-based pricing.",
       "Customer communication preferences by industry and transaction value.",
       "The hybrid omnichannel strategy: When to send an email vs when to ping WhatsApp.",
     ],
     sections: [
       {
-        heading: "The Numbers: WhatsApp vs Email at a Glance",
+        heading: "Channel Attention: WhatsApp vs Email at a Glance",
         paragraphs: [
-          "Marketing leaders face an evolving inbox dynamic. Email inboxes are heavily cluttered by promotional tabs, automated spam filters, and privacy shields that obscure real open tracking. In contrast, WhatsApp remains an intimate, personal communication space with virtually zero noise from traditional spam.",
-          "Industry averages show that while standard marketing emails struggle to achieve 20-22% open rates and 2-3% click-through rates, WhatsApp business broadcasts routinely achieve 98% open rates with 45-60% click-through rates. More importantly, 80% of WhatsApp messages are read within the first 5 minutes of delivery.",
+          "Marketing leaders face an evolving inbox dynamic. Email inboxes are heavily cluttered by promotional tabs, automated spam filters, and privacy shields that obscure open tracking. In contrast, WhatsApp remains a direct, real-time messaging surface where conversations feel immediate.",
+          "While marketing emails often sit unread until someone clears their inbox, WhatsApp messages surface as high-priority mobile notifications with two-way interactive buttons — making them well suited to time-sensitive follow-ups and active deal support.",
         ],
       },
       {
@@ -369,7 +362,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Cost Structure & Economics",
         paragraphs: [
           "Email marketing generally charges a fixed monthly fee based on contact list size, allowing unlimited sends. WhatsApp operates on a conversation-based model managed by Meta, where businesses pay per 24-hour conversation window based on the message category (Marketing, Utility, Service).",
-          "While WhatsApp costs more per sent message than email, the conversion rate is often 5x to 10x higher. For high-ticket consulting, D2C launches, education programs, and qualified B2B pipeline, the Return on Ad Spend (ROAS) on WhatsApp dramatically outpaces email blasts. Discover our [WhatsApp marketing software platform](/solutions/whatsapp-marketing) to forecast ROI.",
+          "While WhatsApp can cost more per conversation window than bulk email, its direct interactive nature often yields stronger engagement on active opportunities. For high-ticket consulting, D2C launches, education programs, and qualified B2B pipeline, pairing WhatsApp closing with email nurture lets each channel do what it fits best. Explore our [WhatsApp marketing software platform](/solutions/whatsapp-marketing) for the full workflow.",
         ],
       },
       {
@@ -400,9 +393,9 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "7 min read",
     author: BLOG_AUTHORS.kabir,
     excerpt:
-      "Over 60% of closed deals require at least 5 follow-up attempts, yet 44% of sales reps stop after just one. Learn how to construct thoughtful, automated drip cadences that feel genuine and convert.",
+      "Most B2B and high-ticket sales require several helpful touchpoints, yet busy reps often stop after a single message. Learn how to construct thoughtful, automated drip cadences that feel genuine.",
     takeaways: [
-      "The 5-touch follow-up cadence that triples warm lead conversion.",
+      "A practical 5-touch follow-up cadence that respects buyer timing.",
       "How to branch drip flows based on user replies, link clicks, or silence.",
       "Maintaining conversational context across a shared multi-agent inbox.",
       "Why over-automation damages brand trust and how to inject human empathy.",
@@ -411,7 +404,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The Follow-Up Paradox in Modern Sales",
         paragraphs: [
-          "Sales research consistently demonstrates that buyer interest decays rapidly: following up with an inbound lead within 5 minutes results in a 21x higher chance of qualifying the lead compared to waiting 30 minutes.",
+          "Buyer interest decays quickly when inbound questions sit unanswered: replying promptly while a prospect is actively evaluating your product keeps momentum alive, whereas slow follow-up lets competitors step in.",
           "Yet sales teams constantly struggle with consistency. Reps forget to check in, manual reminders get lost in calendar clutter, and generic follow-ups ('Just bubbling this to the top of your inbox!') annoy prospective buyers rather than advancing the deal.",
         ],
       },

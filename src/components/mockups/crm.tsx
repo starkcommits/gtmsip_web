@@ -13,7 +13,7 @@ export function InboxMockup({ className = "" }: { className?: string }) {
       active: true,
       unread: true,
       tone: "brand" as const,
-      initials: "AS",
+      initials: "TK",
     },
     {
       name: "Bloom Studio",
@@ -38,7 +38,7 @@ export function InboxMockup({ className = "" }: { className?: string }) {
       preview: "Is the workshop recording available?",
       time: "3h",
       tone: "sky" as const,
-      initials: "RV",
+      initials: "BA",
     },
     {
       name: "Kabir Malhotra",
@@ -89,10 +89,13 @@ export function InboxMockup({ className = "" }: { className?: string }) {
                   </span>
                 </span>
                 {c.unread && (
-                  <span
-                    aria-label="Unread"
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500"
-                  />
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500"
+                    />
+                    <span className="sr-only">Unread</span>
+                  </>
                 )}
               </li>
             ))}
@@ -102,21 +105,21 @@ export function InboxMockup({ className = "" }: { className?: string }) {
         {/* Thread */}
         <section
           aria-label="Demo conversation thread"
-          className="border-b border-stone-200 sm:border-b-0 sm:border-r dark:border-white/10"
+          className="min-w-0 border-b border-stone-200 sm:border-b-0 sm:border-r dark:border-white/10"
         >
-          <header className="flex items-center justify-between gap-2 border-b border-stone-200 px-4 py-2.5 dark:border-white/10">
-            <span className="flex items-center gap-2">
-              <Avatar initials="AS" size="sm" />
-              <span>
-                <span className="block text-[12px] font-extrabold text-stone-800 dark:text-white">
+          <header className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 px-4 py-2.5 dark:border-white/10">
+            <span className="flex min-w-0 items-center gap-2">
+              <Avatar initials="TK" size="sm" />
+              <span className="min-w-0">
+                <span className="block truncate text-[12px] font-extrabold text-stone-800 dark:text-white">
                   Tinkal Kumar
                 </span>
-                <span className="block text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="block whitespace-nowrap text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                   24h window · 19h left
                 </span>
               </span>
             </span>
-            <span className="flex gap-1.5">
+            <span className="flex shrink-0 gap-1.5">
               <Pill>Assign</Pill>
               <Pill tone="green">Resolve</Pill>
             </span>
@@ -127,7 +130,7 @@ export function InboxMockup({ className = "" }: { className?: string }) {
               Hi! Can I get the invoice for Order #4821?
             </p>
             <div className="ml-auto max-w-[85%] rounded-xl rounded-br-sm bg-brand-600 px-3 py-2 text-white">
-              Absolutely — sending it right now, Aarav.
+              Absolutely — sending it right now, Tinkal.
               <span className="mt-1 block text-[9.5px] font-semibold text-emerald-100/90">
                 Priya K. · delivered
               </span>
@@ -145,17 +148,17 @@ export function InboxMockup({ className = "" }: { className?: string }) {
                 </span>
               </span>
               <span className="mt-1 block text-[10.5px] text-stone-500 dark:text-stone-400">
-                ₹2,400 · Invoice INV-0912 · synced to deal “Aarav — Renewal”
+                ₹2,400 · Invoice INV-0912 · synced to deal “Tinkal — Renewal”
               </span>
             </div>
 
             <p className="max-w-[85%] rounded-xl rounded-bl-sm bg-stone-100 px-3 py-2 text-stone-700 dark:bg-white/10 dark:text-stone-200">
-              Perfect, received it 🙏
+              Perfect, received it.
             </p>
           </div>
 
           <div className="flex items-center gap-2 border-t border-stone-200 px-4 py-2.5 dark:border-white/10">
-            <span className="flex-1 rounded-full bg-stone-100 px-3 py-1.5 text-[11px] text-stone-500 dark:text-stone-400 dark:bg-white/5 dark:text-stone-500">
+            <span className="flex-1 rounded-full bg-stone-100 px-3 py-1.5 text-[11px] text-stone-500 dark:bg-white/5 dark:text-stone-400">
               Reply within the 24-hour window…
             </span>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">
@@ -274,7 +277,7 @@ export function PipelineMockup({ className = "" }: { className?: string }) {
           value: "₹42,000",
           source: "Renewal",
           tone: "brand" as const,
-          initials: "AS",
+          initials: "TK",
           paid: false,
         },
       ],
@@ -305,7 +308,7 @@ export function PipelineMockup({ className = "" }: { className?: string }) {
           >
             <p className="flex items-center justify-between px-1 pb-2 text-[10.5px] font-extrabold uppercase tracking-wide text-stone-500 dark:text-stone-400">
               {col.stage}
-              <span className="rounded-full bg-white px-1.5 py-px text-[9.5px] text-stone-500 dark:text-stone-400 dark:bg-white/10 dark:text-stone-400">
+              <span className="rounded-full bg-white px-1.5 py-px text-[9.5px] text-stone-500 dark:bg-white/10 dark:text-stone-400">
                 {col.count}
               </span>
             </p>
@@ -336,9 +339,8 @@ export function PipelineMockup({ className = "" }: { className?: string }) {
           </div>
         ))}
       </div>
-      <p className="mt-3 flex items-center gap-2 text-[10.5px] font-semibold text-stone-500 dark:text-stone-400">
-        <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-        Deal “Aarav — Renewal” · Razorpay link sent · status: viewed
+      <p className="mt-3 text-[10.5px] font-semibold text-stone-500 dark:text-stone-400">
+        Sample deal “Tinkal Kumar — Renewal” · Razorpay link status: viewed
       </p>
     </MockFrame>
   );
@@ -398,15 +400,17 @@ export function AnalyticsMockup({ className = "" }: { className?: string }) {
 
       <div className="mt-3 rounded-xl border border-stone-200 p-3 dark:border-white/10">
         <p className="text-[10.5px] font-extrabold uppercase tracking-wide text-stone-500 dark:text-stone-400">
-          Conversations handled · demo week
+          Sample metric trend · illustrative week
         </p>
         <div className="mt-3 flex h-24 items-end gap-2" role="img" aria-label="Bar chart of demo conversation volume Monday through Sunday">
           {bars.map((value, index) => (
-            <div key={days[index]} className="flex flex-1 flex-col items-center gap-1.5">
-              <div
-                className="w-full rounded-t-md bg-gradient-to-t from-brand-600 to-brand-400 transition-all duration-500"
-                style={{ height: `${value}%` }}
-              />
+            <div key={days[index]} className="flex h-full flex-1 flex-col items-center gap-1.5">
+              <div className="flex w-full flex-1 items-end">
+                <div
+                  className="w-full rounded-t-md bg-gradient-to-t from-brand-600 to-brand-400"
+                  style={{ height: `${value}%` }}
+                />
+              </div>
               <span className="text-[9px] font-bold text-stone-500 dark:text-stone-400">
                 {days[index]}
               </span>
@@ -418,7 +422,7 @@ export function AnalyticsMockup({ className = "" }: { className?: string }) {
       <div className="mt-3 overflow-x-auto rounded-xl border border-stone-200 dark:border-white/10">
         <table className="w-full min-w-[340px] text-left text-[10.5px]">
           <caption className="sr-only">Demo Meta ads attribution table</caption>
-          <thead className="bg-stone-50 text-stone-500 dark:text-stone-400 dark:bg-white/[0.04] dark:text-stone-500">
+          <thead className="bg-stone-50 text-stone-500 dark:bg-white/[0.04] dark:text-stone-400">
             <tr>
               <th scope="col" className="px-3 py-2 font-extrabold uppercase tracking-wide">
                 Campaign

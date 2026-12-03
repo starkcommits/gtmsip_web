@@ -1,26 +1,19 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { getSolution, SOLUTIONS } from "../data/solutions";
+import { getSolution } from "../data/solutions";
 import { usePageMeta, buildBreadcrumbsSchema, buildFaqSchema } from "../lib/seo";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { PageHeader, CtaBand } from "../components/ui";
 import { Mockup } from "../components/mockups";
 import { Accordion } from "../components/Accordion";
 import { openWaitlistModal } from "../lib/waitlist";
-import {
-  ArrowRightIcon,
-  CheckIcon,
-  ZapIcon,
-  ShieldIcon,
-  UsersIcon,
-  ChartIcon,
-} from "../components/icons";
+import { ArrowRightIcon } from "../components/icons";
 
 export default function SolutionDetail() {
   const { slug = "" } = useParams();
   const solution = getSolution(slug);
 
   const breadcrumbs = [
-    { name: "Solutions", path: "/features" },
+    { name: "Features", path: "/features" },
     { name: solution?.eyebrow ?? "Solution", path: `/solutions/${slug}` },
   ];
 
@@ -81,23 +74,23 @@ export default function SolutionDetail() {
 
       {/* Overview & Mockup */}
       <section className="section border-b border-stone-200 dark:border-white/10" aria-label="Solution Overview">
-        <div className="container-x grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
-          <div>
+        <div className="container-x grid items-start gap-10 lg:grid-cols-[0.9fr_1.3fr]">
+          <div className="min-w-0">
             <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
-              Target Solution
+              Platform Fit
             </span>
             <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              {solution.title}
+              How it connects to your revenue pipeline
             </h2>
-            <div className="prose-legal mt-4 text-[15px] space-y-4">
+            <div className="prose-legal mt-4 space-y-4 text-[15px]">
               {solution.overview.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">
-              <span className="text-xs font-semibold text-stone-500 dark:text-stone-400 py-1">
-                Optimized for:
+              <span className="py-1 text-xs font-semibold text-stone-500 dark:text-stone-400">
+                Key workflows:
               </span>
               {solution.secondaryKeywords.map((kw) => (
                 <span
@@ -110,7 +103,7 @@ export default function SolutionDetail() {
             </div>
           </div>
 
-          <div className="lg:sticky lg:top-24">
+          <div className="min-w-0 lg:sticky lg:top-24">
             <Mockup name={solution.preview} />
           </div>
         </div>
@@ -124,30 +117,32 @@ export default function SolutionDetail() {
               Core Capabilities
             </span>
             <h2 id="solution-capabilities" className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              Engineered for measurable business growth
+              How this solution solves the workflow bottleneck
             </h2>
             <p className="mt-3 text-sm text-stone-600 dark:text-stone-400">
-              Each module eliminates manual friction, keeps your accounts compliant with official platform policies, and accelerates customer conversion.
+              Each capability removes manual handoffs and follows official API rules across your sales and messaging channels.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {solution.capabilities.map((cap) => (
-              <div key={cap.title} className="card flex flex-col justify-between p-6">
+          <div
+            className={`mt-10 grid gap-x-8 gap-y-8 border-t border-stone-200 pt-8 dark:border-white/10 sm:grid-cols-2 ${
+              solution.capabilities.length === 4 ? "" : "lg:grid-cols-3"
+            }`}
+          >
+            {solution.capabilities.map((cap, idx) => (
+              <div key={cap.title} className="flex min-w-0 flex-col justify-between">
                 <div>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-600 dark:bg-brand-400/15 dark:text-brand-400">
-                    <CheckIcon size={18} />
+                  <span className="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-4 text-base font-extrabold">{cap.title}</h3>
+                  <h3 className="mt-2 text-base font-extrabold">{cap.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
                     {cap.description}
                   </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-stone-100 dark:border-white/5">
-                  <p className="text-xs font-semibold text-brand-600 dark:text-brand-400">
-                    Key advantage: {cap.benefit}
-                  </p>
-                </div>
+                <p className="mt-3 border-l-2 border-brand-500/60 pl-3 text-xs font-semibold text-stone-700 dark:text-stone-300">
+                  {cap.benefit}
+                </p>
               </div>
             ))}
           </div>
@@ -159,28 +154,32 @@ export default function SolutionDetail() {
         <div className="container-x">
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
-              Real-World Workflows
+              Team Deployments
             </span>
             <h2 id="solution-usecases" className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              How teams deploy this solution
+              How teams deploy this workflow
             </h2>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div
+            className={`mt-8 grid gap-6 ${
+              solution.useCases.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+            }`}
+          >
             {solution.useCases.map((uc) => (
-              <article key={uc.title} className="card p-6">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500">
-                  {uc.target}
-                </span>
-                <h3 className="mt-2 text-lg font-extrabold">{uc.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                  {uc.workflow}
-                </p>
-                <div className="mt-4 rounded-xl bg-brand-50 p-3 dark:bg-brand-400/10">
-                  <p className="text-xs font-bold text-brand-800 dark:text-brand-300">
-                    Impact: {uc.result}
+              <article key={uc.title} className="card flex min-w-0 flex-col justify-between p-6">
+                <div>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    {uc.target}
+                  </span>
+                  <h3 className="mt-2 text-lg font-extrabold">{uc.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                    {uc.workflow}
                   </p>
                 </div>
+                <p className="mt-4 border-t border-stone-200 pt-3 text-xs font-semibold text-brand-700 dark:border-white/10 dark:text-brand-300">
+                  Workflow outcome: {uc.result}
+                </p>
               </article>
             ))}
           </div>
@@ -205,7 +204,7 @@ export default function SolutionDetail() {
         </div>
       </section>
 
-      <CtaBand />
+      <CtaBand className="pt-16 sm:pt-20 lg:pt-28" />
     </>
   );
 }
