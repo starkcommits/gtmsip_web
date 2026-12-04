@@ -202,6 +202,27 @@ export interface PageMetaOptions {
   }
 
   /**
+   * Normalizes canonical URLs so root keeps a single trailing slash (`https://gtmsip.com/`)
+   * and all subroutes use extensionless paths without trailing slashes.
+   */
+  function normalizeCanonical(pathOrUrl: string): string {
+    if (pathOrUrl.startsWith("http")) {
+      try {
+        const parsed = new URL(pathOrUrl);
+        const cleanPath =
+          parsed.pathname === "/" ? "/" : parsed.pathname.replace(/\/+$/, "");
+        return `${parsed.origin}${cleanPath}`;
+      } catch {
+        return pathOrUrl;
+      }
+    }
+    const withLeadingSlash = pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`;
+    const cleanPath =
+      withLeadingSlash === "/" ? "/" : withLeadingSlash.replace(/\/+$/, "");
+    return `${SITE_URL}${cleanPath}`;
+  }
+
+  /**
    * Sets document title, canonical link, meta description, robots directive,
    * Open Graph, Twitter cards, and JSON-LD structured data for the current route.
    */
@@ -215,12 +236,8 @@ export interface PageMetaOptions {
     jsonLd,
   }: PageMetaOptions) {
     const currentPath =
-      typeof window !== "undefined" ? window.location.pathname : "";
-    const absoluteCanonical = canonicalUrl
-      ? canonicalUrl.startsWith("http")
-        ? canonicalUrl
-        : `${SITE_URL}${canonicalUrl}`
-      : `${SITE_URL}${currentPath === "/" ? "" : currentPath}`;
+      typeof window !== "undefined" ? window.location.pathname : "/";
+    const absoluteCanonical = normalizeCanonical(canonicalUrl || currentPath || "/");
 
     const absoluteOgImage = ogImage.startsWith("http")
       ? ogImage

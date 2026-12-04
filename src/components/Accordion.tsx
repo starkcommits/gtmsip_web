@@ -25,7 +25,7 @@ export function Accordion({
   );
 
   return (
-    <div className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-[#151228]">
+    <div className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:divide-[#eef0f5]/[0.08] dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c]">
       {items.map((item, index) => {
         const itemId = item.id ?? `${baseId}-${index}`;
         const open = openId === itemId;
@@ -34,7 +34,7 @@ export function Accordion({
         return (
           <div
             key={itemId}
-            className={`acc-item ${open ? "acc-item-open bg-brand-50/40 dark:bg-brand-400/[0.06]" : ""}`}
+            className={`acc-item ${open ? "acc-item-open" : ""}`}
           >
             <h3>
               <button
@@ -43,14 +43,14 @@ export function Accordion({
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => setOpenId(open ? null : itemId)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-stone-50 sm:px-6 sm:py-5 dark:hover:bg-white/[0.04]"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-150 hover:bg-stone-50 sm:px-6 sm:py-5 dark:hover:bg-white/[0.03]"
               >
-                <span className="text-sm font-bold text-stone-900 sm:text-base dark:text-white">
+                <span className="text-sm font-medium text-stone-900 sm:text-base dark:text-[#eef0f5]">
                   {item.question}
                 </span>
                 <ChevronDownIcon
-                  size={18}
-                  className={`shrink-0 text-brand-600 transition-transform duration-300 dark:text-brand-400 ${
+                  size={16}
+                  className={`shrink-0 text-stone-500 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] dark:text-[#a3a9b8] ${
                     open ? "rotate-180" : ""
                   }`}
                 />
@@ -63,7 +63,7 @@ export function Accordion({
               className={`acc-body ${open ? "acc-body-open" : ""}`}
             >
               <div>
-                <div className="px-5 pb-5 pt-1 text-sm leading-relaxed text-stone-600 sm:px-6 dark:text-stone-400">
+                <div className="px-5 pb-5 pt-1 text-sm leading-relaxed text-stone-600 sm:px-6 dark:text-[#a3a9b8]">
                   {item.answer}
                 </div>
               </div>

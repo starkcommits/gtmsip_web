@@ -1,5 +1,6 @@
 import { Avatar, MockFrame, Pill } from "./common";
 import { InfoDisclosure } from "../ui";
+import { CheckIcon } from "../icons";
 
 /* ------------------------------------------------------------------ */
 /* Teams, roles & multi-brand workspaces                               */
@@ -15,14 +16,14 @@ export function TeamMockup({ className = "" }: { className?: string }) {
   return (
     <MockFrame title="app.gtmsip.com/team" className={className}>
       <div className="grid gap-3 lg:grid-cols-[1fr_210px]">
-        <div className="min-w-0 rounded-xl border border-stone-200 dark:border-white/10">
-          <p className="flex items-center justify-between border-b border-stone-200 px-3 py-2.5 dark:border-white/10">
-            <span className="text-[10.5px] font-extrabold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+        <div className="min-w-0 rounded-xl border border-stone-200 dark:border-[#eef0f5]/[0.08]">
+          <div className="flex items-center justify-between border-b border-stone-200 px-3 py-2.5 dark:border-[#eef0f5]/[0.08]">
+            <span className="text-xs font-medium text-stone-600 dark:text-[#a3a9b8]">
               Members · Bloom Studio workspace
             </span>
             <Pill tone="green">+ Invite</Pill>
-          </p>
-          <ul className="divide-y divide-stone-100 dark:divide-white/5">
+          </div>
+          <ul className="divide-y divide-stone-100 dark:divide-[#eef0f5]/[0.06]">
             {members.map((m) => (
               <li
                 key={m.email}
@@ -30,23 +31,23 @@ export function TeamMockup({ className = "" }: { className?: string }) {
               >
                 <Avatar initials={m.initials} tone={m.tone} size="sm" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[11.5px] font-extrabold text-stone-800 dark:text-white">
+                  <span className="block truncate text-xs font-medium text-stone-900 dark:text-[#eef0f5]">
                     {m.name}
                   </span>
-                  <span className="block truncate text-[9.5px] font-semibold text-stone-500 dark:text-stone-400">
+                  <span className="block truncate text-[11px] text-stone-500 dark:text-[#7a8296]">
                     {m.email}
                   </span>
                 </span>
                 <Pill tone={m.role === "Owner" ? "green" : m.role === "Admin" ? "blue" : "neutral"}>
                   {m.role}
                 </Pill>
-                <span
-                  className={`w-14 text-right text-[9.5px] font-bold ${
-                    m.status === "Active"
-                      ? "text-brand-600 dark:text-brand-400"
-                      : "text-amber-600 dark:text-amber-400"
-                  }`}
-                >
+                <span className="inline-flex w-14 items-center justify-end gap-1.5 text-[11px] font-medium tabular-nums text-stone-600 dark:text-[#a3a9b8]">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      m.status === "Active" ? "bg-emerald-500" : "bg-amber-400"
+                    }`}
+                    aria-hidden="true"
+                  />
                   {m.status}
                 </span>
               </li>
@@ -55,11 +56,11 @@ export function TeamMockup({ className = "" }: { className?: string }) {
         </div>
 
         <div className="min-w-0 space-y-2.5">
-          <div className="rounded-xl border border-stone-200 p-2.5 dark:border-white/10">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          <div className="rounded-xl border border-stone-200 p-3 dark:border-[#eef0f5]/[0.08]">
+            <p className="text-xs font-medium text-stone-500 dark:text-[#7a8296]">
               Workspaces
             </p>
-            <ul className="mt-1.5 space-y-1">
+            <ul className="mt-2 space-y-1">
               {[
                 { name: "Bloom Studio", active: true },
                 { name: "Northwind Agency", active: false },
@@ -67,39 +68,39 @@ export function TeamMockup({ className = "" }: { className?: string }) {
               ].map((w) => (
                 <li
                   key={w.name}
-                  className={`flex items-center justify-between rounded-lg px-2 py-1.5 text-[10.5px] font-bold ${
+                  className={`flex items-center justify-between rounded-[8px] px-2.5 py-1.5 text-xs font-medium ${
                     w.active
-                      ? "bg-brand-50 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300"
-                      : "text-stone-500 dark:text-stone-400"
+                      ? "bg-stone-100 text-stone-900 dark:bg-[#1a1e28] dark:text-[#eef0f5]"
+                      : "text-stone-500 dark:text-[#7a8296]"
                   }`}
                 >
                   {w.name}
-                  {w.active && <span className="text-[9px]">current</span>}
+                  {w.active && <span className="font-mono text-[10px] text-stone-500 dark:text-[#a3a9b8]">active</span>}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-xl border border-stone-200 p-2.5 dark:border-white/10">
-            <p className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          <div className="rounded-xl border border-stone-200 p-3 dark:border-[#eef0f5]/[0.08]">
+            <p className="text-xs font-medium text-stone-500 dark:text-[#7a8296]">
               Assignment
             </p>
-            <p className="mt-1.5 flex items-center gap-2 text-[10.5px] font-bold text-stone-700 dark:text-stone-200">
+            <p className="mt-2 flex items-center gap-2 text-xs font-medium text-stone-800 dark:text-[#eef0f5]">
               <Avatar initials="RV" tone="sky" size="sm" />
               Rahul Verma → Sara K.
             </p>
-            <p className="mt-1.5 text-[9.5px] font-semibold text-stone-500 dark:text-stone-400">
-              Rule: tag “support” · round-robin among Agents
+            <p className="mt-1.5 text-[11px] text-stone-500 dark:text-[#7a8296]">
+              Rule: tag “support” · round-robin
             </p>
           </div>
 
-          <div className="rounded-xl border border-dashed border-stone-300 p-2.5 dark:border-white/20">
-            <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold text-stone-500 dark:text-stone-300">
+          <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-3 dark:border-[#eef0f5]/[0.08] dark:bg-[#1a1e28]/60">
+            <p className="flex items-center justify-between gap-1.5 text-xs font-medium text-stone-800 dark:text-[#eef0f5]">
               Brand approvals
               <span className="badge-soon">Planned</span>
             </p>
-            <p className="mt-1 text-[9.5px] font-semibold text-stone-500 dark:text-stone-400">
-              Client approver signs off on replies & posts before they go out.
+            <p className="mt-1 text-[11px] leading-relaxed text-stone-500 dark:text-[#a3a9b8]">
+              Client approver signs off on replies &amp; posts before send.
             </p>
           </div>
         </div>
@@ -123,34 +124,34 @@ export function IntegrationsMockup({ className = "" }: { className?: string }) {
   return (
     <MockFrame title="app.gtmsip.com/developers" className={className}>
       <div className="grid gap-3 lg:grid-cols-2">
-        <div className="min-w-0 rounded-xl border border-stone-200 p-2.5 dark:border-white/10">
-          <p className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+        <div className="min-w-0 rounded-xl border border-stone-200 p-3 dark:border-[#eef0f5]/[0.08]">
+          <p className="flex flex-wrap items-center justify-between gap-1 text-xs font-medium text-stone-600 dark:text-[#a3a9b8]">
             <span>Webhook deliveries</span>
             <Pill>Illustrative log</Pill>
           </p>
-          <ul className="mt-2 space-y-1.5">
+          <ul className="mt-2.5 space-y-1.5">
             {events.map((event) => (
               <li
                 key={event.name + event.time}
-                className="flex items-center justify-between gap-2 rounded-lg bg-stone-50 px-2.5 py-1.5 dark:bg-white/[0.04]"
+                className="flex items-center justify-between gap-2 rounded-[8px] bg-stone-50 px-2.5 py-1.5 dark:bg-[#1a1e28]"
               >
                 <span className="flex items-center gap-2">
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      event.tone === "green" ? "bg-brand-500" : "bg-amber-400"
+                      event.tone === "green" ? "bg-emerald-500" : "bg-amber-400"
                     }`}
                   />
-                  <span className="text-[10.5px] font-bold text-stone-700 dark:text-stone-200">
+                  <span className="font-mono text-[11px] font-medium text-stone-800 dark:text-[#eef0f5]">
                     {event.name}
                   </span>
                 </span>
-                <span className="flex items-center gap-2 text-[9.5px] font-bold text-stone-500 dark:text-stone-400">
+                <span className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-stone-500 dark:text-[#7a8296]">
                   {event.time}
                   <span
                     className={
                       event.code === "200"
-                        ? "text-brand-600 dark:text-brand-400"
-                        : "text-amber-600 dark:text-amber-400"
+                        ? "text-emerald-600 dark:text-[#4cc38a]"
+                        : "text-amber-600 dark:text-amber-300"
                     }
                   >
                     {event.code}
@@ -162,7 +163,7 @@ export function IntegrationsMockup({ className = "" }: { className?: string }) {
         </div>
 
         <div className="min-w-0 space-y-2.5">
-          <pre className="overflow-x-auto rounded-xl bg-[#12102a] p-3 text-[10px] leading-relaxed text-cyan-200/90 dark:bg-black/50">
+          <pre className="overflow-x-auto rounded-xl border border-stone-800 bg-[#0b0d14] p-3 text-[11px] leading-relaxed text-[#eef0f5]/90 dark:border-[#eef0f5]/[0.08]">
             <code>{`POST /your-endpoint
 X-GTMSip-Signature: sha256=8f2a…
 
@@ -200,27 +201,27 @@ export function ScraperMockup({ className = "" }: { className?: string }) {
         {/* Module Header */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[12px] font-extrabold text-stone-900 dark:text-white">
+            <p className="text-[13px] font-medium text-stone-900 dark:text-[#eef0f5]">
               Business Finder
             </p>
-            <p className="text-[10px] font-medium text-stone-500 dark:text-stone-400">
+            <p className="text-xs text-stone-500 dark:text-[#a3a9b8]">
               Official Google Places API (New) directory search &amp; Firecrawl web scraper
             </p>
           </div>
-          <Pill tone="green">Saved Prospects · 28</Pill>
+          <Pill tone="green">Saved prospects · 28</Pill>
         </div>
 
         {/* Source tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-2.5 dark:border-white/10">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-brand-400/50 bg-brand-50 px-2.5 py-1 text-[10.5px] font-extrabold text-brand-700 dark:border-brand-400/40 dark:bg-brand-400/15 dark:text-brand-200">
+        <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-2.5 dark:border-[#eef0f5]/[0.08]">
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-[#111827] px-2.5 text-xs font-medium text-white dark:bg-[#eef0f5] dark:text-[#0b0d14]">
             Google Maps
-            <span className="rounded bg-brand-600/10 px-1.5 py-px text-[9px] font-bold text-brand-700 dark:bg-brand-400/20 dark:text-brand-200">
+            <span className="rounded bg-white/15 px-1.5 py-px font-mono text-[10px] dark:bg-[#0b0d14]/10">
               Directory
             </span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-[10.5px] font-semibold text-stone-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300">
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-stone-200 bg-stone-50 px-2.5 text-xs font-medium text-stone-600 dark:border-[#eef0f5]/[0.08] dark:bg-[#1a1e28] dark:text-[#a3a9b8]">
             Web Scraper
-            <span className="rounded bg-stone-200/70 px-1.5 py-px text-[9px] font-bold text-stone-600 dark:bg-white/10 dark:text-stone-300">
+            <span className="rounded bg-stone-200/70 px-1.5 py-px font-mono text-[10px] text-stone-600 dark:bg-white/10 dark:text-[#a3a9b8]">
               Firecrawl
             </span>
           </span>
@@ -230,11 +231,11 @@ export function ScraperMockup({ className = "" }: { className?: string }) {
         <InfoDisclosure
           compact
           label="Compliance notice"
-          summary='Directory contacts start as "unconfirmed" until opt-in.'
+          summary='Directory contacts start as "unconfirmed" until opt-in'
         >
-          <p className="text-[10px] leading-relaxed text-stone-600 dark:text-stone-300">
+          <p className="text-[11px] leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
             Business details found online in public directories do not constitute opt-in consent under Meta policies or telecommunication regulations. Found contacts enter with consent status{" "}
-            <code className="rounded bg-stone-100 px-1 font-mono text-[9.5px] text-stone-800 dark:bg-white/10 dark:text-stone-200">
+            <code className="rounded bg-stone-100 px-1 font-mono text-[10px] text-stone-800 dark:bg-[#1a1e28] dark:text-[#eef0f5]">
               &quot;unconfirmed&quot;
             </code>{" "}
             and outbound WhatsApp marketing stays blocked until opt-in is confirmed.
@@ -244,19 +245,19 @@ export function ScraperMockup({ className = "" }: { className?: string }) {
         {/* Query controls */}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
-            { label: "Business Niche", value: "Dentists, Gyms" },
-            { label: "Target City", value: "Austin, TX" },
+            { label: "Business niche", value: "Dentists, Gyms" },
+            { label: "Target city", value: "Austin, TX" },
             { label: "Radius", value: "15 km" },
-            { label: "Max Leads", value: "10" },
+            { label: "Max leads", value: "10" },
           ].map((field) => (
             <div
               key={field.label}
-              className="min-w-0 rounded-lg border border-stone-200 bg-stone-50/70 px-2.5 py-2 dark:border-white/10 dark:bg-white/[0.03]"
+              className="min-w-0 rounded-[10px] border border-stone-200 bg-stone-50 px-2.5 py-2 dark:border-[#eef0f5]/[0.08] dark:bg-[#1a1e28]"
             >
-              <p className="truncate text-[9px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+              <p className="truncate text-[11px] font-normal text-stone-500 dark:text-[#7a8296]">
                 {field.label}
               </p>
-              <p className="mt-0.5 truncate text-[11px] font-bold text-stone-800 dark:text-white">
+              <p className="mt-0.5 truncate text-xs font-medium tabular-nums text-stone-900 dark:text-[#eef0f5]">
                 {field.value}
               </p>
             </div>
@@ -269,19 +270,20 @@ export function ScraperMockup({ className = "" }: { className?: string }) {
             {niches.map((niche) => (
               <span
                 key={niche}
-                className="rounded-md border border-stone-200 bg-stone-50 px-2 py-0.5 text-[9.5px] font-semibold text-stone-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-stone-300"
+                className="rounded-md border border-stone-200 bg-stone-50 px-2 py-1 text-[11px] font-medium text-stone-600 dark:border-[#eef0f5]/[0.08] dark:bg-[#1a1e28] dark:text-[#a3a9b8]"
               >
                 {niche}
               </span>
             ))}
           </div>
-          <span className="inline-flex shrink-0 items-center rounded-lg bg-brand-600 px-3 py-1.5 text-[10.5px] font-extrabold text-white">
-            Find Businesses
+          <span className="inline-flex h-8 shrink-0 items-center rounded-[8px] bg-[#111827] px-3 text-xs font-medium text-white dark:bg-[#eef0f5] dark:text-[#0b0d14]">
+            Find businesses
           </span>
         </div>
 
-        <p className="border-t border-stone-200/80 pt-2 text-[10px] font-semibold text-stone-500 dark:border-white/10 dark:text-stone-400">
-          [✓] Enrich websites for business emails (via Firecrawl) · Syncs to Google Sheets &amp; CRM
+        <p className="flex items-center gap-2 border-t border-stone-200/80 pt-2.5 text-xs text-stone-600 dark:border-[#eef0f5]/[0.08] dark:text-[#a3a9b8]">
+          <CheckIcon size={14} className="shrink-0 text-stone-500 dark:text-[#7a8296]" />
+          <span>Enrich websites for business emails (via Firecrawl) · Syncs to Google Sheets &amp; CRM</span>
         </p>
       </div>
     </MockFrame>

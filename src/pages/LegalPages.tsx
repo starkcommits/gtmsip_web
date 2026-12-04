@@ -24,35 +24,37 @@ function LegalLayout({
   children: ReactNode;
 }) {
   const location = useLocation();
+  const cleanPath =
+    location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, "");
   const breadcrumbs = [
     { name: "Legal", path: "/legal/privacy" },
-    { name: title, path: location.pathname },
+    { name: title, path: cleanPath },
   ];
 
   usePageMeta({
     title: `${title} — GTMSip Compliance & Legal`,
     description,
-    canonicalUrl: location.pathname,
+    canonicalUrl: cleanPath,
     jsonLd: [buildBreadcrumbsSchema(breadcrumbs)],
   });
 
   return (
     <>
       <Breadcrumbs items={breadcrumbs} />
-      <PageHeader eyebrow="Legal & Compliance" title={title} description={description} />
+      <PageHeader eyebrow="Legal & compliance" title={title} description={description} />
 
       <article className="section prose-legal mx-auto max-w-3xl">
         <div className="container-x">
-          <p className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+          <p className="font-mono text-xs text-stone-500 dark:text-[#7a8296]">
             Last updated: {updated}
           </p>
           {children}
 
           <nav
             aria-label="Legal policies"
-            className="not-prose mt-12 border-t border-stone-200 pt-6 dark:border-white/10"
+            className="not-prose mt-12 border-t border-stone-200 pt-6 dark:border-[#eef0f5]/[0.08]"
           >
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
+            <p className="font-mono text-xs font-medium text-stone-500 dark:text-[#7a8296]">
               Related legal documentation
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -63,10 +65,10 @@ function LegalLayout({
                     key={doc.to}
                     to={doc.to}
                     aria-current={active ? "page" : undefined}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? "border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-400/50 dark:bg-brand-400/15 dark:text-brand-300"
-                        : "border-stone-200 text-stone-700 hover:border-brand-400 hover:text-brand-700 dark:border-white/10 dark:text-stone-300 dark:hover:border-brand-400/40 dark:hover:text-brand-300"
+                        ? "border-stone-900 bg-[#111827] text-white dark:border-[#eef0f5] dark:bg-[#eef0f5] dark:text-[#0b0d14]"
+                        : "border-stone-200 text-stone-700 hover:border-stone-300 hover:text-stone-900 dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c] dark:text-[#a3a9b8] dark:hover:border-[#eef0f5]/[0.16] dark:hover:text-[#eef0f5]"
                     }`}
                   >
                     {doc.label}

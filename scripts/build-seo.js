@@ -509,9 +509,11 @@ function run() {
       for (const route of ROUTES) {
         if (route.path === '/') continue;
 
-        const canonical = `${SITE_URL}${route.path}`;
-        const targetDir = path.join(distDir, route.path.replace(/^\//, ''));
-        fs.mkdirSync(targetDir, { recursive: true });
+        const cleanPath = route.path.replace(/\/+$/, '');
+        const canonical = `${SITE_URL}${cleanPath}`;
+        const relativePath = cleanPath.replace(/^\//, '');
+        const targetFile = path.join(distDir, `${relativePath}.html`);
+        fs.mkdirSync(path.dirname(targetFile), { recursive: true });
 
         let html = template;
         // Replace title
@@ -574,7 +576,7 @@ function run() {
   </div>`;
         html = html.replace(/<div id="root"><\/div>/i, pageFallback);
 
-        fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf-8');
+        fs.writeFileSync(targetFile, html, 'utf-8');
       }
       console.log(`✓ Prerendered static HTML with custom metadata and H1 for ${ROUTES.length - 1} subroutes in dist/`);
     }

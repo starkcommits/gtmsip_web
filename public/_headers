@@ -16,6 +16,16 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Keep XML feeds, sitemaps, and error fallback out of web search index
+/rss.xml
+  X-Robots-Tag: noindex, follow
+
+/sitemap.xml
+  X-Robots-Tag: noindex, follow
+
+/404.html
+  X-Robots-Tag: noindex, follow
+
 # Security headers & HSTS for all routes
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload

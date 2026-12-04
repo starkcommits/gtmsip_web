@@ -184,24 +184,24 @@ export const AsciiEditorialShowcase = forwardRef<
 
   const surfaceClass =
     theme === "dark"
-      ? "bg-[#0a0912] text-white"
+      ? "bg-[#07060F] text-[#eef0f5]"
       : theme === "light"
         ? "bg-stone-50 text-stone-900"
-        : "bg-stone-50 text-stone-900 dark:bg-[#0a0912] dark:text-white";
+        : "bg-stone-50 text-stone-900 dark:bg-[#07060F] dark:text-[#eef0f5]";
 
   const lineBorderClass =
     theme === "dark"
-      ? "border-white/10"
+      ? "border-[#eef0f5]/[0.08]"
       : theme === "light"
         ? "border-stone-200"
-        : "border-stone-200 dark:border-white/10";
+        : "border-stone-200 dark:border-[#eef0f5]/[0.08]";
 
   const mutedTextClass =
     theme === "dark"
-      ? "!text-stone-400"
+      ? "!text-[#a3a9b8]"
       : theme === "light"
         ? "!text-stone-600"
-        : "text-stone-600 dark:text-stone-400";
+        : "text-stone-600 dark:text-[#a3a9b8]";
 
   const linkHoverClass =
     theme === "dark"
@@ -268,7 +268,7 @@ export const AsciiEditorialShowcase = forwardRef<
           >
             <h2
               className={cn(
-                "font-mono text-[0.625rem] leading-4 font-medium uppercase tracking-wider",
+                "font-mono text-xs leading-4 font-medium",
                 mutedTextClass
               )}
             >
@@ -294,7 +294,7 @@ export const AsciiEditorialShowcase = forwardRef<
           >
             <h2
               className={cn(
-                "font-mono text-[0.625rem] leading-4 font-medium uppercase tracking-wider",
+                "font-mono text-xs leading-4 font-medium",
                 mutedTextClass
               )}
             >
@@ -320,7 +320,7 @@ export const AsciiEditorialShowcase = forwardRef<
               <>
                 <h2
                   className={cn(
-                    "font-mono text-[0.625rem] leading-4 font-medium uppercase tracking-wider",
+                    "font-mono text-xs leading-4 font-medium",
                     mutedTextClass
                   )}
                 >
@@ -340,7 +340,7 @@ export const AsciiEditorialShowcase = forwardRef<
               <>
                 <h2
                   className={cn(
-                    "font-mono text-[0.625rem] leading-4 font-medium uppercase tracking-wider",
+                    "font-mono text-xs leading-4 font-medium",
                     mutedTextClass
                   )}
                 >
@@ -351,7 +351,7 @@ export const AsciiEditorialShowcase = forwardRef<
                     <div key={meta.label} className="flex flex-col">
                       <dt
                         className={cn(
-                          "font-mono text-[0.625rem] leading-[0.875rem] uppercase tracking-wider opacity-75",
+                          "font-mono text-[11px] leading-4 opacity-80",
                           mutedTextClass
                         )}
                       >
@@ -373,7 +373,7 @@ export const AsciiEditorialShowcase = forwardRef<
               <div>
                 <h2
                   className={cn(
-                    "mb-2 font-mono text-[0.625rem] leading-4 font-medium uppercase tracking-wider",
+                    "mb-2 font-mono text-xs leading-4 font-medium",
                     mutedTextClass
                   )}
                 >
@@ -384,7 +384,7 @@ export const AsciiEditorialShowcase = forwardRef<
                     <div key={meta.label} className="flex flex-col">
                       <dt
                         className={cn(
-                          "font-mono text-[0.625rem] leading-[0.875rem] uppercase tracking-wider opacity-75",
+                          "font-mono text-[11px] leading-4 opacity-80",
                           mutedTextClass
                         )}
                       >
@@ -402,7 +402,7 @@ export const AsciiEditorialShowcase = forwardRef<
             <div>
               <h2
                 className={cn(
-                  "mb-2 font-mono text-[0.625rem] leading-4 font-medium uppercase tracking-wider",
+                  "mb-2 font-mono text-xs leading-4 font-medium",
                   mutedTextClass
                 )}
               >
@@ -465,7 +465,7 @@ export const AsciiEditorialShowcase = forwardRef<
               aria-label="Scroll back to top"
               title="Back to top"
               className={cn(
-                "inline-flex h-7 items-center justify-center rounded-md border px-2.5 font-mono text-[10px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60",
+                "inline-flex h-7 items-center justify-center rounded-md border px-2.5 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60",
                 lineBorderClass,
                 hoverBgClass
               )}

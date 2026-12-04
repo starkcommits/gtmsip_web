@@ -112,14 +112,14 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
             }}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "waitlist-email-error" : undefined}
-            className={`field-input h-[46px] flex-1 ${
+            className={`field-input h-11 flex-1 ${
               error ? "border-red-500 focus:border-red-500 focus:ring-red-500/15 dark:border-red-400/60" : ""
             }`}
           />
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="btn-primary h-[46px] shrink-0"
+            className="btn-primary h-11 shrink-0"
           >
             {status === "submitting" ? "Joining…" : "Join the waitlist"}
           </button>
