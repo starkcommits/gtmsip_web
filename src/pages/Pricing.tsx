@@ -70,12 +70,12 @@ const COMPARISON: Array<{ label: string; values: [boolean | string, boolean | st
 
 function Cell({ value }: { value: boolean | string }) {
   if (typeof value === "string") {
-    return <span className="text-sm font-bold text-stone-700 dark:text-stone-200">{value}</span>;
+    return <span className="text-sm font-medium tabular-nums text-stone-700 dark:text-[#eef0f5]">{value}</span>;
   }
   return value ? (
-    <CheckIcon size={17} className="mx-auto text-brand-500" />
+    <CheckIcon size={16} className="mx-auto text-emerald-600 dark:text-[#4cc38a]" />
   ) : (
-    <CloseIcon size={15} className="mx-auto text-stone-300 dark:text-stone-600" />
+    <CloseIcon size={15} className="mx-auto text-stone-300 dark:text-[#7a8296]/50" />
   );
 }
 
@@ -101,9 +101,9 @@ export default function Pricing() {
         eyebrow="Pricing"
         title={
           <>
-            Simple tiers.{" "}
-            <span className="font-serif italic font-normal text-brand-600 dark:text-brand-400">
-              Honest placeholders.
+            Simple tiers,{" "}
+            <span className="text-stone-500 dark:text-[#a3a9b8]">
+              honest placeholders
             </span>
           </>
         }
@@ -123,8 +123,8 @@ export default function Pricing() {
           label="Placeholder pricing"
           summary="All prices show [Price TBD] on purpose — confirmed rates are shared before any agreement."
         >
-          <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-300">
-            Final packaging for GTMSip is still being finalised, so we show honest <strong>[Price TBD]</strong> placeholders instead of invented rates. Confirmed pricing, seats, and volume limits are shared during your onboarding conversation.
+          <p className="text-xs leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
+            Final packaging for GTMSip is still being finalised, so we show honest <strong className="font-medium text-stone-900 dark:text-[#eef0f5]">[Price TBD]</strong> placeholders instead of invented rates. Confirmed pricing, seats, and volume limits are shared during your onboarding conversation.
           </p>
         </InfoDisclosure>
       </div>
@@ -136,28 +136,28 @@ export default function Pricing() {
             {TIERS.map((tier) => (
               <article
                 key={tier.id}
-                className={`card relative flex min-w-0 flex-col p-7 ${tier.highlight
-                    ? "border-brand-500 dark:border-brand-400/60"
+                className={`card relative flex min-w-0 flex-col p-6 ${tier.highlight
+                    ? "border-stone-400 dark:border-[#eef0f5]/25"
                     : ""
                   }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-extrabold">{tier.name}</h2>
+                  <h2 className="text-lg font-medium">{tier.name}</h2>
                   {tier.highlight && (
-                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-400/15 dark:text-brand-300">
+                    <span className="rounded-md border border-stone-200 bg-stone-50 px-2 py-0.5 font-mono text-[11px] font-medium text-stone-700 dark:border-[#eef0f5]/[0.12] dark:bg-[#1a1e28] dark:text-[#eef0f5]">
                       Recommended
                     </span>
                   )}
                 </div>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-stone-500 dark:text-stone-400">
+                <p className="mt-1.5 text-[13px] leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                   {tier.blurb}
                 </p>
 
                 <p className="mt-6">
-                  <span className="block text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+                  <span className="block font-mono text-2xl font-medium tracking-tight tabular-nums text-stone-900 dark:text-[#eef0f5]">
                     [Price TBD]
                   </span>
-                  <span className="mt-1 block text-xs font-semibold text-stone-500 dark:text-stone-400">
+                  <span className="mt-1 block text-xs text-stone-500 dark:text-[#7a8296]">
                     per month · billing confirmed at launch
                   </span>
                 </p>
@@ -169,16 +169,16 @@ export default function Pricing() {
                   Request early access
                 </Link>
 
-                <p className="mt-6 text-[11px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                <p className="mt-6 font-mono text-xs text-stone-500 dark:text-[#7a8296]">
                   Best for · {tier.best}
                 </p>
                 <ul className="mt-3 flex-1 space-y-2.5">
                   {tier.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2.5 text-[13px] font-semibold text-stone-700 dark:text-stone-200"
+                      className="flex items-start gap-2.5 text-[13px] text-stone-700 dark:text-[#eef0f5]/90"
                     >
-                      <CheckIcon size={15} className="mt-0.5 shrink-0 text-brand-500" />
+                      <CheckIcon size={15} className="mt-0.5 shrink-0 text-stone-500 dark:text-[#7a8296]" />
                       {feature}
                     </li>
                   ))}
@@ -192,49 +192,49 @@ export default function Pricing() {
       {/* Comparison */}
       <section
         id="compare"
-        className="section scroll-mt-24 border-t border-stone-200 dark:border-white/10"
+        className="section scroll-mt-24 border-t border-stone-200 dark:border-[#eef0f5]/[0.08]"
         aria-labelledby="compare-title"
       >
         <div className="container-x">
           <div className="flex items-center justify-between">
-            <h2 id="compare-title" className="text-2xl font-extrabold sm:text-3xl">
+            <h2 id="compare-title" className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
               Tier comparison
             </h2>
-            <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-stone-500 sm:hidden dark:text-stone-400">
+            <span className="inline-flex items-center gap-1 font-mono text-xs text-stone-500 sm:hidden dark:text-[#7a8296]">
               Scroll horizontally →
             </span>
           </div>
           <div className="relative mt-7">
-            <div className="overflow-x-auto rounded-2xl border border-stone-200 dark:border-white/10">
+            <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c]">
               <table className="w-full min-w-[640px] text-left">
               <caption className="sr-only">
                 Feature comparison between Starter, Growth and Agency tiers
               </caption>
-              <thead className="bg-stone-50 dark:bg-white/[0.04]">
+              <thead className="border-b border-stone-200 bg-stone-50 dark:border-[#eef0f5]/[0.08] dark:bg-[#1a1e28]">
                 <tr>
-                  <th scope="col" className="px-5 py-4 text-xs font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                  <th scope="col" className="px-5 py-3.5 text-xs font-medium text-stone-500 dark:text-[#7a8296]">
                     Feature
                   </th>
                   {TIERS.map((tier) => (
                     <th
                       key={tier.id}
                       scope="col"
-                      className="px-5 py-4 text-center text-sm font-extrabold text-stone-800 dark:text-white"
+                      className="px-5 py-3.5 text-center text-sm font-medium text-stone-900 dark:text-[#eef0f5]"
                     >
                       {tier.name}
-                      <span className="mt-1 block text-[10px] font-bold text-stone-500 dark:text-stone-400">
+                      <span className="mt-0.5 block font-mono text-[11px] font-normal text-stone-500 dark:text-[#7a8296]">
                         [Price TBD]
                       </span>
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100 dark:divide-white/5">
+              <tbody className="divide-y divide-stone-100 dark:divide-[#eef0f5]/[0.06]">
                 {COMPARISON.map((row) => (
-                  <tr key={row.label} className="hover:bg-stone-50/70 dark:hover:bg-white/[0.03]">
+                  <tr key={row.label} className="hover:bg-stone-50/70 dark:hover:bg-white/[0.02]">
                     <th
                       scope="row"
-                      className="px-5 py-3.5 text-[13px] font-semibold text-stone-600 dark:text-stone-300"
+                      className="px-5 py-3.5 text-[13px] font-medium text-stone-700 dark:text-[#a3a9b8]"
                     >
                       {row.label}
                     </th>
@@ -249,7 +249,7 @@ export default function Pricing() {
             </table>
           </div>
         </div>
-          <p className="mt-3 text-xs font-semibold text-stone-500 dark:text-stone-400">
+          <p className="mt-3 text-xs text-stone-500 dark:text-[#7a8296]">
             Planned features are labelled as such. Exact limits (seats, volume)
             are confirmed with you during the demo.
           </p>
@@ -257,11 +257,11 @@ export default function Pricing() {
       </section>
 
       {/* FAQ */}
-      <section className="section border-t border-stone-200 dark:border-white/10" aria-labelledby="pricing-faq-title">
+      <section className="section border-t border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="pricing-faq-title">
         <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <span className="eyebrow">Pricing FAQ</span>
-            <h2 id="pricing-faq-title" className="mt-5 text-3xl font-extrabold">
+            <h2 id="pricing-faq-title" className="mt-2.5 text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
               Before you ask
             </h2>
           </div>

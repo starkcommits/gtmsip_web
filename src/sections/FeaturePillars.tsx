@@ -190,29 +190,29 @@ export function FeaturePillars() {
     <section
       id="pillars"
       aria-labelledby="pillars-title"
-      className="relative border-b border-stone-200 py-16 sm:py-20 lg:py-24 dark:border-white/10"
+      className="section relative border-b border-stone-200 dark:border-[#eef0f5]/[0.08]"
     >
       <div className="container-x relative z-10">
         <div className="max-w-2xl">
-          <span className="eyebrow">Connected Platform Workflow</span>
-          <h2 id="pillars-title" className="mt-5 text-3xl font-extrabold sm:text-4xl lg:text-5xl">
-            Six modules.{" "}
-            <span className="font-serif italic font-normal text-brand-600 dark:text-brand-400">
-              One connected system.
+          <p className="eyebrow">Platform workflow</p>
+          <h2 id="pillars-title" className="mt-2.5 text-2xl font-medium tracking-[-0.02em] sm:text-3xl lg:text-[2.25rem]">
+            Six modules,{" "}
+            <span className="text-stone-500 dark:text-[#a3a9b8]">
+              one connected system
             </span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-400">
+          <p className="mt-3 text-[15px] leading-relaxed text-stone-600 sm:text-base dark:text-[#a3a9b8]">
             Follow a lead from capture through inbox conversation, follow-up automation, pipeline deal, payment link, and workspace governance. All previews show illustrative sample records (such as Bloom Studio and Order #4821), not live production telemetry.
           </p>
         </div>
 
         {/* Sticky tabs header for quick jumping across pillars */}
-        <div className="sticky top-16 z-30 -mx-4 mt-8 border-y border-stone-200/70 bg-white/90 px-4 py-2.5 backdrop-blur-md transition-colors dark:border-white/10 dark:bg-[#0b0a14]/90">
+        <div className="sticky top-16 z-30 -mx-4 mt-8 border-y border-stone-200/80 bg-white/90 px-4 py-2.5 backdrop-blur-md transition-colors dark:border-[#eef0f5]/[0.08] dark:bg-[#07060F]/90">
           <div
             ref={tabListRef}
             role="tablist"
             aria-label="Feature pillars"
-            className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5"
+            className="no-scrollbar flex items-center gap-1 overflow-x-auto py-0.5"
           >
             {PILLARS.map((pillar, idx) => {
               const selected = idx === active;
@@ -228,23 +228,25 @@ export function FeaturePillars() {
                   aria-selected={selected}
                   aria-controls={`panel-${pillar.id}`}
                   onClick={() => goToPillar(idx)}
-                  className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-colors duration-200 sm:text-sm ${
+                  className={`relative h-9 whitespace-nowrap rounded-[8px] px-3.5 text-xs font-medium transition-colors duration-150 sm:text-sm ${
                     selected
-                      ? "text-white"
-                      : "text-stone-700 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-white"
+                      ? "text-white dark:text-[#0b0d14]"
+                      : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-[#a3a9b8] dark:hover:bg-white/[0.06] dark:hover:text-[#eef0f5]"
                   }`}
                 >
                   {selected && (
                     <motion.span
                       layoutId="active-pillar-sticky-pill"
-                      className="absolute inset-0 rounded-full bg-brand-600"
-                      transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                      className="absolute inset-0 rounded-[8px] bg-[#111827] dark:bg-[#eef0f5]"
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     />
                   )}
-                  <span className="relative z-10 flex items-center gap-2">
+                  <span className="relative z-10 flex items-center gap-2 tabular-nums">
                     <span
                       className={`font-mono text-[11px] ${
-                        selected ? "text-white/90" : "text-stone-500 dark:text-stone-400"
+                        selected
+                          ? "text-white/75 dark:text-[#0b0d14]/70"
+                          : "text-stone-400 dark:text-[#7a8296]"
                       }`}
                     >
                       {String(idx + 1).padStart(2, "0")}
@@ -273,20 +275,20 @@ export function FeaturePillars() {
                     cardsRef.current[idx] = el;
                   }}
                   className={`scroll-mt-36 transition-opacity duration-200 ${
-                    isCurrent ? "opacity-100" : "opacity-85 hover:opacity-100"
+                    isCurrent ? "opacity-100" : "opacity-80 hover:opacity-100"
                   }`}
                 >
-                  <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-mono text-xs font-bold text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300">
+                  <p className="mb-2.5 flex items-center gap-2 font-mono text-xs font-medium text-stone-500 tabular-nums dark:text-[#7a8296]">
                     <span>{String(idx + 1).padStart(2, "0")}</span>
-                    <span>/</span>
-                    <span className="uppercase tracking-wider">{pillar.label}</span>
-                  </div>
+                    <span>·</span>
+                    <span>{pillar.label}</span>
+                  </p>
 
-                  <h3 className="text-2xl font-extrabold leading-tight text-stone-900 sm:text-3xl dark:text-white">
+                  <h3 className="text-2xl font-medium leading-tight tracking-[-0.015em] text-stone-900 sm:text-[1.75rem] dark:text-[#eef0f5]">
                     {pillar.title}
                   </h3>
 
-                  <p className="mt-3.5 text-base leading-relaxed text-stone-600 dark:text-stone-300">
+                  <p className="mt-3 text-[15px] leading-relaxed text-stone-600 sm:text-base dark:text-[#a3a9b8]">
                     {pillar.description}
                   </p>
 
@@ -294,34 +296,37 @@ export function FeaturePillars() {
                     {pillar.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-3 text-sm font-semibold text-stone-700 dark:text-stone-200"
+                        className="flex items-start gap-2.5 text-sm font-normal leading-relaxed text-stone-700 dark:text-[#eef0f5]/90"
                       >
-                        <CheckIcon size={17} className="mt-0.5 shrink-0 text-brand-500" />
+                        <CheckIcon size={16} className="mt-1 shrink-0 text-stone-500 dark:text-[#7a8296]" />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
 
                   {pillar.planned && (
-                    <p className="mt-4 rounded-xl border border-dashed border-stone-300 bg-stone-50/80 px-3.5 py-2.5 text-xs font-semibold text-stone-700 dark:border-white/20 dark:bg-white/[0.03] dark:text-stone-300">
+                    <p className="mt-4 rounded-[10px] border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs font-medium text-stone-600 dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c] dark:text-[#a3a9b8]">
                       {pillar.planned}
                     </p>
                   )}
 
-                  <div className="mt-6">
+                  <div className="mt-5">
                     <Link
                       to={pillar.href}
-                      className="inline-flex items-center gap-1.5 rounded-md text-sm font-extrabold text-brand-600 transition-all hover:gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-brand-400"
+                      className="group inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-stone-900 transition-colors hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:text-[#eef0f5] dark:hover:text-brand-300"
                     >
                       Explore this feature
-                      <ArrowRightIcon size={15} />
+                      <ArrowRightIcon
+                        size={15}
+                        className="transition-transform duration-150 group-hover:translate-x-0.5"
+                      />
                     </Link>
                   </div>
 
                   {/* Mobile & Tablet (< lg): render the mockup cleanly at natural height below each card */}
                   <div className="mt-7 min-w-0 lg:hidden">
                     <Mockup name={pillar.preview} />
-                    <p className="mt-2.5 truncate rounded-lg border border-stone-200 bg-stone-50 px-3 py-1.5 font-mono text-[10px] text-stone-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-400">
+                    <p className="mt-2.5 truncate rounded-[10px] border border-stone-200 bg-stone-50 px-3 py-1.5 font-mono text-[11px] text-stone-600 dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c] dark:text-[#7a8296]">
                       {pillar.sampleEvent}
                     </p>
                   </div>
@@ -340,7 +345,7 @@ export function FeaturePillars() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.16, ease: "easeOut" }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                     className="min-h-[430px]"
                   >
                     <Mockup name={activePillar.preview} />
@@ -349,9 +354,9 @@ export function FeaturePillars() {
               </div>
 
               {/* Clean, non-overlapping sample event caption beneath frame */}
-              <div className="mt-3 flex items-center justify-between gap-4 rounded-xl border border-stone-200 bg-stone-50/80 px-3.5 py-2 font-mono text-[11px] text-stone-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-stone-400">
+              <div className="mt-3 flex items-center justify-between gap-4 rounded-[10px] border border-stone-200 bg-stone-50 px-3.5 py-2 font-mono text-xs text-stone-600 dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c] dark:text-[#a3a9b8]">
                 <span className="truncate">{activePillar.sampleEvent}</span>
-                <span className="shrink-0 font-bold text-stone-700 dark:text-stone-300">
+                <span className="shrink-0 font-medium tabular-nums text-stone-800 dark:text-[#eef0f5]">
                   {active + 1} / {PILLARS.length} · {activePillar.label}
                 </span>
               </div>

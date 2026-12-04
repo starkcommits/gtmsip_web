@@ -67,32 +67,32 @@ export default function BlogHub() {
       <Breadcrumbs items={breadcrumbs} />
 
       <PageHeader
-        eyebrow="GTMSip Knowledge Hub"
+        eyebrow="GTMSip knowledge hub"
         title={
           <>
             Tactics, playbooks &amp;{" "}
-            <span className="font-serif italic font-normal text-brand-600 dark:text-brand-400">
-              engineering insights.
+            <span className="text-stone-500 dark:text-[#a3a9b8]">
+              engineering insights
             </span>
           </>
         }
         description="Learn how modern revenue teams replace manual copy-paste busywork with Firecrawl lead scraping, Claude MCP workflows, and compliant WhatsApp & Instagram sales."
       />
 
-      <section className="section pt-4" aria-label="Blog Articles">
+      <section className="section pt-6" aria-label="Blog Articles">
         <div className="container-x">
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-6 dark:border-white/10">
+          {/* Category Filters */}
+          <div className="flex flex-wrap items-center gap-2 border-b border-stone-200 pb-6 dark:border-[#eef0f5]/[0.08]">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 aria-pressed={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition ${
+                className={`h-9 rounded-[8px] px-3.5 text-xs font-medium transition-colors duration-150 ${
                   selectedCategory === cat
-                    ? "bg-brand-600 text-white dark:bg-brand-500"
-                    : "bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-white/5 dark:text-stone-300 dark:hover:bg-white/10"
+                    ? "bg-[#111827] text-white dark:bg-[#eef0f5] dark:text-[#0b0d14]"
+                    : "border border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:text-stone-900 dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c] dark:text-[#a3a9b8] dark:hover:border-[#eef0f5]/[0.16] dark:hover:text-[#eef0f5]"
                 }`}
               >
                 {cat}
@@ -109,45 +109,51 @@ export default function BlogHub() {
               >
                 <div className="flex flex-col justify-between lg:col-span-8">
                   <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-800 dark:bg-brand-400/20 dark:text-brand-300">
-                        Featured Playbook
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-mono font-medium text-stone-700 dark:text-[#eef0f5]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                        Featured playbook
                       </span>
-                      <span className="text-xs font-medium text-stone-500 dark:text-stone-400">
+                      <span className="text-stone-400 dark:text-[#7a8296]">·</span>
+                      <span className="font-mono tabular-nums text-stone-500 dark:text-[#7a8296]">
                         {featured.readTime}
                       </span>
                     </div>
-                    <h2 className="mt-4 text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl">
+                    <h2 className="mt-3 text-2xl font-medium leading-tight tracking-[-0.02em] sm:text-3xl lg:text-4xl">
                       {featured.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400 sm:text-base">
+                    <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-[#a3a9b8] sm:text-base">
                       {featured.excerpt}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-stone-200/70 pt-4 dark:border-white/10">
+                  <div className="mt-6 flex items-center justify-between border-t border-stone-200 pt-4 dark:border-[#eef0f5]/[0.08]">
                     <div>
-                      <p className="text-xs font-bold text-stone-900 dark:text-white">
+                      <p className="text-xs font-medium text-stone-900 dark:text-[#eef0f5]">
                         {featured.author.name}
                       </p>
-                      <p className="text-[11px] text-stone-500 dark:text-stone-400">
+                      <p className="text-[11px] text-stone-500 dark:text-[#7a8296]">
                         {featured.author.role} · {new Date(featured.datePublished).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 dark:text-brand-400">
-                      Read guide <ArrowRightIcon size={15} />
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-900 transition-colors group-hover:text-brand-600 dark:text-[#eef0f5] dark:group-hover:text-brand-300">
+                      Read guide
+                      <ArrowRightIcon
+                        size={15}
+                        className="transition-transform duration-150 group-hover:translate-x-0.5"
+                      />
                     </span>
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-center rounded-2xl border border-stone-200 bg-stone-50 p-6 dark:border-white/10 dark:bg-white/[0.03] lg:col-span-4">
-                  <p className="font-mono text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300">
-                    Key Takeaways
+                <div className="flex flex-col justify-center rounded-xl border border-stone-200 bg-stone-50 p-6 dark:border-[#eef0f5]/[0.08] dark:bg-[#1a1e28] lg:col-span-4">
+                  <p className="font-mono text-xs font-medium text-stone-600 dark:text-[#a3a9b8]">
+                    Key takeaways
                   </p>
-                  <ul className="mt-4 space-y-2.5 text-xs text-stone-700 dark:text-stone-300">
+                  <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-stone-700 dark:text-[#a3a9b8]">
                     {featured.takeaways.map((point, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-brand-600 dark:text-brand-400 font-bold">•</span>
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-400 dark:bg-[#7a8296]" aria-hidden="true" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -158,7 +164,7 @@ export default function BlogHub() {
           )}
 
           {/* Grid of Articles */}
-          <div className={`mt-10 grid gap-6 ${gridColsClass}`}>
+          <div className={`mt-10 grid gap-5 ${gridColsClass}`}>
             {filteredPosts.map((post) => (
               <article key={post.slug} className="min-w-0">
                 <Link
@@ -166,32 +172,32 @@ export default function BlogHub() {
                   className="card card-hover group flex h-full flex-col justify-between p-6"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
-                      <span className="font-semibold text-brand-600 dark:text-brand-400">
+                    <div className="flex items-center justify-between text-xs text-stone-500 dark:text-[#7a8296]">
+                      <span className="font-mono font-medium text-stone-700 dark:text-[#a3a9b8]">
                         {post.category}
                       </span>
-                      <span>{post.readTime}</span>
+                      <span className="font-mono tabular-nums">{post.readTime}</span>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-extrabold leading-snug">
+                    <h3 className="mt-3 text-lg font-medium leading-snug tracking-[-0.01em] text-stone-900 dark:text-[#eef0f5]">
                       {post.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400 line-clamp-3">
+                    <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-[#a3a9b8] line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-stone-100 pt-4 dark:border-white/5">
+                  <div className="mt-6 border-t border-stone-200/70 pt-4 dark:border-[#eef0f5]/[0.08]">
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <span className="block text-xs font-bold text-stone-800 dark:text-stone-200">
+                        <span className="block text-xs font-medium text-stone-900 dark:text-[#eef0f5]">
                           {post.author.name}
                         </span>
-                        <span className="block text-[11px] text-stone-500 dark:text-stone-400">
+                        <span className="block text-[11px] text-stone-500 dark:text-[#7a8296]">
                           {new Date(post.datePublished).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                         </span>
                       </div>
-                      <span className="text-xs font-bold text-brand-600 dark:text-brand-400">
+                      <span className="text-xs font-medium text-stone-900 transition-colors group-hover:text-brand-600 dark:text-[#eef0f5] dark:group-hover:text-brand-300">
                         Read →
                       </span>
                     </div>

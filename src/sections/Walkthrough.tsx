@@ -52,56 +52,59 @@ export function CommentToDmWalkthrough() {
   return (
     <section
       id="walkthrough"
-      className="section border-b border-stone-200 bg-stone-50/60 dark:border-white/10 dark:bg-white/[0.02]"
+      className="section border-b border-stone-200 bg-stone-50/60 dark:border-[#eef0f5]/[0.08] dark:bg-[#0b0d14]"
       aria-labelledby="walkthrough-title"
     >
       <div className="container-x">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <span className="eyebrow">Instagram Comment-to-DM Flow</span>
-            <h2 id="walkthrough-title" className="mt-4 text-3xl font-extrabold sm:text-4xl">
+            <p className="eyebrow">Instagram Comment-to-DM</p>
+            <h2 id="walkthrough-title" className="mt-2.5 text-2xl font-medium tracking-[-0.02em] sm:text-3xl lg:text-[2.25rem]">
               From “INFO” comment to{" "}
-              <span className="font-serif italic font-normal text-brand-600 dark:text-brand-400">
+              <span className="text-stone-500 dark:text-[#a3a9b8]">
                 booked lead
               </span>{" "}
-              in four steps.
+              in four steps
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-400">
-              Built strictly on official Meta Business APIs—capturing high-intent social engagement straight into your shared inbox and CRM.
+            <p className="mt-3 text-[15px] leading-relaxed text-stone-600 sm:text-base dark:text-[#a3a9b8]">
+              Built strictly on official Meta Business APIs — capturing high-intent social engagement straight into your shared inbox and CRM.
             </p>
           </div>
           <Link
             to="/features/instagram-comment-to-dm"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-extrabold text-brand-600 transition-all hover:gap-2.5 dark:text-brand-400"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-stone-900 transition-colors hover:text-brand-600 dark:text-[#eef0f5] dark:hover:text-brand-300"
           >
             Inspect Comment-to-DM specs
-            <ArrowRightIcon size={15} />
+            <ArrowRightIcon
+              size={15}
+              className="transition-transform duration-150 group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
 
-        {/* Horizontal 4-step editorial flow */}
-        <ol className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Comment-to-DM steps">
+        {/* Horizontal 4-step architectural flow */}
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Comment-to-DM steps">
           {STEPS.map((step) => (
             <li
               key={step.n}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 dark:border-white/10 dark:bg-[#151228]"
+              className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c]"
             >
               <div>
-                <span className="font-mono text-xs font-extrabold text-brand-600 dark:text-brand-400">
+                <span className="font-mono text-xs font-medium tabular-nums text-stone-500 dark:text-[#7a8296]">
                   {step.n}
                 </span>
-                <h3 className="mt-2 text-base font-extrabold text-stone-900 dark:text-white">
+                <h3 className="mt-2 text-base font-medium text-stone-900 dark:text-[#eef0f5]">
                   {step.label}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                <p className="mt-1.5 text-xs leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                   {step.summary}
                 </p>
               </div>
-              <div className="mt-4 rounded-xl border border-stone-200/80 bg-stone-50 p-3 dark:border-white/10 dark:bg-white/[0.04]">
-                <p className="text-xs font-semibold text-stone-800 dark:text-stone-200">
+              <div className="mt-5 rounded-[10px] border border-stone-200/80 bg-stone-50 p-3 dark:border-[#eef0f5]/[0.08] dark:bg-[#1a1e28]">
+                <p className="text-xs font-medium text-stone-800 dark:text-[#eef0f5]">
                   {step.sample}
                 </p>
-                <p className="mt-1 font-mono text-[10px] text-stone-500 dark:text-stone-400">
+                <p className="mt-1 font-mono text-[11px] text-stone-500 dark:text-[#7a8296]">
                   {step.meta}
                 </p>
               </div>
@@ -118,10 +121,10 @@ export function CommentToDmWalkthrough() {
           <dl className="grid gap-4 sm:grid-cols-3">
             {GUARDRAILS.map((item) => (
               <div key={item.title} className="min-w-0">
-                <dt className="text-xs font-extrabold text-stone-900 dark:text-white">
+                <dt className="text-xs font-medium text-stone-900 dark:text-[#eef0f5]">
                   {item.title}
                 </dt>
-                <dd className="mt-1 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                <dd className="mt-1 text-xs leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                   {item.body}
                 </dd>
               </div>

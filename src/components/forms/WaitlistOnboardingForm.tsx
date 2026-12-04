@@ -112,7 +112,7 @@ export function WaitlistOnboardingForm({
             <AlertIcon size={28} />
           </span>
 
-          <h3 className="mt-4 text-xl font-extrabold tracking-tight text-stone-900 dark:text-white sm:text-2xl">
+          <h3 className="mt-4 text-xl font-medium tracking-tight text-stone-900 dark:text-[#eef0f5] sm:text-2xl">
             Waitlist backend not connected on this static build
           </h3>
 
@@ -141,7 +141,7 @@ export function WaitlistOnboardingForm({
           <CheckCircleIcon size={32} />
         </span>
 
-        <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-stone-900 dark:text-white sm:text-3xl">
+        <h3 className="mt-4 text-2xl font-medium tracking-tight text-stone-900 dark:text-[#eef0f5] sm:text-3xl">
           Waitlist request received
         </h3>
 
@@ -170,11 +170,11 @@ export function WaitlistOnboardingForm({
 
   return (
     <div className={`card overflow-hidden p-5 sm:p-8 ${compact ? "" : "max-w-xl mx-auto"}`}>
-      <div className="mb-6 rounded-2xl border border-stone-200 bg-stone-50 p-4 dark:border-white/10 dark:bg-white/[0.04]">
-        <p className="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-300">
-          Early Access Waitlist
+      <div className="mb-6 rounded-[10px] border border-stone-200 bg-stone-50 p-4 dark:border-[#eef0f5]/[0.08] dark:bg-[#1a1e28]">
+        <p className="font-mono text-xs font-medium text-stone-700 dark:text-[#eef0f5]">
+          Early access waitlist
         </p>
-        <p className="mt-1.5 text-xs leading-relaxed text-stone-700 dark:text-stone-300">
+        <p className="mt-1.5 text-xs leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
           Request early access for your team or agency. We onboard organizations in cohorts and follow up by email when your workspace slot opens.
         </p>
       </div>
@@ -239,7 +239,7 @@ export function WaitlistOnboardingForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="btn-primary mt-6 w-full py-3.5 text-base font-bold"
+          className="btn-primary mt-6 w-full"
         >
           {status === "submitting" ? "Submitting request…" : "Join the waitlist"}
         </button>

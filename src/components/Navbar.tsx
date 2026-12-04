@@ -24,15 +24,15 @@ const PRIMARY_LINKS = [
 
 const FEATURE_GROUPS: Array<{ title: string; slugs: string[] }> = [
   {
-    title: "Find & Automate Leads",
+    title: "Find & automate leads",
     slugs: ["lead-scraping-firecrawl", "ai-workflows-mcp", "instagram-comment-to-dm"],
   },
   {
-    title: "Converse & Convert",
+    title: "Converse & convert",
     slugs: ["whatsapp-crm-inbox", "broadcasts-drip-flows", "leads-pipelines-payments"],
   },
   {
-    title: "Scale & Govern",
+    title: "Scale & govern",
     slugs: ["analytics-meta-ads", "teams-roles-workspaces", "integrations-api", "plan-publish"],
   },
 ];
@@ -46,9 +46,9 @@ function ThemeToggle() {
       onClick={toggle}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-600 transition hover:border-brand-400 hover:text-brand-600 dark:border-white/10 dark:bg-white/5 dark:text-stone-300 dark:hover:border-brand-400/50 dark:hover:text-brand-300"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-stone-200 bg-white text-stone-600 transition-colors duration-150 hover:border-stone-300 hover:text-stone-900 dark:border-[#eef0f5]/[0.1] dark:bg-[#1a1e28] dark:text-[#a3a9b8] dark:hover:border-[#eef0f5]/[0.2] dark:hover:text-[#eef0f5]"
     >
-      {resolved === "dark" ? <SunIcon size={17} /> : <MoonIcon size={17} />}
+      {resolved === "dark" ? <SunIcon size={16} /> : <MoonIcon size={16} />}
     </button>
   );
 }
@@ -96,36 +96,36 @@ function FeatureMenu({ onNavigate }: { onNavigate?: () => void }) {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
-        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+        className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-[8px] px-3 text-sm font-medium transition-colors duration-150 ${
           open
-            ? "bg-stone-100 text-stone-900 dark:bg-white/10 dark:text-white"
-            : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white"
+            ? "bg-stone-100 text-stone-900 dark:bg-white/[0.08] dark:text-[#eef0f5]"
+            : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-[#a3a9b8] dark:hover:bg-white/[0.06] dark:hover:text-[#eef0f5]"
         }`}
       >
         Features
         <ChevronDownIcon
           size={15}
-          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,740px)] overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-xl dark:border-white/10 dark:bg-[#151228]">
+        <div className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,740px)] overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:border-[#eef0f5]/[0.1] dark:bg-[#11121c] dark:shadow-none">
           <Link
             to="/features"
             onClick={handleLinkClick}
-            className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 px-4 py-2.5 transition-colors hover:bg-stone-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"
+            className="flex items-center justify-between gap-3 rounded-[10px] bg-stone-50 px-4 py-2.5 transition-colors hover:bg-stone-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08]"
           >
-            <span className="text-sm font-bold text-stone-900 dark:text-white">
+            <span className="text-sm font-medium text-stone-900 dark:text-[#eef0f5]">
               All 10 platform features
             </span>
-            <span className="text-xs font-semibold text-brand-600 dark:text-brand-400">
+            <span className="text-xs font-medium text-stone-600 dark:text-[#a3a9b8]">
               Overview →
             </span>
           </Link>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {FEATURE_GROUPS.map((group) => (
               <div key={group.title}>
-                <p className="px-2.5 pb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                <p className="px-2.5 pb-1.5 text-xs font-medium text-stone-500 dark:text-[#7a8296]">
                   {group.title}
                 </p>
                 <div className="space-y-0.5">
@@ -137,7 +137,7 @@ function FeatureMenu({ onNavigate }: { onNavigate?: () => void }) {
                         key={feature.slug}
                         to={`/features/${feature.slug}`}
                         onClick={handleLinkClick}
-                        className="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-[13px] font-semibold text-stone-700 transition-colors hover:bg-stone-50 hover:text-stone-900 dark:text-stone-200 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                        className="flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-[13px] font-medium text-stone-700 transition-colors hover:bg-stone-50 hover:text-stone-900 dark:text-[#a3a9b8] dark:hover:bg-white/[0.06] dark:hover:text-[#eef0f5]"
                       >
                         <span className="leading-snug">{feature.navLabel}</span>
                         {feature.status === "soon" && <ComingSoon />}
@@ -169,32 +169,32 @@ function SolutionsMenu({ onNavigate }: { onNavigate?: () => void }) {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
-        className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+        className={`inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-[8px] px-3 text-sm font-medium transition-colors duration-150 ${
           open
-            ? "bg-stone-100 text-stone-900 dark:bg-white/10 dark:text-white"
-            : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white"
+            ? "bg-stone-100 text-stone-900 dark:bg-white/[0.08] dark:text-[#eef0f5]"
+            : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-[#a3a9b8] dark:hover:bg-white/[0.06] dark:hover:text-[#eef0f5]"
         }`}
       >
         Solutions
         <ChevronDownIcon
           size={15}
-          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,420px)] overflow-hidden rounded-2xl border border-stone-200 bg-white p-2 shadow-xl dark:border-white/10 dark:bg-[#151228]">
+        <div className="absolute left-0 top-full z-50 mt-2 w-[min(92vw,420px)] overflow-hidden rounded-2xl border border-stone-200 bg-white p-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:border-[#eef0f5]/[0.1] dark:bg-[#11121c] dark:shadow-none">
           <div className="grid grid-cols-1 gap-0.5">
             {SOLUTIONS.map((solution) => (
               <Link
                 key={solution.slug}
                 to={`/solutions/${solution.slug}`}
                 onClick={handleLinkClick}
-                className="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-stone-50 dark:hover:bg-white/[0.06]"
+                className="block rounded-[10px] px-3.5 py-2.5 transition-colors hover:bg-stone-50 dark:hover:bg-white/[0.06]"
               >
-                <p className="text-sm font-bold text-stone-900 dark:text-white">
+                <p className="text-sm font-medium text-stone-900 dark:text-[#eef0f5]">
                   {solution.eyebrow}
                 </p>
-                <p className="mt-0.5 text-xs text-stone-600 dark:text-stone-400 line-clamp-1">
+                <p className="mt-0.5 text-xs text-stone-500 dark:text-[#a3a9b8] line-clamp-1">
                   {solution.heroHeadline}
                 </p>
               </Link>
@@ -227,7 +227,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/90 backdrop-blur-md dark:border-white/10 dark:bg-[#0b0a14]/90">
+    <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/90 backdrop-blur-md dark:border-[#eef0f5]/[0.08] dark:bg-[#07060F]/90">
       <nav
         aria-label="Main"
         className="container-x flex h-16 items-center justify-between gap-2 sm:gap-4"
@@ -243,10 +243,10 @@ export function Navbar() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+                `inline-flex h-9 items-center whitespace-nowrap rounded-[8px] px-3 text-sm font-medium transition-colors duration-150 ${
                   isActive
-                    ? "bg-stone-100 text-stone-900 dark:bg-white/10 dark:text-white"
-                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white"
+                    ? "bg-stone-100 text-stone-900 dark:bg-white/[0.08] dark:text-[#eef0f5]"
+                    : "text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-[#a3a9b8] dark:hover:bg-white/[0.06] dark:hover:text-[#eef0f5]"
                 }`
               }
             >
@@ -255,18 +255,18 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
           <button
             type="button"
             onClick={openWaitlistModal}
-            className="hidden shrink-0 whitespace-nowrap sm:inline-flex items-center rounded-full border border-brand-500/30 bg-brand-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-brand-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+            className="hidden h-9 shrink-0 whitespace-nowrap sm:inline-flex items-center rounded-[10px] bg-[#111827] px-4 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#1f2937] active:scale-[0.98] dark:bg-[#eef0f5] dark:text-[#0b0d14] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
           >
             Join the waitlist
           </button>
           <button
             type="button"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 transition hover:border-brand-400 xl:hidden dark:border-white/10 dark:bg-white/5 dark:text-stone-200"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-stone-200 bg-white text-stone-700 transition-colors hover:border-stone-300 xl:hidden dark:border-[#eef0f5]/[0.1] dark:bg-[#1a1e28] dark:text-[#eef0f5]"
             aria-expanded={mobileOpen}
             aria-controls={mobileOpen ? "mobile-menu" : undefined}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -281,17 +281,17 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-stone-200 bg-white xl:hidden dark:border-white/10 dark:bg-[#0b0a14]"
+          className="border-t border-stone-200 bg-white xl:hidden dark:border-[#eef0f5]/[0.08] dark:bg-[#0b0d14]"
         >
           <div className="container-x max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain py-4">
-            <div className="mb-4 border-b border-stone-100 pb-3 dark:border-white/5">
+            <div className="mb-4 border-b border-stone-100 pb-3 dark:border-white/[0.06]">
               <div className="grid grid-cols-2 gap-1 sm:grid-cols-3">
                 {PRIMARY_LINKS.map((link) => (
                   <Link
                     key={link.to}
                     to={link.to}
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-xl px-3 py-2 text-sm font-bold text-stone-800 transition hover:bg-stone-50 dark:text-stone-100 dark:hover:bg-white/5"
+                    className="block rounded-[8px] px-3 py-2 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-50 dark:text-[#eef0f5] dark:hover:bg-white/[0.06]"
                   >
                     {link.label}
                   </Link>
@@ -299,31 +299,31 @@ export function Navbar() {
               </div>
             </div>
 
-            <p className="px-1 pb-2 font-mono text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            <p className="px-1 pb-2 text-xs font-medium text-stone-500 dark:text-[#7a8296]">
               Solutions
             </p>
-            <div className="mb-4 grid grid-cols-1 gap-1 border-b border-stone-100 pb-4 sm:grid-cols-2 dark:border-white/5">
+            <div className="mb-4 grid grid-cols-1 gap-1 border-b border-stone-100 pb-4 sm:grid-cols-2 dark:border-white/[0.06]">
               {SOLUTIONS.map((solution) => (
                 <Link
                   key={solution.slug}
                   to={`/solutions/${solution.slug}`}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold text-stone-800 transition hover:bg-stone-50 dark:text-stone-100 dark:hover:bg-white/5"
+                  className="flex items-center justify-between rounded-[8px] px-3 py-2 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-50 dark:text-[#eef0f5] dark:hover:bg-white/[0.06]"
                 >
                   <span>{solution.eyebrow}</span>
-                  <span className="text-xs text-brand-600 dark:text-brand-400">→</span>
+                  <span className="text-xs text-stone-400 dark:text-[#7a8296]">→</span>
                 </Link>
               ))}
             </div>
 
             <div className="flex items-center justify-between px-1 pb-2">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+              <p className="text-xs font-medium text-stone-500 dark:text-[#7a8296]">
                 Features
               </p>
               <Link
                 to="/features"
                 onClick={() => setMobileOpen(false)}
-                className="text-xs font-bold text-brand-600 dark:text-brand-400"
+                className="text-xs font-medium text-stone-700 hover:text-stone-900 dark:text-[#a3a9b8] dark:hover:text-[#eef0f5]"
               >
                 All features →
               </Link>
@@ -334,13 +334,13 @@ export function Navbar() {
                   key={feature.slug}
                   to={`/features/${feature.slug}`}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-50 dark:text-stone-200 dark:hover:bg-white/5"
+                  className="flex items-center justify-between rounded-[8px] px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-50 dark:text-[#a3a9b8] dark:hover:bg-white/[0.06] dark:hover:text-[#eef0f5]"
                 >
                   <span className="flex items-center gap-2">
                     {feature.navLabel}
                     {feature.status === "soon" && <ComingSoon />}
                   </span>
-                  <span className="text-xs text-stone-400">→</span>
+                  <span className="text-xs text-stone-400 dark:text-[#7a8296]">→</span>
                 </Link>
               ))}
             </div>
@@ -352,7 +352,7 @@ export function Navbar() {
                   setMobileOpen(false);
                   openWaitlistModal();
                 }}
-                className="flex w-full items-center justify-center rounded-full bg-brand-600 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-500"
+                className="btn-primary w-full"
               >
                 Join the waitlist
               </button>

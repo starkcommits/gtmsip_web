@@ -69,7 +69,7 @@ export default function FeatureDetail() {
       </PageHeader>
 
       {/* Intro + mockup */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-label="Overview">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-label="Overview">
         <div className="container-x grid items-start gap-10 lg:grid-cols-[0.9fr_1.3fr]">
           <div className="min-w-0">
             <div className="prose-legal text-[15px]">
@@ -78,11 +78,11 @@ export default function FeatureDetail() {
               ))}
             </div>
             {isSoon ? (
-              <div id="waitlist" className="mt-6 scroll-mt-24 rounded-2xl border border-brand-300 bg-brand-50 p-5 dark:border-brand-400/30 dark:bg-brand-400/10">
-                <p className="flex items-center gap-2 text-sm font-extrabold text-brand-800 dark:text-brand-200">
+              <div id="waitlist" className="mt-6 scroll-mt-24 rounded-2xl border border-stone-200 bg-stone-50 p-5 dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c]">
+                <p className="flex items-center gap-2 text-sm font-medium text-stone-900 dark:text-[#eef0f5]">
                   <ComingSoon /> This module is in development
                 </p>
-                <p className="mt-2 text-[13px] leading-relaxed text-brand-800/90 dark:text-brand-200/85">
+                <p className="mt-2 text-xs leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                   Join the waitlist and we'll email you once, when early access
                   opens.
                 </p>
@@ -99,25 +99,25 @@ export default function FeatureDetail() {
       </section>
 
       {/* Capabilities */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="capabilities-title">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="capabilities-title">
         <div className="container-x">
-          <h2 id="capabilities-title" className="text-2xl font-extrabold sm:text-3xl">
+          <h2 id="capabilities-title" className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
             What you get
           </h2>
           <ul
-            className={`mt-8 grid gap-x-8 gap-y-8 border-t border-stone-200 pt-8 dark:border-white/10 sm:grid-cols-2 ${
+            className={`mt-8 grid gap-x-8 gap-y-8 border-t border-stone-200 pt-8 dark:border-[#eef0f5]/[0.08] sm:grid-cols-2 ${
               feature.capabilities.length === 4 ? "" : "lg:grid-cols-3"
             }`}
           >
             {feature.capabilities.map((capability, idx) => (
               <li key={capability.title} className="min-w-0">
-                <span className="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">
+                <span className="font-mono text-xs font-medium tabular-nums text-stone-500 dark:text-[#7a8296]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 text-base font-extrabold text-stone-900 dark:text-white">
+                <h3 className="mt-2 text-base font-medium text-stone-900 dark:text-[#eef0f5]">
                   {capability.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                   {capability.description}
                 </p>
               </li>
@@ -127,13 +127,13 @@ export default function FeatureDetail() {
       </section>
 
       {/* How it works (steps) */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="steps-title">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="steps-title">
         <div className="container-x">
-          <h2 id="steps-title" className="text-2xl font-extrabold sm:text-3xl">
+          <h2 id="steps-title" className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
             How it works
           </h2>
           <ol
-            className={`mt-8 grid divide-y divide-stone-200 border-y border-stone-200 dark:divide-white/10 dark:border-white/10 ${
+            className={`mt-8 grid divide-y divide-stone-200 border-y border-stone-200 dark:divide-[#eef0f5]/[0.08] dark:border-[#eef0f5]/[0.08] ${
               feature.steps.length === 3
                 ? "md:grid-cols-3 md:divide-x md:divide-y-0"
                 : "sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
@@ -148,11 +148,11 @@ export default function FeatureDetail() {
                     : "lg:px-6 lg:first:pl-0 lg:last:pr-0"
                 }`}
               >
-                <span className="font-mono text-xs font-extrabold text-brand-600 dark:text-brand-400">
+                <span className="font-mono text-xs font-medium tabular-nums text-stone-500 dark:text-[#7a8296]">
                   Step 0{idx + 1}
                 </span>
-                <h3 className="mt-2 text-sm font-extrabold">{step.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-stone-600 dark:text-stone-400">
+                <h3 className="mt-2 text-sm font-medium text-stone-900 dark:text-[#eef0f5]">{step.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                   {step.description}
                 </p>
               </li>
@@ -163,7 +163,7 @@ export default function FeatureDetail() {
 
       {/* Platform rules / honesty block */}
       {feature.platformNotes && feature.platformNotes.length > 0 && (
-        <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="rules-title">
+        <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="rules-title">
           <div className="container-x">
             <h2 id="rules-title" className="sr-only">
               Platform boundaries we design around
@@ -172,7 +172,7 @@ export default function FeatureDetail() {
               label="Platform boundaries"
               summary={feature.platformNotes.map((n) => n.title).join(" · ")}
             >
-              <p className="mb-4 text-xs text-stone-500 dark:text-stone-400">
+              <p className="mb-4 text-xs text-stone-500 dark:text-[#a3a9b8]">
                 GTMSip follows official platform rules so your connected numbers, accounts, and workspace records stay compliant.
               </p>
               <ul
@@ -186,10 +186,10 @@ export default function FeatureDetail() {
               >
                 {feature.platformNotes.map((note) => (
                   <li key={note.title} className="min-w-0">
-                    <p className="text-sm font-extrabold text-stone-900 dark:text-white">
+                    <p className="text-sm font-medium text-stone-900 dark:text-[#eef0f5]">
                       {note.title}
                     </p>
-                    <p className="mt-1 text-[13px] leading-relaxed text-stone-600 dark:text-stone-400">
+                    <p className="mt-1 text-[13px] leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                       {note.body}
                     </p>
                   </li>
@@ -202,15 +202,15 @@ export default function FeatureDetail() {
 
       {/* Frequently Asked Questions (FAQ) */}
       {feature.faqs && feature.faqs.length > 0 && (
-        <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="faq-title">
+        <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="faq-title">
           <div className="container-x max-w-4xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-              Frequently Asked Questions
+            <span className="eyebrow">
+              Frequently asked questions
             </span>
-            <h2 id="faq-title" className="mt-2 text-2xl font-extrabold text-stone-900 dark:text-white sm:text-3xl">
-              Everything you need to know about {feature.title.toLowerCase()}
+            <h2 id="faq-title" className="mt-2 text-2xl font-medium tracking-[-0.02em] text-stone-900 dark:text-[#eef0f5] sm:text-3xl">
+              Questions about {feature.title.toLowerCase()}
             </h2>
-            <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+            <p className="mt-2 text-sm text-stone-600 dark:text-[#a3a9b8]">
               Detailed technical answers regarding Meta compliance, API boundaries, and workflow integration.
             </p>
             <div className="mt-8">
@@ -222,37 +222,37 @@ export default function FeatureDetail() {
 
       {/* Related Solutions & Strategic Guides (Topic Cluster) */}
       {feature.relatedLinks && feature.relatedLinks.length > 0 && (
-        <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="related-links-title">
+        <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="related-links-title">
           <div className="container-x">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-                Connected Solutions & Playbooks
+              <span className="eyebrow">
+                Connected solutions &amp; playbooks
               </span>
-              <h2 id="related-links-title" className="mt-2 text-2xl font-extrabold text-stone-900 dark:text-white sm:text-3xl">
+              <h2 id="related-links-title" className="mt-2 text-2xl font-medium tracking-[-0.02em] text-stone-900 dark:text-[#eef0f5] sm:text-3xl">
                 Explore related workflows
               </h2>
-              <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+              <p className="mt-2 text-sm text-stone-600 dark:text-[#a3a9b8]">
                 See how {feature.title.toLowerCase()} integrates into broader business automation architectures.
               </p>
             </div>
 
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {feature.relatedLinks.map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}
                   className="card card-hover group min-w-0 p-6"
                 >
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base font-extrabold text-stone-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400 transition-colors">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-base font-medium text-stone-900 transition-colors group-hover:text-brand-600 dark:text-[#eef0f5] dark:group-hover:text-brand-300">
                       {link.title}
                     </h3>
                     <ArrowRightIcon
                       size={16}
-                      className="text-stone-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-500"
+                      className="shrink-0 text-stone-400 transition-transform duration-150 group-hover:translate-x-0.5 dark:text-[#7a8296]"
                     />
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                  <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                     {link.description}
                   </p>
                 </Link>
@@ -262,26 +262,29 @@ export default function FeatureDetail() {
         </section>
       )}
 
-                        {/* Next feature */}
-                        <section className="section" aria-label="Next feature">
-                          <div className="container-x flex flex-wrap items-center justify-between gap-4">
-                            <Link
-                              to="/features"
-                              className="text-sm font-extrabold text-stone-500 transition hover:text-brand-600 dark:text-stone-400"
-                            >
-                              ← Back to all features
-                            </Link>
-                            <Link
-                              to={`/features/${next.slug}`}
-                              className="group inline-flex items-center gap-2 text-sm font-extrabold text-brand-600 transition hover:gap-3 dark:text-brand-400"
-                            >
-                              Next: {next.navLabel}
-                              <ArrowRightIcon size={16} />
-                            </Link>
-                          </div>
-                        </section>
+      {/* Next feature */}
+      <section className="section" aria-label="Next feature">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4">
+          <Link
+            to="/features"
+            className="text-sm font-medium text-stone-500 transition-colors hover:text-stone-900 dark:text-[#a3a9b8] dark:hover:text-[#eef0f5]"
+          >
+            ← Back to all features
+          </Link>
+          <Link
+            to={`/features/${next.slug}`}
+            className="group inline-flex items-center gap-2 text-sm font-medium text-stone-900 transition-colors hover:text-brand-600 dark:text-[#eef0f5] dark:hover:text-brand-300"
+          >
+            Next: {next.navLabel}
+            <ArrowRightIcon
+              size={16}
+              className="transition-transform duration-150 group-hover:translate-x-0.5"
+            />
+          </Link>
+        </div>
+      </section>
 
-                        <CtaBand />
-                      </>
-                      );
+      <CtaBand />
+    </>
+  );
 }

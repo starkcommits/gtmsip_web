@@ -35,12 +35,12 @@ export function WaitlistModal() {
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <Dialog.Panel className="w-full max-w-xl max-h-[92vh] overflow-y-auto transform rounded-3xl bg-white text-left align-middle shadow-2xl transition-all dark:bg-[#100E20] dark:border dark:border-white/10">
+              <Dialog.Panel className="w-full max-w-xl max-h-[92vh] overflow-y-auto transform rounded-2xl bg-white text-left align-middle shadow-2xl transition-all dark:bg-[#11121c] dark:border dark:border-[#eef0f5]/[0.08]">
                 <div className="relative p-6 sm:p-8">
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="absolute right-5 top-5 z-10 rounded-full p-2 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-white/10 dark:hover:text-white"
+                    className="absolute right-5 top-5 z-10 rounded-[8px] p-2 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:text-[#a3a9b8] dark:hover:bg-white/[0.06] dark:hover:text-[#eef0f5]"
                     aria-label="Close waitlist modal"
                   >
                     <CloseIcon size={20} />

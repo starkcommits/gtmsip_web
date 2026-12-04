@@ -55,8 +55,8 @@ export default function SolutionDetail() {
         eyebrow={solution.eyebrow}
         title={
           <>
-            <span className="block text-stone-900 dark:text-white">{solution.title}</span>
-            <span className="mt-2 block text-2xl font-medium text-stone-500 sm:text-3xl dark:text-stone-400">
+            <span className="block text-stone-900 dark:text-[#eef0f5]">{solution.title}</span>
+            <span className="mt-2 block text-2xl font-normal text-stone-500 sm:text-3xl dark:text-[#a3a9b8]">
               {solution.heroHeadline}
             </span>
           </>
@@ -64,22 +64,20 @@ export default function SolutionDetail() {
         description={solution.heroTagline}
       >
         <button type="button" onClick={openWaitlistModal} className="btn-primary">
-          Get Started
+          Join the waitlist
           <ArrowRightIcon size={16} />
         </button>
         <Link to={`/features/${solution.relatedFeatureSlug}`} className="btn-secondary">
-          Explore Technical Specs
+          Explore technical specs
         </Link>
       </PageHeader>
 
       {/* Overview & Mockup */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-label="Solution Overview">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-label="Solution Overview">
         <div className="container-x grid items-start gap-10 lg:grid-cols-[0.9fr_1.3fr]">
           <div className="min-w-0">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
-              Platform Fit
-            </span>
-            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">
+            <span className="eyebrow">Platform fit</span>
+            <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
               How it connects to your revenue pipeline
             </h2>
             <div className="prose-legal mt-4 space-y-4 text-[15px]">
@@ -88,15 +86,12 @@ export default function SolutionDetail() {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-2">
-              <span className="py-1 text-xs font-semibold text-stone-500 dark:text-stone-400">
+            <div className="mt-8 flex flex-wrap items-center gap-2">
+              <span className="py-1 text-xs font-medium text-stone-500 dark:text-[#7a8296]">
                 Key workflows:
               </span>
               {solution.secondaryKeywords.map((kw) => (
-                <span
-                  key={kw}
-                  className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-white/10 dark:text-stone-300"
-                >
+                <span key={kw} className="chip">
                   {kw}
                 </span>
               ))}
@@ -110,37 +105,35 @@ export default function SolutionDetail() {
       </section>
 
       {/* Capabilities */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="solution-capabilities">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="solution-capabilities">
         <div className="container-x">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
-              Core Capabilities
-            </span>
-            <h2 id="solution-capabilities" className="mt-2 text-2xl font-extrabold sm:text-3xl">
+            <span className="eyebrow">Core capabilities</span>
+            <h2 id="solution-capabilities" className="mt-2 text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
               How this solution solves the workflow bottleneck
             </h2>
-            <p className="mt-3 text-sm text-stone-600 dark:text-stone-400">
+            <p className="mt-3 text-sm text-stone-600 dark:text-[#a3a9b8]">
               Each capability removes manual handoffs and follows official API rules across your sales and messaging channels.
             </p>
           </div>
 
           <div
-            className={`mt-10 grid gap-x-8 gap-y-8 border-t border-stone-200 pt-8 dark:border-white/10 sm:grid-cols-2 ${
+            className={`mt-10 grid gap-x-8 gap-y-8 border-t border-stone-200 pt-8 dark:border-[#eef0f5]/[0.08] sm:grid-cols-2 ${
               solution.capabilities.length === 4 ? "" : "lg:grid-cols-3"
             }`}
           >
             {solution.capabilities.map((cap, idx) => (
               <div key={cap.title} className="flex min-w-0 flex-col justify-between">
                 <div>
-                  <span className="font-mono text-xs font-bold text-brand-600 dark:text-brand-400">
+                  <span className="font-mono text-xs font-medium tabular-nums text-stone-500 dark:text-[#7a8296]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-2 text-base font-extrabold">{cap.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                  <h3 className="mt-2 text-base font-medium text-stone-900 dark:text-[#eef0f5]">{cap.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                     {cap.description}
                   </p>
                 </div>
-                <p className="mt-3 border-l-2 border-brand-500/60 pl-3 text-xs font-semibold text-stone-700 dark:text-stone-300">
+                <p className="mt-3 border-l-2 border-stone-300 pl-3 text-xs font-medium text-stone-700 dark:border-[#eef0f5]/[0.16] dark:text-[#a3a9b8]">
                   {cap.benefit}
                 </p>
               </div>
@@ -150,35 +143,33 @@ export default function SolutionDetail() {
       </section>
 
       {/* Use Cases */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="solution-usecases">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="solution-usecases">
         <div className="container-x">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
-              Team Deployments
-            </span>
-            <h2 id="solution-usecases" className="mt-2 text-2xl font-extrabold sm:text-3xl">
+            <span className="eyebrow">Team deployments</span>
+            <h2 id="solution-usecases" className="mt-2 text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
               How teams deploy this workflow
             </h2>
           </div>
 
           <div
-            className={`mt-8 grid gap-6 ${
+            className={`mt-8 grid gap-4 ${
               solution.useCases.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
             }`}
           >
             {solution.useCases.map((uc) => (
               <article key={uc.title} className="card flex min-w-0 flex-col justify-between p-6">
                 <div>
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                  <span className="font-mono text-xs font-medium text-stone-500 dark:text-[#7a8296]">
                     {uc.target}
                   </span>
-                  <h3 className="mt-2 text-lg font-extrabold">{uc.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                  <h3 className="mt-2 text-lg font-medium text-stone-900 dark:text-[#eef0f5]">{uc.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                     {uc.workflow}
                   </p>
                 </div>
-                <p className="mt-4 border-t border-stone-200 pt-3 text-xs font-semibold text-brand-700 dark:border-white/10 dark:text-brand-300">
-                  Workflow outcome: {uc.result}
+                <p className="mt-4 border-t border-stone-200 pt-3 text-xs font-medium text-stone-700 dark:border-[#eef0f5]/[0.08] dark:text-[#a3a9b8]">
+                  Outcome: {uc.result}
                 </p>
               </article>
             ))}
@@ -187,14 +178,12 @@ export default function SolutionDetail() {
       </section>
 
       {/* FAQs */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="solution-faqs">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="solution-faqs">
         <div className="container-x max-w-3xl">
           <div className="text-center">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
-              Questions & Answers
-            </span>
-            <h2 id="solution-faqs" className="mt-2 text-2xl font-extrabold sm:text-3xl">
-              Frequently Asked Questions
+            <span className="eyebrow">Questions &amp; answers</span>
+            <h2 id="solution-faqs" className="mt-2 text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
+              Frequently asked questions
             </h2>
           </div>
 
@@ -204,7 +193,7 @@ export default function SolutionDetail() {
         </div>
       </section>
 
-      <CtaBand className="pt-16 sm:pt-20 lg:pt-28" />
+      <CtaBand className="pt-16 sm:pt-20 lg:pt-24" />
     </>
   );
 }

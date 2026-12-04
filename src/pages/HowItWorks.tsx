@@ -115,8 +115,8 @@ export default function HowItWorks() {
         title={
           <>
             Live in three steps,{" "}
-            <span className="font-serif italic font-normal text-brand-600 dark:text-brand-400">
-              not three months.
+            <span className="text-stone-500 dark:text-[#a3a9b8]">
+              not three months
             </span>
           </>
         }
@@ -131,14 +131,14 @@ export default function HowItWorks() {
       </PageHeader>
 
       {/* Connected platform lifecycle */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="lifecycle-title">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="lifecycle-title">
         <div className="container-x">
           <div className="max-w-2xl">
             <span className="eyebrow">Connected architecture</span>
-            <h2 id="lifecycle-title" className="mt-4 text-2xl font-extrabold sm:text-3xl">
-              Five stages in one continuous workspace.
+            <h2 id="lifecycle-title" className="mt-2.5 text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
+              Five stages in one continuous workspace
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+            <p className="mt-2.5 text-sm leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
               Instead of stitching scrapers, spreadsheets, inbox tabs, and billing tools by hand, every record passes context forward from discovery to payment.
             </p>
           </div>
@@ -147,26 +147,30 @@ export default function HowItWorks() {
             {LIFECYCLE_STAGES.map((item) => (
               <li
                 key={item.step}
-                className="flex min-w-0 flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 dark:border-white/10 dark:bg-white/[0.02]"
+                className="flex min-w-0 flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-600 dark:text-brand-400">
+                    <span className="font-mono text-xs font-medium tabular-nums text-stone-500 dark:text-[#7a8296]">
                       {item.step}
                     </span>
-                    <span className="h-px flex-1 bg-stone-200 dark:bg-white/10" aria-hidden="true" />
+                    <span className="h-px flex-1 bg-stone-200 dark:bg-[#eef0f5]/[0.08]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-3 text-base font-extrabold">{item.stage}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                  <h3 className="mt-3 text-base font-medium text-stone-900 dark:text-[#eef0f5]">{item.stage}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                     {item.summary}
                   </p>
                 </div>
 
                 <Link
                   to={item.href}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 transition-colors hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
+                  className="group mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-stone-900 transition-colors hover:text-brand-600 dark:text-[#eef0f5] dark:hover:text-brand-300"
                 >
-                  {item.linkLabel} <ArrowRightIcon size={12} />
+                  {item.linkLabel}{" "}
+                  <ArrowRightIcon
+                    size={12}
+                    className="transition-transform duration-150 group-hover:translate-x-0.5"
+                  />
                 </Link>
               </li>
             ))}
@@ -174,9 +178,9 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      {/* Numbered setup sequence (flat editorial sections, zero decorative icon boxes) */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-label="Onboarding steps">
-        <div className="container-x divide-y divide-stone-200 dark:divide-white/10">
+      {/* Numbered setup sequence */}
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-label="Onboarding steps">
+        <div className="container-x divide-y divide-stone-200 dark:divide-[#eef0f5]/[0.08]">
           {STEPS.map((step, index) => (
             <article
               key={step.title}
@@ -184,26 +188,26 @@ export default function HowItWorks() {
                 index === 0 ? "pb-10 sm:pb-12" : "py-10 sm:py-12"
               } ${index === STEPS.length - 1 ? "!pb-0" : ""}`}
             >
-              <div className="font-mono text-2xl font-extrabold text-brand-600 dark:text-brand-400">
+              <div className="font-mono text-2xl font-medium tabular-nums text-stone-500 dark:text-[#7a8296]">
                 {step.number}
               </div>
 
               <div>
-                <h2 className="text-xl font-extrabold sm:text-2xl">
+                <h2 className="text-xl font-medium tracking-[-0.015em] sm:text-2xl">
                   {step.title}
                 </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                   {step.body}
                 </p>
               </div>
 
-              <ul className="space-y-3 border-l border-stone-200 pl-5 dark:border-white/10">
+              <ul className="space-y-3 border-l border-stone-200 pl-5 dark:border-[#eef0f5]/[0.08]">
                 {step.points.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200"
+                    className="flex items-start gap-2.5 text-sm font-normal text-stone-700 dark:text-[#eef0f5]/90"
                   >
-                    <CheckIcon size={15} className="mt-0.5 shrink-0 text-brand-500" />
+                    <CheckIcon size={15} className="mt-0.5 shrink-0 text-stone-500 dark:text-[#7a8296]" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -214,16 +218,16 @@ export default function HowItWorks() {
       </section>
 
       {/* Daily workflow sequence */}
-      <section className="section border-b border-stone-200 dark:border-white/10" aria-labelledby="daily-title">
+      <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="daily-title">
         <div className="container-x">
           <div className="max-w-2xl">
             <span className="eyebrow">A day in the workspace</span>
-            <h2 id="daily-title" className="mt-4 text-2xl font-extrabold sm:text-3xl">
+            <h2 id="daily-title" className="mt-2.5 text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
               The loop your team runs every day
             </h2>
           </div>
 
-          <ol className="mt-8 grid divide-y divide-stone-200 border-y border-stone-200 dark:divide-white/10 dark:border-white/10 md:grid-cols-4 md:divide-x md:divide-y-0">
+          <ol className="mt-8 grid divide-y divide-stone-200 border-y border-stone-200 dark:divide-[#eef0f5]/[0.08] dark:border-[#eef0f5]/[0.08] md:grid-cols-4 md:divide-x md:divide-y-0">
             {[
               {
                 title: "Message lands",
@@ -246,24 +250,24 @@ export default function HowItWorks() {
                 key={item.title}
                 className="py-5 md:px-6 md:first:pl-0 md:last:pr-0"
               >
-                <span className="font-mono text-xs font-extrabold text-brand-600 dark:text-brand-400">
+                <span className="font-mono text-xs font-medium tabular-nums text-stone-500 dark:text-[#7a8296]">
                   0{index + 1}
                 </span>
-                <h3 className="mt-2 text-sm font-extrabold">{item.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-stone-600 dark:text-stone-400">
+                <h3 className="mt-2 text-sm font-medium text-stone-900 dark:text-[#eef0f5]">{item.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
                   {item.body}
                 </p>
               </li>
             ))}
           </ol>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-stone-200 pt-6 dark:border-white/10">
-            <p className="text-sm font-medium text-stone-600 dark:text-stone-300">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-stone-200 pt-6 dark:border-[#eef0f5]/[0.08]">
+            <p className="text-sm text-stone-600 dark:text-[#a3a9b8]">
               Running an agency? Dedicated brand workspaces keep channels, contacts, and reporting separated per client.
             </p>
             <Link
               to="/use-cases"
-              className="text-sm font-bold text-brand-600 underline underline-offset-4 hover:text-brand-500 dark:text-brand-400"
+              className="text-sm font-medium text-stone-900 underline underline-offset-4 hover:text-brand-600 dark:text-[#eef0f5] dark:hover:text-brand-300"
             >
               See use cases →
             </Link>

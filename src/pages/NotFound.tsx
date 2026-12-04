@@ -12,11 +12,11 @@ export default function NotFound() {
   return (
     <section className="section">
       <div className="container-x flex max-w-xl flex-col items-start">
-        <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400">
+        <p className="font-mono text-sm font-medium text-stone-500 dark:text-[#7a8296]">
           404
         </p>
-        <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">
-          This thread went cold.
+        <h1 className="mt-3 text-4xl font-medium tracking-[-0.02em] sm:text-5xl">
+          This thread went cold
         </h1>
         <p className="mt-4 text-base leading-relaxed text-stone-600 dark:text-stone-400">
           The page you're looking for doesn't exist — maybe it moved while we
