@@ -1,119 +1,347 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Page Not Found | GTMSip</title>
-  <meta name="description" content="The page you are looking for does not exist on GTMSip. Explore our AI sales automation and messaging solutions." />
+  <title>404: Page Not Found — GTMSip</title>
+  <meta name="description" content="The page you are looking for does not exist on GTMSip. Explore GTMSip features, pricing, playbooks, or our WhatsApp cost calculator." />
   <meta name="robots" content="noindex, follow" />
-  <link rel="icon" type="image/svg+xml" href="/images/logo-dark-navbar.svg" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07060f" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon-64.png" />
+  <link rel="apple-touch-icon" href="/images/favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("gtmsip-theme");
+        var dark = t === "dark" || ((!t || t === "system") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
-      color-scheme: dark light;
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-muted: #fafaf9;
+      --border: #e7e5e4;
+      --border-strong: #d6d3d1;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --text-subtle: #78716c;
+      --btn-primary-bg: #111827;
+      --btn-primary-fg: #ffffff;
+      --btn-primary-hover: #1f2937;
+      --btn-sec-bg: #ffffff;
+      --btn-sec-fg: #292524;
+      --btn-sec-hover: #fafaf9;
     }
+
+    html.dark {
+      --bg: #07060f;
+      --surface: #11121c;
+      --surface-muted: #0b0d14;
+      --border: rgba(238, 240, 245, 0.08);
+      --border-strong: rgba(238, 240, 245, 0.16);
+      --text: #eef0f5;
+      --text-muted: #a3a9b8;
+      --text-subtle: #7a8296;
+      --btn-primary-bg: #eef0f5;
+      --btn-primary-fg: #0b0d14;
+      --btn-primary-hover: #ffffff;
+      --btn-sec-bg: #1a1e28;
+      --btn-sec-fg: #eef0f5;
+      --btn-sec-hover: #222736;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: #0b0a14;
-      color: #f8fafc;
-      display: flex;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .topbar-inner {
+      height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.25rem;
+      display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 1.5rem;
-      box-sizing: border-box;
+      overflow: hidden;
     }
-    .container {
-      max-width: 520px;
-      padding: 2.5rem 2rem;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 1.5rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-wordmark { height: 1.75rem; width: auto; }
+    .logo-dark { display: none; }
+    html.dark .logo-light { display: none; }
+    html.dark .logo-dark { display: block; }
+
+    .topbar-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 150ms ease;
     }
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
+
+    .topbar-link:hover { color: var(--text); }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 42rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 2.5rem; }
+      .container { padding: 0 1.5rem; }
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: rgba(139, 92, 246, 0.15);
-      color: #a78bfa;
-      border: 1px solid rgba(139, 92, 246, 0.3);
-      border-radius: 9999px;
-      margin-bottom: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-subtle);
     }
+
     h1 {
-      font-size: 4rem;
-      font-weight: 900;
-      margin: 0 0 0.5rem;
-      letter-spacing: -0.04em;
-      background: linear-gradient(135deg, #ffffff 40%, #a78bfa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin: 0.75rem 0 0;
+      font-size: 1.875rem;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
     }
-    h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin: 0 0 1rem;
-      color: #e2e8f0;
+
+    @media (min-width: 640px) {
+      h1 { font-size: 2.25rem; }
     }
-    p {
-      color: #94a3b8;
+
+    .lead {
+      margin: 0.875rem 0 0;
       font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
+      line-height: 1.65;
+      color: var(--text-muted);
     }
+
+    .path-box[hidden] {
+      display: none;
+    }
+
+    .path-box {
+      margin-top: 1.25rem;
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
     .actions {
+      margin-top: 1.75rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      justify-content: center;
     }
+
     .btn {
       display: inline-flex;
+      height: 2.75rem;
       align-items: center;
       justify-content: center;
-      padding: 0.65rem 1.25rem;
+      gap: 0.5rem;
+      border-radius: 10px;
+      padding: 0 1.25rem;
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
-      border-radius: 0.75rem;
-      transition: all 0.2s ease;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
     }
+
+    .btn:active { transform: scale(0.98); }
+
     .btn-primary {
-      background: #7c3aed;
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
     }
-    .btn-primary:hover {
-      background: #6d28d9;
-    }
+
+    .btn-primary:hover { background: var(--btn-primary-hover); }
+
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-fg);
+      border: 1px solid var(--border-strong);
     }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
+
+    .btn-secondary:hover { background: var(--btn-sec-hover); }
+
+    .quick-grid {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 560px) {
+      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .quick-link {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      text-decoration: none;
+      transition: border-color 150ms ease;
+    }
+
+    .quick-link:hover { border-color: var(--border-strong); }
+    .quick-title { font-size: 0.8125rem; font-weight: 500; color: var(--text); }
+    .quick-desc { font-size: 0.75rem; color: var(--text-subtle); }
+
+    .foot {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-subtle);
     }
   </style>
 </head>
 <body>
-  <main class="container" role="main">
-    <div class="badge">404 Error</div>
-    <h1>404</h1>
-    <h2>Page Not Found</h2>
-    <p>Sorry, the page you are looking for doesn't exist, has been removed, or was moved to another URL.</p>
-    <div class="actions">
-      <a href="/" class="btn btn-primary">Return to Homepage</a>
-      <a href="/features" class="btn btn-secondary">Explore Features</a>
-      <a href="/blog" class="btn btn-secondary">Read Playbooks</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand" aria-label="GTMSip home">
+        <span class="brand-mark">
+          <img src="/images/symbol-light.webp" alt="GTMSip" class="logo-light" width="24" height="24" />
+          <img src="/images/symbol-dark.webp" alt="GTMSip" class="logo-dark" width="24" height="24" />
+        </span>
+        <img src="/images/logo-light.svg" alt="GTMSip" class="brand-wordmark logo-light" width="114" height="28" />
+        <img src="/images/logo-dark.svg" alt="GTMSip" class="brand-wordmark logo-dark" width="114" height="28" />
+      </a>
+      <a href="/about" class="topbar-link">Contact support</a>
     </div>
+  </header>
+
+  <main role="main">
+    <section class="card" aria-labelledby="error-title">
+      <p class="eyebrow">HTTP 404 &middot; PAGE NOT FOUND</p>
+      <h1 id="error-title">Page not found</h1>
+      <p class="lead">
+        This URL does not exist or may have moved. You can return to the GTMSip homepage or jump directly to one of our core pages below.
+      </p>
+      <div id="requested-path" class="path-box" hidden></div>
+
+      <div class="actions">
+        <a href="/" class="btn btn-primary">Back to home &rarr;</a>
+        <a href="/features" class="btn btn-secondary">Browse all features</a>
+      </div>
+
+      <nav class="quick-grid" aria-label="Popular destinations">
+        <a href="/pricing" class="quick-link">
+          <span class="quick-title">Pricing</span>
+          <span class="quick-desc">Compare Starter, Growth, and Agency plans</span>
+        </a>
+        <a href="/tools/whatsapp-window-calculator" class="quick-link">
+          <span class="quick-title">WhatsApp Cost Calculator</span>
+          <span class="quick-desc">Estimate Meta Cloud API per-message rates</span>
+        </a>
+        <a href="/blog" class="quick-link">
+          <span class="quick-title">Blog &amp; Playbooks</span>
+          <span class="quick-desc">WhatsApp compliance and AI sales workflows</span>
+        </a>
+        <a href="/about" class="quick-link">
+          <span class="quick-title">About &amp; Contact</span>
+          <span class="quick-desc">Request early access or reach support</span>
+        </a>
+      </nav>
+    </section>
   </main>
+
+  <footer class="foot">
+    <div class="container">GTMSip &middot; Official Meta Business API Messaging &amp; AI Sales Platform</div>
+  </footer>
+
+  <script>
+    (function () {
+      var box = document.getElementById("requested-path");
+      if (box && window.location && window.location.pathname && window.location.pathname !== "/404.html") {
+        box.textContent = "Requested path: " + window.location.pathname;
+        box.hidden = false;
+      }
+    })();
+  </script>
 </body>
 </html>
