@@ -264,6 +264,16 @@ const ROUTES = [
     ogType: 'website',
   },
   {
+    path: '/tools/whatsapp-window-calculator',
+    priority: '0.8',
+    changefreq: 'monthly',
+    title: 'WhatsApp Window & Meta Cloud API Cost Calculator | GTMSip',
+    h1: 'WhatsApp Window & Meta Cloud API Cost Calculator',
+    description:
+      'Estimate monthly WhatsApp Business Platform costs across 47 markets and 16 currencies using Meta official Oct 2026 rates, 1,000 free monthly Service messages, FEP windows, and volume tiers.',
+    ogType: 'website',
+  },
+  {
     path: '/security',
     priority: '0.7',
     changefreq: 'monthly',
