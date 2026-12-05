@@ -13,6 +13,7 @@ const SITE_LINKS: FooterLinkItem[] = [
   { label: "How it works", href: "/how-it-works" },
   { label: "Use cases", href: "/use-cases" },
   { label: "Pricing", href: "/pricing" },
+  { label: "WhatsApp Calculator", href: "/tools/whatsapp-window-calculator" },
   { label: "Blog & Playbooks", href: "/blog" },
 ];
 

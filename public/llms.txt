@@ -10,7 +10,8 @@
 - [Security, Compliance & Data Privacy](https://gtmsip.com/security)
 - [About GTMSip & Contact](https://gtmsip.com/about)
 
-## Key Solutions
+## Key Solutions & Free Tools
+- [WhatsApp Window & Meta Cloud API Cost Calculator](https://gtmsip.com/tools/whatsapp-window-calculator)
 - [WhatsApp Marketing Automation](https://gtmsip.com/solutions/whatsapp-marketing)
 - [AI Sales Automation & Claude MCP](https://gtmsip.com/solutions/ai-sales-automation)
 - [B2B Lead Generation & Firecrawl](https://gtmsip.com/solutions/lead-generation-software)

@@ -115,6 +115,9 @@ export default function Pricing() {
         <a href="#compare" className="btn-secondary">
           Compare features
         </a>
+        <Link to="/tools/whatsapp-window-calculator" className="btn-ghost">
+          WhatsApp API cost calculator →
+        </Link>
       </PageHeader>
 
       {/* Placeholder honesty notice */}
@@ -253,6 +256,24 @@ export default function Pricing() {
             Planned features are labelled as such. Exact limits (seats, volume)
             are confirmed with you during the demo.
           </p>
+          <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c]">
+            <div className="max-w-xl">
+              <h3 className="text-sm font-medium text-stone-900 dark:text-[#eef0f5]">
+                Estimating direct Meta WhatsApp API messaging spend?
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-stone-600 dark:text-[#a3a9b8]">
+                Meta per-message fees are billed separately from GTMSip software plans. Model
+                your recipient markets, 1,000 free monthly Service messages, and Free Entry
+                Point windows with our public estimator.
+              </p>
+            </div>
+            <Link
+              to="/tools/whatsapp-window-calculator"
+              className="btn-secondary shrink-0"
+            >
+              Open cost calculator
+            </Link>
+          </div>
         </div>
       </section>
 

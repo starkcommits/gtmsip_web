@@ -70,6 +70,11 @@ export default function SolutionDetail() {
         <Link to={`/features/${solution.relatedFeatureSlug}`} className="btn-secondary">
           Explore technical specs
         </Link>
+        {solution.slug === "whatsapp-marketing" && (
+          <Link to="/tools/whatsapp-window-calculator" className="btn-ghost">
+            WhatsApp cost calculator →
+          </Link>
+        )}
       </PageHeader>
 
       {/* Overview & Mockup */}
@@ -176,6 +181,32 @@ export default function SolutionDetail() {
           </div>
         </div>
       </section>
+
+      {/* Tool link for WhatsApp Marketing */}
+      {solution.slug === "whatsapp-marketing" && (
+        <section className="border-b border-stone-200 bg-stone-50/70 py-10 dark:border-[#eef0f5]/[0.08] dark:bg-[#0f101a]">
+          <div className="container-x">
+            <div className="flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between dark:border-[#eef0f5]/[0.08] dark:bg-[#11121c]">
+              <div className="max-w-2xl">
+                <span className="eyebrow">Free public tool</span>
+                <h2 className="mt-1.5 text-lg font-medium text-stone-900 dark:text-[#eef0f5]">
+                  Estimate your Meta Cloud API messaging budget before launching broadcasts
+                </h2>
+                <p className="mt-1 text-sm text-stone-600 dark:text-[#a3a9b8]">
+                  Model recipient-market rates across 47 countries &amp; regions, the 1,000/month free
+                  Service allowance, and up-to-7-day Click-to-WhatsApp Free Entry Point windows.
+                </p>
+              </div>
+              <Link
+                to="/tools/whatsapp-window-calculator"
+                className="btn-primary shrink-0"
+              >
+                Open cost calculator
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FAQs */}
       <section className="section border-b border-stone-200 dark:border-[#eef0f5]/[0.08]" aria-labelledby="solution-faqs">

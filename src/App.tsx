@@ -16,6 +16,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost"));
 const HowItWorks = lazy(() => import("./pages/HowItWorks"));
 const UseCases = lazy(() => import("./pages/UseCases"));
 const Pricing = lazy(() => import("./pages/Pricing"));
+const WhatsAppCalculator = lazy(() => import("./pages/WhatsAppCalculator"));
 const Security = lazy(() => import("./pages/Security"));
 const About = lazy(() => import("./pages/About"));
 const PrivacyPage = lazy(() =>
@@ -64,6 +65,7 @@ function App() {
                 <Route path="/how-it-works" element={<HowItWorks />} />
                 <Route path="/use-cases" element={<UseCases />} />
                 <Route path="/pricing" element={<Pricing />} />
+                <Route path="/tools/whatsapp-window-calculator" element={<WhatsAppCalculator />} />
                 <Route path="/security" element={<Security />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/legal/privacy" element={<PrivacyPage />} />
