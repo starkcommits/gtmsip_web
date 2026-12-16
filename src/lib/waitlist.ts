@@ -84,14 +84,9 @@ export async function saveWaitlistEntry(data: {
   phoneNumber: string;
   email: string;
   organization: string;
-}): Promise<{ spotNumber: number; persistedRemotely: boolean }> {
+}): Promise<{ spotNumber: number; persistedRemotely: boolean; alreadyJoined?: boolean }> {
   const currentCount = getWaitlistCount();
   const nextSpot = Math.min(currentCount + 1, MAX_WAITLIST_SPOTS);
-
-  // Track aggregate conversion without sending PII
-  trackEvent("generate_lead", {
-    spot_number: nextSpot,
-  });
 
   // Persist to backend API when available; never cache user PII in localStorage
   try {
@@ -103,6 +98,9 @@ export async function saveWaitlistEntry(data: {
     if (res.ok) {
       const json = await res.json();
       if (json.spotNumber) {
+        trackEvent("generate_lead", {
+          spot_number: json.spotNumber,
+        });
         cachedServerCount = json.count;
         lastFetchTime = Date.now();
         try {
@@ -111,11 +109,22 @@ export async function saveWaitlistEntry(data: {
         window.dispatchEvent(
           new CustomEvent("gtmsip-waitlist-updated", { detail: { count: json.count } }),
         );
-        return { spotNumber: json.spotNumber, persistedRemotely: true };
+        return {
+          spotNumber: json.spotNumber,
+          persistedRemotely: true,
+          alreadyJoined: Boolean(json.alreadyJoined),
+        };
       }
     }
-  } catch {
-    /* offline fallback */
+    if (res.status === 400) {
+      const errJson = await res.json().catch(() => null);
+      throw new Error(errJson?.error || "Please check your waitlist details and try again.");
+    }
+  } catch (err) {
+    if (err instanceof Error && err.message && !err.message.includes("fetch")) {
+      throw err;
+    }
+    /* unreachable backend fallback */
   }
 
   try {
