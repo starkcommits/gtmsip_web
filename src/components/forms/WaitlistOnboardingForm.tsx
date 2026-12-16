@@ -93,9 +93,13 @@ export function WaitlistOnboardingForm({
       setPersistedRemotely(result.persistedRemotely);
       setStatus("success");
       onSuccess?.(result.spotNumber);
-    } catch {
+    } catch (err) {
       setStatus("idle");
-      setSubmitError("We couldn't save your waitlist entry right now. Please try again.");
+      setSubmitError(
+        err instanceof Error && err.message
+          ? err.message
+          : "We couldn't save your waitlist entry right now. Please try again.",
+      );
     }
   };
 
